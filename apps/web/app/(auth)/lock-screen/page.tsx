@@ -19,7 +19,7 @@ export default function LockScreenPage() {
       <div className="absolute inset-0 fsm-grid-pattern opacity-40 pointer-events-none" />
 
       <div className="relative z-10 w-full max-w-sm bg-[#0B132B] border border-[#1E3A8A] rounded-2xl p-8 shadow-2xl space-y-6 text-center">
-        <div className="mx-auto w-16 h-16 rounded-full bg-gradient-to-tr from-amber-500 to-emerald-400 text-slate-950 font-bold flex items-center justify-center text-xl shadow-lg ring-4 ring-[#2563EB]/30">
+        <div className="mx-auto w-16 h-16 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-500 text-white font-bold flex items-center justify-center text-xl shadow-lg ring-4 ring-[#2563EB]/30">
           A
         </div>
 

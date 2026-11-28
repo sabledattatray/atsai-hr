@@ -91,7 +91,7 @@ export const SIDEBAR_MENU: NavGroup[] = [
   {
     group: 'HR Management',
     items: [
-      { label: 'HR Dashboard', href: '/dashboard', icon: LineChart },
+      { label: 'HR Dashboard', href: '/hr-dashboard', icon: LineChart },
       { label: 'Employees', href: '/employees', icon: Users },
       { label: 'Attendance', href: '/attendance', icon: CalendarCheck },
       { label: 'Leave', href: '/leave', icon: Plane },

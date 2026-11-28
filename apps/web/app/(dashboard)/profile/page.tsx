@@ -58,7 +58,7 @@ export default function EmployeeSelfProfilePage() {
               <h1 className="text-2xl font-bold text-white tracking-tight">
                 {user?.firstName} {user?.lastName}
               </h1>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-950 text-blue-300 border border-emerald-800">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-950 text-blue-300 border border-blue-800">
                 {employee?.status || 'Active Member'}
               </span>
             </div>
