@@ -34,7 +34,12 @@
     "overrides": {
       "@types/validator": "13.15.2",
       "autoprefixer": "10.4.20",
-      "lucide-react": "1.16.0"
+      "lucide-react": "1.16.0",
+      "zod": ">=4.6.6",
+      "deepmerge-ts": ">=8.0.0",
+      "postcss": ">=8.5.23",
+      "glob": ">=14.0.2",
+      "minimatch@^10": ">=11.0.1"
     }
   }
 }
