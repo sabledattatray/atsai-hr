@@ -198,7 +198,7 @@ export function AppSidebar({
 
   return (
     <aside
-      className={`bg-[#0B132B] text-slate-200 border-r border-[#1E293B] flex flex-col justify-between h-screen w-full select-none transition-all duration-200`}
+      className={`bg-[#0B132B] text-slate-200 border-r border-[#1E293B] flex flex-col justify-between h-full max-h-full w-full overflow-hidden select-none transition-all duration-200`}
     >
       {/* 1. TOP PINNED: Brand Header & Network Status (Fixed at top, never scrolls) */}
       <div className="px-3.5 pt-4 pb-3 flex-shrink-0 space-y-3 border-b border-[#1E293B]">
@@ -230,9 +230,8 @@ export function AppSidebar({
             className="p-1 rounded-md text-slate-400 hover:text-white hover:bg-[#1E293B] transition"
           >
             <ChevronRight
-              className={`w-4 h-4 transition-transform duration-200 ${
-                collapsed ? '' : 'rotate-180'
-              }`}
+              className={`w-4 h-4 transition-transform duration-200 ${collapsed ? '' : 'rotate-180'
+                }`}
             />
           </button>
         </div>
@@ -263,9 +262,8 @@ export function AppSidebar({
                   >
                     <span>{sec.group}</span>
                     <ChevronDown
-                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                        isGroupCollapsed ? '-rotate-90 text-slate-500' : 'text-[#7fa39e]'
-                      }`}
+                      className={`w-3.5 h-3.5 transition-transform duration-200 ${isGroupCollapsed ? '-rotate-90 text-slate-500' : 'text-[#7fa39e]'
+                        }`}
                     />
                   </button>
                 )}
@@ -285,13 +283,11 @@ export function AppSidebar({
                           key={item.label}
                           href={item.href}
                           title={collapsed ? item.label : undefined}
-                          className={`relative flex items-center ${
-                            collapsed ? 'justify-center px-2 py-2.5' : 'space-x-3 px-3 py-2'
-                          } rounded-xl text-xs transition-all ${
-                            isActive
+                          className={`relative flex items-center ${collapsed ? 'justify-center px-2 py-2.5' : 'space-x-3 px-3 py-2'
+                            } rounded-xl text-xs transition-all ${isActive
                               ? 'bg-[#2563EB] text-white shadow-sm border border-[#2563EB] font-semibold'
                               : 'text-slate-300 hover:text-white hover:bg-[#1E293B]'
-                          }`}
+                            }`}
                         >
                           {/* Active Lime Left Border Pill Indicator */}
                           {isActive && !collapsed && (
@@ -299,9 +295,8 @@ export function AppSidebar({
                           )}
 
                           <Icon
-                            className={`w-4 h-4 flex-shrink-0 ${
-                              isActive ? 'text-[#60A5FA]' : 'text-slate-400'
-                            }`}
+                            className={`w-4 h-4 flex-shrink-0 ${isActive ? 'text-[#60A5FA]' : 'text-slate-400'
+                              }`}
                           />
                           {!collapsed && <span className="truncate">{item.label}</span>}
                         </Link>

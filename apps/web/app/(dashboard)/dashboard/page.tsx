@@ -1267,6 +1267,9 @@ export default function DashboardPage() {
           </div>
         </div>
       </div>
+
+      {/* Dedicated bottom clearance spacer ensuring 100% full view of bottom operation cards & actions */}
+      <div className="h-16 w-full pointer-events-none" aria-hidden="true" />
     </div>
   );
 }

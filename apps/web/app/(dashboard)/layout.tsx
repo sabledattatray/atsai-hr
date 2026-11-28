@@ -33,9 +33,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   return (
     <div className="min-h-screen w-full bg-slate-50 dark:bg-[#090D16] text-slate-900 dark:text-slate-100 transition-colors">
-      {/* Desktop Fixed Persistent Sidebar (100% Locked in place, never scrolls) */}
+      {/* Desktop Fixed Persistent Sidebar (100% Locked in place, bounded strictly to viewport) */}
       <div
-        className={`hidden md:block fixed top-0 bottom-0 left-0 h-screen z-40 transition-all duration-200 ${
+        className={`hidden md:block fixed inset-y-0 left-0 z-40 h-full max-h-screen overflow-hidden transition-all duration-200 ${
           collapsed ? 'w-[76px]' : 'w-[250px]'
         }`}
       >
@@ -79,7 +79,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           onToggleSidebar={() => setMobileSidebarOpen(!mobileSidebarOpen)}
         />
 
-        <main className="flex-1 w-full p-4 sm:p-6 lg:p-8 space-y-6 min-w-0 pb-28">
+        <main className="flex-1 w-full p-4 sm:p-6 lg:p-8 !pb-44 space-y-6 min-w-0">
           {children}
         </main>
       </div>
