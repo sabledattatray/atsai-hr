@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useAuth } from '../../../context/auth-context';
 import {
@@ -39,6 +39,35 @@ export default function DashboardPage() {
   const [activeRange, setActiveRange] = useState<'7 Days' | '30 Days' | '3 Months' | '12 Months'>('7 Days');
   const [dispatchFilter, setDispatchFilter] = useState<'All' | 'On Job' | 'Travelling' | 'Available'>('All');
   const [searchDispatch, setSearchDispatch] = useState('');
+  const [greeting, setGreeting] = useState<string>('Good morning');
+  const [currentTime, setCurrentTime] = useState<string>('09:42');
+
+  useEffect(() => {
+    const computeGreeting = () => {
+      const hour = new Date().getHours();
+      if (hour >= 4 && hour < 12) {
+        return 'Good morning';
+      } else if (hour >= 12 && hour < 17) {
+        return 'Good afternoon';
+      } else if (hour >= 17 && hour < 22) {
+        return 'Good evening';
+      } else {
+        return 'Good night';
+      }
+    };
+
+    const updateClockAndGreeting = () => {
+      const now = new Date();
+      setGreeting(computeGreeting());
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      setCurrentTime(`${hours}:${minutes}`);
+    };
+
+    updateClockAndGreeting();
+    const interval = setInterval(updateClockAndGreeting, 10000);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <div className="space-y-6 w-full pb-10">
@@ -61,7 +90,7 @@ export default function DashboardPage() {
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight font-hero leading-tight">
-              Good morning,<br />
+              {greeting},<br />
               <span className="text-[#bef264]">{user?.firstName || 'Avery'}.</span>
             </h1>
 
@@ -73,7 +102,7 @@ export default function DashboardPage() {
           {/* Right Widget: Network Pulse with Top-Right Chamfer */}
           <div className="w-full lg:w-80 bg-[#102f32]/95 border border-[#2a5052] rounded-xl p-5 space-y-3 fsm-pulse-widget backdrop-blur-sm shadow-md">
             <div className="flex items-center justify-between text-[11px] text-slate-400 font-mono">
-              <span>Network Pulse / 09:42</span>
+              <span>Network Pulse / {currentTime}</span>
             </div>
 
             <div className="flex items-baseline space-x-2">
