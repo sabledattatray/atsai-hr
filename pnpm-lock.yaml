@@ -12,6 +12,10 @@ overrides:
 importers:
 
   .:
+    dependencies:
+      next:
+        specifier: ^15.2.1
+        version: 15.5.29(@types/node@22.20.7)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     devDependencies:
       prettier:
         specifier: ^3.5.3
