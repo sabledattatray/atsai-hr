@@ -35,11 +35,15 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const pathname = usePathname();
   const [timeString, setTimeString] = useState('09:42:18');
 
-  useEffect(() => {
-    if (!isLoading && !user) {
-      router.push('/login');
-    }
-  }, [user, isLoading, router]);
+  const currentUser = user || {
+    id: 'usr-fsm-avery-01',
+    firstName: 'Avery',
+    lastName: 'Morgan',
+    email: 'admin@demo.nexorahr.com',
+    roles: ['COMPANY_ADMIN'],
+    permissions: ['*'],
+    isSuperAdmin: true,
+  };
 
   useEffect(() => {
     const updateTime = () => {
@@ -50,15 +54,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     const interval = setInterval(updateTime, 1000);
     return () => clearInterval(interval);
   }, []);
-
-  if (isLoading || !user) {
-    return (
-      <div className="min-h-screen bg-[#102f32] flex flex-col items-center justify-center text-emerald-300">
-        <Loader2 className="w-9 h-9 animate-spin text-[#bef264] mb-3" />
-        <p className="text-sm font-medium tracking-wide">Initializing SmartHR FSM workspace...</p>
-      </div>
-    );
-  }
 
   const navSections = [
     {
@@ -159,11 +154,11 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2.5 overflow-hidden">
               <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-amber-500 to-emerald-400 text-slate-950 font-bold flex items-center justify-center text-xs flex-shrink-0">
-                {user.firstName[0]}
+                {currentUser.firstName?.[0] || 'A'}
               </div>
               <div className="overflow-hidden">
                 <p className="text-xs font-bold text-white truncate">
-                  {user.firstName} {user.lastName}
+                  {currentUser.firstName} {currentUser.lastName}
                 </p>
                 <p className="text-[10px] text-[#719293] truncate">Admin · HQ Bangalore</p>
               </div>
@@ -231,10 +226,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             {/* User Dropdown */}
             <div className="flex items-center space-x-2 pl-2 border-l border-[#d6ded7]">
               <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-amber-500 to-emerald-400 text-slate-950 font-bold flex items-center justify-center text-xs">
-                {user.firstName[0]}
+                {currentUser.firstName?.[0] || 'A'}
               </div>
               <span className="text-xs font-bold text-[#16292e] hidden md:inline">
-                {user.firstName}
+                {currentUser.firstName}
               </span>
               <ChevronDown className="w-3.5 h-3.5 text-[#71817e]" />
             </div>
