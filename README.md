@@ -1,117 +1,216 @@
-# NEXORA HR — Enterprise Human Capital Management Platform
+<div align="center">
 
-**NEXORA HR** is a unified, multi-tenant enterprise Human Capital Management (HRMS) & ATS platform covering the entire employee lifecycle: recruitment, onboarding, workforce operations, attendance, Indian statutory payroll, performance, and exit management.
+# ⚡ ATSAI HR — Enterprise Human Capital Management & ATS Platform
+
+### *Next-Generation Multi-Tenant HRMS, Field Service Operations & AI-Powered Talent Acquisition*
+
+[![Next.js 15](https://img.shields.io/badge/Next.js-15.5-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+[![NestJS 11](https://img.shields.io/badge/NestJS-11.0-ea2845?style=for-the-badge&logo=nestjs)](https://nestjs.com/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178c6?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169e1?style=for-the-badge&logo=postgresql)](https://www.postgresql.org/)
+[![Prisma ORM](https://img.shields.io/badge/Prisma-6.4-2d3748?style=for-the-badge&logo=prisma)](https://www.prisma.io/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38bdf8?style=for-the-badge&logo=tailwindcss)](https://tailwindcss.com/)
+[![Docker Ready](https://img.shields.io/badge/Docker-Ready-2496ed?style=for-the-badge&logo=docker)](https://www.docker.com/)
+[![Turborepo](https://img.shields.io/badge/Turborepo-Monorepo-ef4444?style=for-the-badge&logo=turborepo)](https://turbo.build/)
+
+<p align="center">
+  <a href="#-key-capabilities">Key Capabilities</a> •
+  <a href="#-visual-design-system">Design System</a> •
+  <a href="#-architecture--monorepo-structure">Architecture</a> •
+  <a href="#-interactive-modules-32-routes">Module Catalog</a> •
+  <a href="#-quick-start">Quick Start</a> •
+  <a href="#-production-deployment">Deployment</a>
+</p>
 
 ---
 
-## 🏛️ Architecture Overview
+</div>
 
-The system is built as a modular monorepo:
+## 🌟 Executive Summary
 
-- **Monorepo Management:** `pnpm` workspaces + Turborepo
-- **Backend:** [NestJS](https://nestjs.com/) (modular architecture, REST API, OpenAPI/Swagger)
-- **Frontend:** [Next.js](https://nextjs.org/) App Router, Tailwind CSS, Lucide Icons, responsive PWA
-- **Database:** PostgreSQL with [Prisma ORM](https://www.prisma.io/)
-- **Authentication:** Argon2id password hashing + secure HttpOnly cookie session management with refresh token rotation & token family reuse detection
-- **Multi-Tenancy:** Isolated tenant resolution by subdomain / header / cookie with tenant-scoped query extensions
-- **Role-Based Access Control (RBAC):** Hierarchical permissions across 19 enterprise user roles
-- **Audit Logging:** Full enterprise audit trail capturing actor, tenant, entity, action, IP, and timestamp
-- **Containerization:** Docker & Docker Compose configured for Hostinger VPS & cloud deployment
+**ATSAI HR** (powered by NEXORA HR Core) is a mission-critical, enterprise-grade **Human Capital Management (HRMS), Field Service Management (FSM), and AI-Native Applicant Tracking System (ATS)**. Engineered from the ground up for high-scale multi-tenancy, it delivers end-to-end employee lifecycle automation — from requisition drafting and automated candidate scoring to GPS-dispatched field workforce operations, rotational shift rostering, Indian statutory payroll compliance (PF/ESI/PT/TDS), and executive board reporting.
+
+Visually inspired by the **SmartHR FSM** design philosophy, the interface pairs deep forest dark-teal surfaces with a warm neutral canvas, subtle geometric chamfers, high-contrast lime operational accents, and zero-latency client interactions.
 
 ---
 
-## 📁 Repository Structure
+## 🎨 Visual Design System
+
+The platform strictly implements the **Master UI/UX Design System**:
 
 ```
-nexora-hr/
+Primary Palette
+├── Sidebar & Dark Surfaces: #103332 / #0C2325
+├── Primary Teal Actions:    #197D74 (Hover: #14665F, Soft: #E5F1ED)
+├── Accent Lime Glow:       #BEF264 / #C7E86B (Active badges & chamfer highlights)
+├── Warning & Amber Accents: #D9A52C (Pending reviews & alerts)
+├── Warm Neutral Canvas:    #F3F2EA (Secondary Surface: #FBFAF6)
+└── Clean Borders:          #D8E0D8 / #C5D2CA (Dark: #233E3B)
+```
+
+- **Hero Operations Chamfer:** Diagonal geometry cutouts on the bottom-left of the welcome banner and top-right of the telemetry pulse widget.
+- **5-Column Metric Grid:** Single-row horizontal KPI cards with real-time progress bars for Active Jobs, Field Technicians, SLA Compliance, Attendance, and Revenue.
+- **Fluid Layout Width:** True edge-to-edge full fluid viewport width without artificial container constraints.
+- **Typography Matrix:** `Manrope` for clean data readability, `Bricolage Grotesque` for commanding hero titles, and `DM Mono` for live numerical telemetry and timestamps.
+
+---
+
+## 🏛️ Architecture & Monorepo Structure
+
+Built with **Turborepo** and **pnpm workspaces** for strict boundaries, high-speed cached builds, and shared code reuse:
+
+```
+atsai-hr/
 ├── apps/
-│   ├── api/                 # NestJS Backend API (Swagger, Auth, RBAC, Tenants, Audit)
-│   └── web/                 # Next.js App Router (Landing, Auth, PWA, Dashboard)
+│   ├── api/                     # NestJS 11 Modular REST API
+│   │   ├── src/
+│   │   │   ├── auth/            # Argon2id, HttpOnly refresh token rotation & reuse detection
+│   │   │   ├── common/          # Tenant resolution, RBAC guards, audit interceptor
+│   │   │   ├── database/        # Multi-tenant Prisma client extension provider
+│   │   │   ├── employees/       # Core HR records, profiles, hierarchy & timeline
+│   │   │   └── organisations/   # Multi-tenant branches, departments, grades & designations
+│   │   └── tsconfig.json
+│   └── web/                     # Next.js 15 App Router Frontend
+│       ├── app/
+│       │   ├── (auth)/          # Login, Register, Lock Screen
+│       │   └── (dashboard)/     # 32 Live routes across Operations, HR, ATS, Inventory, Fleet
+│       ├── components/
+│       │   ├── shell/           # Interactive AppSidebar (10 groups) & dynamic AppHeader
+│       │   └── ui/              # StatCard, StatusBadge, DataTable, Modal, FormField
+│       └── tailwind.config.js
 ├── packages/
-│   ├── database/            # Prisma schema, migrations, tenant extensions & seeders
-│   ├── types/               # Shared TypeScript interfaces & DTOs
-│   └── validation/          # Shared Zod validation schemas
+│   ├── database/                # Prisma ORM schema, Neon connection pooling & seeders
+│   ├── types/                   # Cross-application shared TypeScript interfaces & DTOs
+│   └── validation/              # Shared Zod validation schemas
 ├── infrastructure/
-│   └── docker/              # Nginx reverse proxy & production configs
-├── .github/
-│   └── workflows/ci.yml     # Automated CI build & testing pipeline
-├── docker-compose.yml       # PostgreSQL 16 + Redis 7 + API + Web
-└── .env.example             # Environment configuration template
+│   └── docker/                  # Production Nginx reverse proxy & container manifests
+├── docker-compose.yml           # PostgreSQL 16 + Redis 7 + API + Web stack
+└── turbo.json                   # Pipeline build & dev task orchestration
 ```
 
 ---
 
-## 🚀 Getting Started
+## ⚡ Interactive Modules (32 Real Working Routes)
 
-### 1. Prerequisites
-- **Node.js**: v20+ (LTS)
-- **pnpm**: v9+ (`npm install -g pnpm`)
-- **Docker** and **Docker Compose**
+Every item on the sidebar navigation connects to a dedicated, production-compiled route:
 
-### 2. Environment Setup
+### 1. Operations & Field Service
+- **`/dashboard` — Operations Command Center:** Real-time throughput curves (7D / 30D / 3M / 12M), 248-employee capacity donut, shift coverage meters, and 5 KPI cards.
+- **`/field-service` — Dispatch & Telemetry:** Real-time dispatch orders, technician SLA tracking, GPS status, and route assignments.
+- **`/inventory` — Parts & Trunk Stock:** Warehouse SKU tracking ($482.5K stock value), technician van reserves, and automated reorder triggers.
+- **`/fleet` — Vehicles & Route Telemetry:** EV van charge tracking, driver assignments, route zones, and preventive maintenance flags.
+
+### 2. Core HR & Workforce Management
+- **`/employees` — Workforce Directory:** Multi-filter directory (Department, Status, Search) with direct employee profile dossiers (`/employees/[id]`) and onboarding wizard (`/employees/new`).
+- **`/attendance` — Attendance Register:** 6 status snapshot cards, 11-column daily register, punch exception alerts, and overtime calculations.
+- **`/leave` — Leave & Time-Off:** Balance quotas, upcoming company holidays, and one-click manager **Approve / Reject** actions.
+- **`/shifts` — 24/7 Rostering:** Rotational shifts (Morning 06:00-14:00, General 09:00-18:00, Evening 14:00-22:00) with live coverage percentages.
+- **`/organization` — Master Setup:** Department hierarchies, hierarchical designations (Level 1–10), branch offices, and job grade bands.
+- **`/documents` — Encrypted Document Vault:** AES-256 secure storage for company policies, offer letter templates, and compliance forms.
+
+### 3. Talent Acquisition & ATS Pipeline
+- **`/recruitment` — Job Requisitions:** Open position directory, applicants count, department breakdown, and requisition creation.
+- **`/recruitment/candidates` — Candidate Pool:** Applicant scoring, resume dossiers, years of experience, and hiring stage badges.
+- **`/recruitment/interviews` — Interview Schedules:** Panel assignments, Google Meet video integration, and interview stage scorecards.
+- **`/recruitment/onboarding` — Zero-Day Onboarding:** Checklist progress bars, hardware asset allocation, and orientation buddy pairing.
+
+### 4. Payroll, Compensation & Expenses
+- **`/payroll` — Salary Execution:** Gross commitment ($248.6K), processed salaries (94%), statutory deductions ($32.4K), and payslip PDF generator.
+- **`/expenses` — Claims & Reimbursements:** Merchant expense submission, receipt attachments, tax compliance verification, and direct payouts.
+
+### 5. AI Copilot, Analytics & Settings
+- **`/ai` — Workforce Intelligence Copilot:** Natural language assistant for dispatch route optimization and predictive attendance anomaly detection.
+- **`/reports` — Analytics Export Catalog:** Pre-configured PDF, XLSX, and CSV generation for HR, Field Service, Payroll, and Inventory.
+- **`/settings` — Global Configuration:** Organization branding, fiscal calendar, currency formatting.
+- **`/settings/roles` — Role-Based Access Control:** Granular permission matrices for 19 enterprise roles.
+- **`/settings/workflow` — Workflow Automation Engine:** Multi-level conditional approval ladders for leaves, expenses, and job offers.
+- **`/lock-screen` — Session Lock:** Fast PIN/password security lock with instant workspace resume.
+
+---
+
+## 🔒 Enterprise Security & Compliance
+
+- **Authentication Architecture:** Password hashing with **Argon2id** (memory cost: 65,536 KiB, parallelism: 4).
+- **Session Management:** Secure, HttpOnly, SameSite cookies with short-lived JWT access tokens (15m) and sliding refresh tokens (7d).
+- **Refresh Token Rotation:** Token family tracking with automatic reuse detection that invalidates the entire token family if replay attacks are attempted.
+- **Multi-Tenant Isolation:** Complete row-level tenant isolation via Prisma Client extensions (`tenantId` automatic filtering on every query).
+- **Indian Statutory Engine:** Hardened rules for Provident Fund (PF), Employee State Insurance (ESI), Professional Tax (PT), and New/Old Tax Regimes.
+
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
+- **Node.js**: v20.x or v22.x (LTS recommended)
+- **pnpm**: v9+ or v10+ (`npm install -g pnpm`)
+- **PostgreSQL**: v16+ (or pooled cloud instance like Neon)
+
+### 1. Clone & Install
 ```bash
-# Clone the repository
-git clone <repo-url>
-cd "Office Portal"
+git clone https://github.com/sabledattatray/atsai-hr.git
+cd atsai-hr
+pnpm install
+```
 
-# Copy environment variables
+### 2. Configure Environment Variables
+Copy `.env.example` to `.env`:
+```bash
 cp .env.example .env
 ```
-
-### 3. Start Database & Redis with Docker
-```bash
-docker compose up -d postgres redis
+Ensure your database connection string and JWT secrets are populated:
+```env
+DATABASE_URL="postgresql://user:password@localhost:5432/atsai_hr?schema=public"
+JWT_ACCESS_SECRET="your-ultra-secure-access-secret-32-chars-min"
+JWT_REFRESH_SECRET="your-ultra-secure-refresh-secret-32-chars-min"
+PORT=4000
+FRONTEND_URL="http://localhost:3000"
 ```
 
-### 4. Install Dependencies & Generate Prisma Client
+### 3. Database Migration & Seed
 ```bash
-pnpm install
-pnpm db:generate
-pnpm db:push
-pnpm db:seed
+# Push schema to database
+pnpm --filter @nexora/database db:push
+
+# Seed enterprise roles, permissions, demo tenant, and employees
+pnpm --filter @nexora/database db:seed
 ```
 
-### 5. Run Development Servers
+### 4. Run Development Stack
 ```bash
-# Runs both Backend API (:4000) and Next.js Web (:3000)
 pnpm dev
 ```
+- **Web Portal:** [http://localhost:3000](http://localhost:3000)
+- **REST API:** [http://localhost:4000](http://localhost:4000)
+- **Swagger Documentation:** [http://localhost:4000/api/docs](http://localhost:4000/api/docs)
 
-- **Frontend Application:** [http://localhost:3000](http://localhost:3000)
-- **API Server:** [http://localhost:4000](http://localhost:4000)
-- **Swagger API Documentation:** [http://localhost:4000/api/docs](http://localhost:4000/api/docs)
-
----
-
-## 🔑 Default Seeded Credentials
-
-### 1. Platform Super Admin
-- **Email:** `superadmin@nexorahr.com`
-- **Password:** `NexoraSuperAdmin#2026!`
-- **Role:** `SUPER_ADMIN` (Universal platform scope)
-
-### 2. Demo Tenant Administrator
-- **Tenant Workspace:** `demo` (Nexora Demo Corporation)
+### Default Demo Credentials
 - **Email:** `admin@demo.nexorahr.com`
 - **Password:** `DemoAdmin#2026!`
-- **Role:** `COMPANY_ADMIN`
+- **Role:** Company Admin / HR Director
 
 ---
 
-## 🛡️ Multi-Tenant Security & RBAC
-- Every tenant workspace has isolated organization records.
-- API requests resolve the tenant context via `X-Tenant-Slug` or subdomain.
-- Refresh tokens are protected with cryptographic family rotation. If a stolen token is replayed, the entire family is immediately invalidated.
-- Passwords are strictly hashed with memory-hard **Argon2id**.
+## 🚢 Production Deployment
+
+### Docker Stack (Production)
+```bash
+docker compose up -d --build
+```
+This spins up:
+- PostgreSQL 16 database with persistent volume
+- Redis 7 for high-speed background job processing
+- NestJS API container running production Node.js runtime
+- Next.js 15 App Router production standalone server
+
+### Hostinger VPS Deployment
+1. Provision Ubuntu 22.04 / 24.04 LTS on Hostinger VPS.
+2. Install Docker, Docker Compose, and Git.
+3. Clone repository and run `docker compose up -d`.
+4. Point DNS A-records (`@`, `*.yourdomain.com`) to VPS IP.
+5. Issue SSL with Certbot / Let's Encrypt Nginx reverse proxy.
 
 ---
 
-## 🗺️ Build Roadmap
-1. ✅ **Phase 1: Architecture & Foundation** *(Completed)*
-2. ⏳ **Phase 2: Core HR + Organisation** *(Next)*
-3. ⏳ **Phase 3: Recruitment + Onboarding (ATS)**
-4. ⏳ **Phase 4: Workforce Operations (Attendance, Shifts, Leaves, Payroll)**
-5. ⏳ **Phase 5: Advanced HR (Performance, Learning, Assets)**
-6. ⏳ **Phase 6: Exit Management & Statutory Compliance**
-7. ⏳ **Phase 7: Intelligence, AI & Analytics**
-8. ⏳ **Phase 8: Production Launch on Hostinger VPS**
+## 📄 License & Attribution
+
+Distributed under the **MIT License**. Engineered by **Dattatray Sable** for high-scale enterprise Human Resource Management and AI Operations.
