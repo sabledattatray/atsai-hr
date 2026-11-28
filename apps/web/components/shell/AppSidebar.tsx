@@ -200,10 +200,9 @@ export function AppSidebar({
     <aside
       className={`bg-[#0B132B] text-slate-200 border-r border-[#1E293B] flex flex-col justify-between h-screen w-full select-none transition-all duration-200`}
     >
-      {/* Scrollable Nav Area with min-h-0 so bottom profile is always 100% visible */}
-      <div className="overflow-y-auto px-3.5 py-4 space-y-4 flex-1 min-h-0">
-        {/* Brand Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-[#1E293B] flex-shrink-0">
+      {/* 1. TOP PINNED: Brand Header & Network Status (Fixed at top, never scrolls) */}
+      <div className="px-3.5 pt-4 pb-3 flex-shrink-0 space-y-3 border-b border-[#1E293B]">
+        <div className="flex items-center justify-between">
           <div className="flex items-center space-x-2.5 overflow-hidden">
             <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#1D4ED8] to-[#2563EB] border border-[#3B82F6] flex items-center justify-center text-white flex-shrink-0 shadow-md">
               <Sparkles className="w-5 h-5 text-white stroke-[2.2]" />
@@ -248,8 +247,10 @@ export function AppSidebar({
             <span className="text-slate-400 text-[10px]">{timeString}</span>
           </div>
         )}
+      </div>
 
-        {/* Navigation Sections */}
+      {/* 2. MIDDLE SCROLLABLE: Navigation Sections */}
+      <div className="overflow-y-auto px-3.5 py-3 space-y-4 flex-1 min-h-0">
         <nav className="space-y-4 pt-1">
           {SIDEBAR_MENU.map((sec) => {
             const isGroupCollapsed = collapsedGroups[sec.group];
