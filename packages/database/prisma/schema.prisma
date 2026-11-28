@@ -1,0 +1,328 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// =========================================================================
+// TENANT & ORGANISATION FOUNDATION
+// =========================================================================
+
+enum TenantStatus {
+  ACTIVE
+  TRIAL
+  SUSPENDED
+  CANCELLED
+}
+
+enum TenantPlan {
+  STARTER
+  PROFESSIONAL
+  ENTERPRISE
+}
+
+model Tenant {
+  id          String       @id @default(cuid())
+  name        String
+  slug        String       @unique
+  domain      String?      @unique
+  logoUrl     String?
+  status      TenantStatus @default(ACTIVE)
+  plan        TenantPlan   @default(STARTER)
+  timezone    String       @default("Asia/Kolkata")
+  currency    String       @default("INR")
+  settings    Json?        @default("{}")
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  organisations       Organisation[]
+  memberships         UserTenantMembership[]
+  roles               Role[]
+  userRoles           UserRoleMapping[]
+  auditLogs           AuditLog[]
+  userSessions        UserSession[]
+  refreshTokens       RefreshToken[]
+  branches            Branch[]
+  departments         Department[]
+  designations        Designation[]
+
+  @@index([slug])
+  @@index([status])
+  @@map("tenants")
+}
+
+model Organisation {
+  id                String       @id @default(cuid())
+  tenantId          String
+  name              String
+  code              String
+  taxId             String?
+  pan               String?
+  gstin             String?
+  registeredAddress Json?
+  currency          String       @default("INR")
+  fiscalYearStart   Int          @default(4) // April for India
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  tenant            Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  branches          Branch[]
+  departments       Department[]
+
+  @@unique([tenantId, code])
+  @@index([tenantId])
+  @@map("organisations")
+}
+
+model Branch {
+  id             String       @id @default(cuid())
+  tenantId       String
+  organisationId String
+  name           String
+  code           String
+  city           String
+  state          String
+  country        String       @default("India")
+  postalCode     String?
+  isHeadquarters Boolean      @default(false)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  tenant         Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  organisation   Organisation @relation(fields: [organisationId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, code])
+  @@index([tenantId])
+  @@map("branches")
+}
+
+model Department {
+  id             String       @id @default(cuid())
+  tenantId       String
+  organisationId String
+  name           String
+  code           String
+  parentId       String?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  tenant         Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  organisation   Organisation @relation(fields: [organisationId], references: [id], onDelete: Cascade)
+  parent         Department?  @relation("DepartmentHierarchy", fields: [parentId], references: [id])
+  children       Department[] @relation("DepartmentHierarchy")
+
+  @@unique([tenantId, code])
+  @@index([tenantId])
+  @@map("departments")
+}
+
+model Designation {
+  id        String   @id @default(cuid())
+  tenantId  String
+  name      String
+  code      String
+  level     Int      @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, code])
+  @@index([tenantId])
+  @@map("designations")
+}
+
+// =========================================================================
+// IDENTITY, USERS & AUTHENTICATION
+// =========================================================================
+
+enum UserStatus {
+  ACTIVE
+  INVITED
+  SUSPENDED
+  DEACTIVATED
+}
+
+model User {
+  id             String       @id @default(cuid())
+  email          String       @unique
+  passwordHash   String
+  firstName      String
+  lastName       String
+  phone          String?
+  avatarUrl      String?
+  status         UserStatus   @default(ACTIVE)
+  isSuperAdmin   Boolean      @default(false)
+  emailVerified  Boolean      @default(false)
+  mfaEnabled     Boolean      @default(false)
+  mfaSecret      String?
+  lastLoginAt    DateTime?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  memberships    UserTenantMembership[]
+  userRoles      UserRoleMapping[]
+  sessions       UserSession[]
+  refreshTokens  RefreshToken[]
+  auditLogs      AuditLog[]
+
+  @@index([email])
+  @@index([status])
+  @@map("users")
+}
+
+model UserTenantMembership {
+  id        String       @id @default(cuid())
+  userId    String
+  tenantId  String
+  status    UserStatus   @default(ACTIVE)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tenant    Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, tenantId])
+  @@index([tenantId])
+  @@index([userId])
+  @@map("user_tenant_memberships")
+}
+
+// =========================================================================
+// ROLE-BASED ACCESS CONTROL (RBAC)
+// =========================================================================
+
+model Role {
+  id          String            @id @default(cuid())
+  tenantId    String?           // null means global system role
+  name        String
+  code        String
+  description String?
+  isSystem    Boolean           @default(false)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  tenant      Tenant?           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  permissions RolePermission[]
+  userRoles   UserRoleMapping[]
+
+  @@unique([tenantId, code])
+  @@index([tenantId])
+  @@map("roles")
+}
+
+model Permission {
+  id          String           @id @default(cuid())
+  code        String           @unique
+  module      String
+  action      String
+  description String?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  roles       RolePermission[]
+
+  @@index([module])
+  @@map("permissions")
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+  createdAt    DateTime   @default(now())
+
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+model UserRoleMapping {
+  id        String   @id @default(cuid())
+  userId    String
+  tenantId  String
+  roleId    String
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  role      Role     @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, tenantId, roleId])
+  @@index([tenantId])
+  @@index([userId])
+  @@map("user_role_mappings")
+}
+
+// =========================================================================
+// SESSIONS & REFRESH TOKEN ROTATION
+// =========================================================================
+
+model UserSession {
+  id         String    @id @default(cuid())
+  userId     String
+  tenantId   String?
+  tokenHash  String    @unique
+  ipAddress  String?
+  userAgent  String?
+  deviceType String?
+  expiresAt  DateTime
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tenant     Tenant?   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([tenantId])
+  @@map("user_sessions")
+}
+
+model RefreshToken {
+  id         String   @id @default(cuid())
+  userId     String
+  tenantId   String?
+  tokenHash  String   @unique
+  family     String   // UUID representing token rotation family to detect reuse attacks
+  isRevoked  Boolean  @default(false)
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tenant     Tenant?  @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([family])
+  @@map("refresh_tokens")
+}
+
+// =========================================================================
+// AUDIT LOGGING (ENTERPRISE AUDIT TRAIL)
+// =========================================================================
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  tenantId  String?
+  userId    String?
+  action    String
+  entity    String
+  entityId  String?
+  details   Json?
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  tenant    Tenant?  @relation(fields: [tenantId], references: [id], onDelete: SetNull)
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId])
+  @@index([userId])
+  @@index([action])
+  @@index([entity])
+  @@index([createdAt])
+  @@map("audit_logs")
+}

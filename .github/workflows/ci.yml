@@ -1,0 +1,68 @@
+name: NEXORA HR CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: nexora_user
+          POSTGRES_PASSWORD: nexora_secret_pass
+          POSTGRES_DB: nexora_hr
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v3
+        with:
+          version: 10
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile=false
+
+      - name: Generate Prisma Client
+        run: pnpm db:generate
+        env:
+          DATABASE_URL: postgresql://nexora_user:nexora_secret_pass@localhost:5432/nexora_hr?schema=public
+
+      - name: Run Lint
+        run: pnpm lint
+
+      - name: Build Monorepo
+        run: pnpm build
+        env:
+          DATABASE_URL: postgresql://nexora_user:nexora_secret_pass@localhost:5432/nexora_hr?schema=public
+          JWT_ACCESS_SECRET: test_access_secret_min_32_characters_here
+          JWT_REFRESH_SECRET: test_refresh_secret_min_32_characters_here
