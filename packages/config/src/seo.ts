@@ -6,7 +6,7 @@ export const SEO = {
   titleTemplate: '%s | ATS AI — Enterprise HRMS & AI-Powered ATS',
   defaultTitle: 'ATS AI — One Platform. Every Talent Journey.',
   defaultDescription:
-    'Next-generation AI-powered applicant tracking system, human resource management, automated payroll, attendance, performance, and workforce intelligence.',
+    'Next-generation AI-powered applicant tracking system (ATS), enterprise HRMS, automated payroll (PF, ESI, TDS), onboarding radar, attendance, 360 performance appraisals, and field workforce intelligence.',
   canonical: 'https://atsai.pro',
   openGraph: {
     type: 'website',
@@ -16,14 +16,6 @@ export const SEO = {
     title: 'ATS AI — One Platform. Every Talent Journey.',
     description:
       'Discover, recruit, onboard, manage, and pay your global workforce with enterprise AI precision.',
-    images: [
-      {
-        url: 'https://atsai.pro/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'ATS AI — AI-Powered Talent Acquisition & Human Capital Management Platform',
-      },
-    ],
   },
   twitter: {
     handle: '@atsaipro',
@@ -32,14 +24,21 @@ export const SEO = {
   },
   keywords: [
     'ATS AI',
+    'atsai.pro',
     'Applicant Tracking System',
-    'AI Recruitment',
-    'HRMS',
-    'Human Capital Management',
-    'Payroll Automation',
-    'Attendance Tracking',
-    'Field Service Management',
+    'AI Recruitment Software',
+    'AI Resume Screening & Scoring',
+    'Enterprise HRMS',
+    'Human Capital Management Platform',
+    'Employee Onboarding Software',
+    'Automated Payroll Software',
+    'India Statutory Payroll PF ESI TDS PT',
+    'Attendance & Shift Management',
+    'Field Service Workforce Tracking',
+    '360 Performance Appraisal & OKRs',
     'Multi-Tenant HR SaaS',
+    'Talent Acquisition Cloud',
+    'Workforce Intelligence',
   ],
 } as const;
 
