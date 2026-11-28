@@ -66,7 +66,6 @@ export default function DashboardPage() {
 
     updateClockAndGreeting();
     const interval = setInterval(updateClockAndGreeting, 10000);
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     return () => clearInterval(interval);
   }, []);
 

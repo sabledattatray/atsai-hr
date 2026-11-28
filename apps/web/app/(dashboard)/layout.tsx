@@ -67,9 +67,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         </div>
       )}
 
-      {/* Main Workspace Column with 100% Full Vertical Scroll */}
+      {/* Main Workspace Column: 100% Full Width edge-to-edge */}
       <div
-        className={`flex flex-col min-w-0 min-h-screen transition-all duration-200 ${
+        className={`w-full min-h-screen flex flex-col transition-all duration-200 ${
           collapsed ? 'md:pl-[76px]' : 'md:pl-[250px]'
         }`}
       >
@@ -79,7 +79,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           onToggleSidebar={() => setMobileSidebarOpen(!mobileSidebarOpen)}
         />
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 w-full min-w-0 pb-20">
+        <main className="flex-1 w-full p-4 sm:p-6 lg:p-8 space-y-6 min-w-0 pb-28">
           {children}
         </main>
       </div>
