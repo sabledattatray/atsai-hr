@@ -196,112 +196,114 @@ export default function AttendancePage() {
     <div className="space-y-6">
       {/* 1. Breadcrumbs & Header Section */}
       <div className="space-y-2">
-        <p className="text-xs font-medium text-[#64777c]">
+        <p className="text-xs font-mono text-[#708681] dark:text-[#9cb4ae]">
           Home <span className="mx-1">/</span> HR Management <span className="mx-1">/</span>{' '}
-          <span className="text-[#16292e] font-semibold">Attendance</span>
+          <span className="text-[#17333A] dark:text-[#e6f0ed] font-semibold">Attendance</span>
         </p>
 
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-[#1f786f] text-white flex items-center justify-center shadow-md">
+            <div className="w-10 h-10 rounded-xl bg-[#197D74] text-white flex items-center justify-center shadow-md">
               <CalendarCheck className="w-5 h-5 stroke-[2.2]" />
             </div>
             <div>
               <div className="flex items-center space-x-2.5">
-                <h1 className="text-2xl font-extrabold text-[#16292e] tracking-tight">Attendance</h1>
-                <span className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-[#102f32] text-[10px] font-mono text-[#bef264]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#bef264] animate-pulse" />
-                  <span>LIVE · 12 OFFICES</span>
+                <h1 className="text-2xl font-extrabold text-[#17333A] dark:text-[#e6f0ed] tracking-tight font-hero">
+                  Attendance Register
+                </h1>
+                <span className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-[#103332] text-[10px] font-mono text-[#C7E86B]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C7E86B] animate-pulse" />
+                  <span>LIVE · 12 HUBS</span>
                 </span>
               </div>
-              <p className="text-xs text-[#64777c] mt-0.5">
-                Global real-time attendance tracking across hubs and field operations.
+              <p className="text-xs text-[#708681] dark:text-[#9cb4ae] mt-0.5">
+                Global real-time attendance tracking across organization hubs and field operations.
               </p>
             </div>
           </div>
 
           <div className="flex items-center space-x-3">
-            <div className="flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-[#fbfaf5] border border-[#d6ded7] text-xs font-semibold text-[#16292e]">
-              <Calendar className="w-3.5 h-3.5 text-[#1f786f]" />
-              <span>04 Sep 2026</span>
+            <div className="flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-[#FBFAF6] dark:bg-[#162728] border border-[#D8E0D8] dark:border-[#233e3b] text-xs font-semibold text-[#17333A] dark:text-[#e6f0ed]">
+              <Calendar className="w-3.5 h-3.5 text-[#197D74]" />
+              <span>28 Nov 2026</span>
             </div>
-            <button className="px-3.5 py-1.5 rounded-xl border border-[#d6ded7] bg-[#fbfaf5] hover:bg-white text-xs font-bold text-[#16292e] flex items-center space-x-1.5 shadow-sm transition">
-              <Download className="w-3.5 h-3.5 text-[#1f786f]" />
-              <span>Export</span>
+            <button className="px-3.5 py-1.5 rounded-xl border border-[#D8E0D8] dark:border-[#233e3b] bg-[#FBFAF6] dark:bg-[#162728] hover:bg-white text-xs font-bold text-[#17333A] dark:text-[#e6f0ed] flex items-center space-x-1.5 shadow-sm transition">
+              <Download className="w-3.5 h-3.5 text-[#197D74]" />
+              <span>Export CSV</span>
             </button>
           </div>
         </div>
       </div>
 
-      {/* 2. Today's Attendance Snapshot (6-Card KPI Row - Exact match) */}
-      <div className="bg-[#fbfaf5] border border-[#d6ded7] rounded-2xl p-5 shadow-sm space-y-4">
-        <div className="flex items-center justify-between pb-2 border-b border-[#e3e9e2]">
-          <h3 className="text-sm font-bold text-[#16292e]">Today&apos;s Attendance Snapshot</h3>
-          <span className="text-[11px] font-mono text-[#1f786f] font-semibold flex items-center space-x-1.5">
-            <span className="w-2 h-2 rounded-full bg-[#1f786f] animate-ping" />
+      {/* 2. Today's Attendance Snapshot (6-Card KPI Row) */}
+      <div className="bg-[#FBFAF6] dark:bg-[#162728] border border-[#D8E0D8] dark:border-[#233e3b] rounded-2xl p-5 shadow-sm space-y-4">
+        <div className="flex items-center justify-between pb-2 border-b border-[#D8E0D8] dark:border-[#233e3b]">
+          <h3 className="text-sm font-bold text-[#17333A] dark:text-[#e6f0ed] font-hero">Today&apos;s Attendance Snapshot</h3>
+          <span className="text-[11px] font-mono text-[#197D74] dark:text-[#C7E86B] font-semibold flex items-center space-x-1.5">
+            <span className="w-2 h-2 rounded-full bg-[#197D74] dark:bg-[#C7E86B] animate-ping" />
             <span>Live Sync Active</span>
           </span>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-6 gap-3">
           {/* Present */}
-          <div className="p-4 rounded-xl bg-[#dbeee5]/60 border border-[#b8dfce] space-y-1">
+          <div className="p-4 rounded-xl bg-[#E5F1ED]/70 dark:bg-[#122826] border border-[#A1C8B9]/50 space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-2xl font-extrabold text-[#1f786f]">9</span>
-              <span className="text-[9px] font-bold text-[#1f786f] uppercase">LIVE</span>
+              <span className="text-2xl font-extrabold text-[#197D74] dark:text-[#C7E86B] font-hero">231</span>
+              <span className="text-[9px] font-bold text-[#197D74] dark:text-[#C7E86B] uppercase font-mono">LIVE</span>
             </div>
-            <h4 className="text-xs font-bold text-[#16292e]">Present</h4>
-            <p className="text-[10px] text-[#496668]">Checked in on schedule</p>
+            <h4 className="text-xs font-bold text-[#17333A] dark:text-[#e6f0ed]">Present</h4>
+            <p className="text-[10px] text-[#708681] dark:text-[#9cb4ae]">Checked in on schedule</p>
           </div>
 
           {/* Absent */}
-          <div className="p-4 rounded-xl bg-[#f8dfd6]/60 border border-[#eec0b3] space-y-1">
+          <div className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200/50 dark:border-rose-900/40 space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-2xl font-extrabold text-[#b54f3d]">3</span>
-              <span className="text-[9px] font-bold text-[#b54f3d] uppercase">ALERT</span>
+              <span className="text-2xl font-extrabold text-[#D65C5C] font-hero">5</span>
+              <span className="text-[9px] font-bold text-[#D65C5C] uppercase font-mono">ALERT</span>
             </div>
-            <h4 className="text-xs font-bold text-[#16292e]">Absent</h4>
-            <p className="text-[10px] text-[#496668]">Unexcused absence</p>
+            <h4 className="text-xs font-bold text-[#17333A] dark:text-[#e6f0ed]">Absent</h4>
+            <p className="text-[10px] text-[#708681] dark:text-[#9cb4ae]">Unexcused absence</p>
           </div>
 
           {/* Late */}
-          <div className="p-4 rounded-xl bg-[#f7edc9]/60 border border-[#ebd48a] space-y-1">
+          <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/50 dark:border-amber-900/40 space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-2xl font-extrabold text-[#946c1d]">3</span>
-              <span className="text-[9px] font-bold text-[#946c1d] uppercase">REVIEW</span>
+              <span className="text-2xl font-extrabold text-[#D9A52C] font-hero">9</span>
+              <span className="text-[9px] font-bold text-[#D9A52C] uppercase font-mono">REVIEW</span>
             </div>
-            <h4 className="text-xs font-bold text-[#16292e]">Late</h4>
-            <p className="text-[10px] text-[#496668]">Late arrival recorded</p>
+            <h4 className="text-xs font-bold text-[#17333A] dark:text-[#e6f0ed]">Late</h4>
+            <p className="text-[10px] text-[#708681] dark:text-[#9cb4ae]">Late arrival recorded</p>
           </div>
 
           {/* Half Day */}
-          <div className="p-4 rounded-xl bg-[#f7edc9]/60 border border-[#ebd48a] space-y-1">
+          <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/50 dark:border-amber-900/40 space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-2xl font-extrabold text-[#946c1d]">3</span>
-              <span className="text-[9px] font-bold text-[#946c1d] uppercase">PARTIAL</span>
+              <span className="text-2xl font-extrabold text-[#D9A52C] font-hero">4</span>
+              <span className="text-[9px] font-bold text-[#D9A52C] uppercase font-mono">PARTIAL</span>
             </div>
-            <h4 className="text-xs font-bold text-[#16292e]">Half Day</h4>
-            <p className="text-[10px] text-[#496668]">Partial day recorded</p>
+            <h4 className="text-xs font-bold text-[#17333A] dark:text-[#e6f0ed]">Half Day</h4>
+            <p className="text-[10px] text-[#708681] dark:text-[#9cb4ae]">Partial day recorded</p>
           </div>
 
           {/* Remote */}
-          <div className="p-4 rounded-xl bg-[#dbeee5]/60 border border-[#b8dfce] space-y-1">
+          <div className="p-4 rounded-xl bg-[#E5F1ED]/70 dark:bg-[#122826] border border-[#A1C8B9]/50 space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-2xl font-extrabold text-[#1f786f]">3</span>
-              <span className="text-[9px] font-bold text-[#1f786f] uppercase">WFH</span>
+              <span className="text-2xl font-extrabold text-[#197D74] dark:text-[#C7E86B] font-hero">25</span>
+              <span className="text-[9px] font-bold text-[#197D74] dark:text-[#C7E86B] uppercase font-mono">WFH</span>
             </div>
-            <h4 className="text-xs font-bold text-[#16292e]">Remote</h4>
-            <p className="text-[10px] text-[#496668]">Approved WFH location</p>
+            <h4 className="text-xs font-bold text-[#17333A] dark:text-[#e6f0ed]">Remote</h4>
+            <p className="text-[10px] text-[#708681] dark:text-[#9cb4ae]">Approved WFH location</p>
           </div>
 
           {/* On Leave */}
-          <div className="p-4 rounded-xl bg-[#e7eee7]/60 border border-[#d6ded7] space-y-1">
+          <div className="p-4 rounded-xl bg-[#F5F5EF] dark:bg-[#1a2f30] border border-[#D8E0D8] dark:border-[#233e3b] space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-2xl font-extrabold text-[#496668]">3</span>
-              <span className="text-[9px] font-bold text-[#496668] uppercase">LEAVE</span>
+              <span className="text-2xl font-extrabold text-[#708681] dark:text-[#9cb4ae] font-hero">12</span>
+              <span className="text-[9px] font-bold text-[#708681] uppercase font-mono">LEAVE</span>
             </div>
-            <h4 className="text-xs font-bold text-[#16292e]">On Leave</h4>
-            <p className="text-[10px] text-[#496668]">Scheduled paid leave</p>
+            <h4 className="text-xs font-bold text-[#17333A] dark:text-[#e6f0ed]">On Leave</h4>
+            <p className="text-[10px] text-[#708681] dark:text-[#9cb4ae]">Scheduled paid leave</p>
           </div>
         </div>
       </div>

@@ -1,30 +1,97 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;700;800&family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
+  /* PRIMARY COLORS */
+  --color-sidebar: #103332;
+  --color-sidebar-hover: #194844;
+  --color-sidebar-active: #197D74;
+  --color-primary: #197D74;
+  --color-primary-hover: #14665F;
+  --color-primary-soft: #E5F1ED;
+
+  /* BACKGROUND COLORS */
+  --color-background: #F3F2EA;
+  --color-surface: #FBFAF6;
+  --color-surface-secondary: #F5F5EF;
+  --color-hero: #203B38;
+  --color-white: #FFFFFF;
+
+  /* ACCENT COLORS */
+  --color-accent-lime: #C7E86B;
+  --color-accent-amber: #D9A52C;
+  --color-accent-sage: #A1C8B9;
+  --color-accent-coral: #E58B78;
+
+  /* TEXT COLORS */
+  --color-text-primary: #17333A;
+  --color-text-secondary: #708681;
+  --color-text-muted: #91A29B;
+  --color-text-inverse: #F8F8F1;
+
+  /* BORDER COLORS */
+  --color-border: #D8E0D8;
+  --color-border-strong: #C5D2CA;
+
+  /* STATUS COLORS */
+  --color-success: #19836F;
+  --color-warning: #D9A52C;
+  --color-danger: #D65C5C;
+  --color-info: #438FA6;
+
+  /* FONTS */
   --font-manrope: 'Manrope', system-ui, sans-serif;
+  --font-bricolage: 'Bricolage Grotesque', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+
+.dark {
+  /* DARK THEME TOKENS */
+  --color-sidebar: #091e1d;
+  --color-sidebar-hover: #112d2c;
+  --color-sidebar-active: #197D74;
+  --color-primary: #197D74;
+  --color-primary-hover: #14665F;
+  --color-primary-soft: #122826;
+
+  --color-background: #111e1f;
+  --color-surface: #162728;
+  --color-surface-secondary: #1a2f30;
+  --color-hero: #132726;
+  --color-white: #1c3234;
+
+  --color-text-primary: #e6f0ed;
+  --color-text-secondary: #9cb4ae;
+  --color-text-muted: #6b8680;
+  --color-text-inverse: #17333A;
+
+  --color-border: #233e3b;
+  --color-border-strong: #2c4d4a;
 }
 
 body {
-  font-family: 'Manrope', system-ui, sans-serif;
-  background-color: #f2f0e8;
-  color: #16292e;
+  font-family: var(--font-manrope);
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
 }
 
-/* SmartHR FSM Chamfered Grid Card */
+/* Master Chamfered Grid Cards and Hero */
 .fsm-chamfer {
   clip-path: polygon(
-    28px 0%,
-    calc(100% - 28px) 0%,
-    100% 28px,
-    100% calc(100% - 28px),
-    calc(100% - 28px) 100%,
-    28px 100%,
-    0% calc(100% - 28px),
-    0% 28px
+    24px 0%,
+    calc(100% - 24px) 0%,
+    100% 24px,
+    100% calc(100% - 24px),
+    calc(100% - 24px) 100%,
+    24px 100%,
+    0% calc(100% - 24px),
+    0% 24px
   );
 }
 
@@ -41,6 +108,22 @@ body {
 .fsm-grid-pattern {
   background-size: 24px 24px;
   background-image: 
-    linear-gradient(to right, rgba(31, 120, 111, 0.12) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(31, 120, 111, 0.12) 1px, transparent 1px);
+    linear-gradient(to right, rgba(199, 232, 107, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(199, 232, 107, 0.08) 1px, transparent 1px);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-secondary);
 }
