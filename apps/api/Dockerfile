@@ -5,6 +5,7 @@ WORKDIR /app
 # Dependencies Stage
 FROM base AS dependencies
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml* ./
+COPY packages/config/package.json ./packages/config/
 COPY packages/database/package.json ./packages/database/
 COPY packages/types/package.json ./packages/types/
 COPY packages/validation/package.json ./packages/validation/
@@ -15,6 +16,7 @@ RUN pnpm install --frozen-lockfile=false
 # Build Stage
 FROM dependencies AS builder
 COPY . .
+RUN pnpm --filter @atsai/config build
 RUN pnpm --filter @nexora/database db:generate
 RUN pnpm --filter @nexora/types build
 RUN pnpm --filter @nexora/validation build

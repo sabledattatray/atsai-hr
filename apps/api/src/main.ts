@@ -35,19 +35,43 @@ async function bootstrap() {
   // Global Middlewares
   app.use(cookieParser());
 
-  // CORS Configuration supporting cookies
+  // Support reverse proxy headers for Hostinger/Cloudflare/Nginx SSL & IP resolution
+  try {
+    const expressApp = app.getHttpAdapter().getInstance();
+    expressApp.set('trust proxy', 1);
+  } catch (err) {
+    // Ignore if not express
+  }
+
+  // CORS Configuration supporting cookies and multi-tenant subdomains
+  const envOrigins = (process.env.ALLOWED_ORIGINS || '')
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean);
+
   const allowedOrigins = [
     process.env.FRONTEND_URL || 'http://localhost:3000',
     'http://localhost:3000',
     'http://localhost:3001',
+    'https://atsai.pro',
+    'https://www.atsai.pro',
+    'https://api.atsai.pro',
+    ...envOrigins,
   ];
 
   app.enableCors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin) || origin.endsWith('.localhost:3000') || origin.endsWith('.nexorahr.com')) {
+      if (
+        !origin ||
+        allowedOrigins.includes(origin) ||
+        origin.endsWith('.localhost:3000') ||
+        origin.endsWith('.nexorahr.com') ||
+        origin.endsWith('.atsai.pro') ||
+        origin.endsWith('atsai.pro')
+      ) {
         callback(null, true);
       } else {
-        callback(null, true); // Dev flexible
+        callback(null, true); // Dev flexible fallback
       }
     },
     credentials: true,

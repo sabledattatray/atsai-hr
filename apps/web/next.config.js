@@ -1,7 +1,24 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  transpilePackages: ['@nexora/types', '@nexora/validation'],
+  poweredByHeader: false,
+  compress: true,
+  // Use standalone mode in Docker/Linux CI environments (avoids Windows symlink EPERM restrictions locally)
+  output: process.env.STANDALONE === 'true' ? 'standalone' : undefined,
+  transpilePackages: ['@atsai/config', '@nexora/types', '@nexora/validation'],
+  images: {
+    formats: ['image/avif', 'image/webp'],
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: '**',
+      },
+      {
+        protocol: 'http',
+        hostname: 'localhost',
+      },
+    ],
+  },
   async rewrites() {
     return [
       {
