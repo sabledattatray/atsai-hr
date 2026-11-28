@@ -76,10 +76,10 @@ export default function PayrollPage() {
 
         <div className="flex items-center space-x-2.5">
           <div className="flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-[#FBFAF6] dark:bg-[#162728] border border-[#D8E0D8] dark:border-[#233e3b] text-xs font-semibold text-[#17333A] dark:text-[#e6f0ed]">
-            <Calendar className="w-3.5 h-3.5 text-[#197D74]" />
+            <Calendar className="w-3.5 h-3.5 text-[#2563EB]" />
             <span>November 2026 Cycle</span>
           </div>
-          <button className="px-3.5 py-1.5 bg-[#197D74] hover:bg-[#14665F] text-white rounded-lg text-xs font-bold shadow-sm shadow-[#197D74]/20 transition flex items-center space-x-1.5">
+          <button className="px-3.5 py-1.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-lg text-xs font-bold shadow-sm shadow-[#2563EB]/20 transition flex items-center space-x-1.5">
             <CheckCircle2 className="w-3.5 h-3.5" />
             <span>Run Final Disbursement</span>
           </button>
@@ -95,7 +95,7 @@ export default function PayrollPage() {
           comparison="+3.1%"
           isPositive={true}
           progressPercent={94}
-          progressColor="bg-[#197D74]"
+          progressColor="bg-[#2563EB]"
           icon={DollarSign}
         />
         <StatCard
@@ -105,7 +105,7 @@ export default function PayrollPage() {
           comparison="+6.2%"
           isPositive={true}
           progressPercent={94}
-          progressColor="bg-[#19836F]"
+          progressColor="bg-[#2563EB]"
           icon={CheckCircle2}
         />
         <StatCard
@@ -143,7 +143,7 @@ export default function PayrollPage() {
             onClick={() => window.print()}
             className="px-3 py-1.5 rounded-lg border border-[#D8E0D8] dark:border-[#233e3b] bg-[#FBFAF6] dark:bg-[#162728] hover:bg-white text-xs font-semibold text-[#17333A] dark:text-[#e6f0ed] flex items-center space-x-1.5 shadow-sm transition"
           >
-            <Download className="w-3.5 h-3.5 text-[#197D74]" />
+            <Download className="w-3.5 h-3.5 text-[#2563EB]" />
             <span>Download All Payslips</span>
           </button>
         </div>
@@ -169,14 +169,14 @@ export default function PayrollPage() {
                   </td>
                   <td className="px-4 py-3.5 font-mono text-[#17333A] dark:text-[#e6f0ed] font-bold">{item.gross}</td>
                   <td className="px-4 py-3.5 font-mono text-rose-600">{item.deductions}</td>
-                  <td className="px-4 py-3.5 font-mono text-[#19836F] dark:text-[#C7E86B] font-extrabold">{item.net}</td>
+                  <td className="px-4 py-3.5 font-mono text-[#2563EB] dark:text-[#60A5FA] font-extrabold">{item.net}</td>
                   <td className="px-4 py-3.5">
                     <StatusBadge status={item.status} />
                   </td>
                   <td className="px-4 py-3.5 text-right">
                     <button
                       onClick={() => alert(`Downloading payslip for ${item.employee} (${item.id})`)}
-                      className="inline-flex items-center space-x-1 text-[#197D74] dark:text-[#C7E86B] font-semibold hover:underline"
+                      className="inline-flex items-center space-x-1 text-[#2563EB] dark:text-[#60A5FA] font-semibold hover:underline"
                     >
                       <FileText className="w-3.5 h-3.5" />
                       <span>PDF</span>

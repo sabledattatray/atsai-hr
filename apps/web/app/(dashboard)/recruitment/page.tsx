@@ -115,7 +115,7 @@ export default function RecruitmentPage() {
         </div>
 
         <div className="flex items-center space-x-2.5">
-          <button className="px-3.5 py-1.5 bg-[#197D74] hover:bg-[#14665F] text-white rounded-lg text-xs font-bold shadow-sm shadow-[#197D74]/20 transition flex items-center space-x-1.5">
+          <button className="px-3.5 py-1.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-lg text-xs font-bold shadow-sm shadow-[#2563EB]/20 transition flex items-center space-x-1.5">
             <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
             <span>Create Requisition</span>
           </button>
@@ -128,7 +128,7 @@ export default function RecruitmentPage() {
           onClick={() => setActiveTab('pipeline')}
           className={`px-3 py-1.5 rounded-lg transition ${
             activeTab === 'pipeline'
-              ? 'bg-[#197D74] text-white'
+              ? 'bg-[#2563EB] text-white'
               : 'text-[#708681] hover:text-[#17333A] dark:hover:text-white'
           }`}
         >
@@ -138,7 +138,7 @@ export default function RecruitmentPage() {
           onClick={() => setActiveTab('jobs')}
           className={`px-3 py-1.5 rounded-lg transition ${
             activeTab === 'jobs'
-              ? 'bg-[#197D74] text-white'
+              ? 'bg-[#2563EB] text-white'
               : 'text-[#708681] hover:text-[#17333A] dark:hover:text-white'
           }`}
         >
@@ -164,7 +164,7 @@ export default function RecruitmentPage() {
                 {col.candidates.map((cand) => (
                   <div
                     key={cand.name}
-                    className="p-3 rounded-lg bg-[#F3F2EA] dark:bg-[#111e1f] border border-[#D8E0D8] dark:border-[#233e3b] space-y-1 hover:border-[#197D74] transition cursor-pointer"
+                    className="p-3 rounded-lg bg-[#F3F2EA] dark:bg-[#111e1f] border border-[#D8E0D8] dark:border-[#233e3b] space-y-1 hover:border-[#2563EB] transition cursor-pointer"
                   >
                     <p className="text-xs font-bold text-[#17333A] dark:text-[#e6f0ed]">{cand.name}</p>
                     <p className="text-[11px] text-[#708681]">{cand.role}</p>
@@ -200,7 +200,7 @@ export default function RecruitmentPage() {
                   </td>
                   <td className="px-5 py-3.5 text-[#708681] dark:text-[#9cb4ae]">{job.department}</td>
                   <td className="px-5 py-3.5 text-[#708681] dark:text-[#9cb4ae] font-mono">{job.location}</td>
-                  <td className="px-5 py-3.5 font-mono text-[#197D74] dark:text-[#C7E86B] font-bold">
+                  <td className="px-5 py-3.5 font-mono text-[#2563EB] dark:text-[#60A5FA] font-bold">
                     {job.applicants} candidates
                   </td>
                   <td className="px-5 py-3.5 text-right">

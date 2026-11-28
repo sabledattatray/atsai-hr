@@ -292,7 +292,7 @@ export default function EmployeeDetailPage() {
               </div>
               <div>
                 <span className="text-slate-500 block">Bank Account Number</span>
-                <span className="font-mono text-sm text-emerald-400 font-medium">
+                <span className="font-mono text-sm text-blue-400 font-medium">
                   {employee.accountNumber || '••••••••••••'}
                 </span>
               </div>

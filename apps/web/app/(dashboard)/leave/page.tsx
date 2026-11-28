@@ -32,7 +32,7 @@ export default function LeavePage() {
             Track employee leave balances, holiday calendars, and pending manager approvals.
           </p>
         </div>
-        <button className="px-3.5 py-1.5 bg-[#197D74] hover:bg-[#14665F] text-white rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
+        <button className="px-3.5 py-1.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
           <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
           <span>Apply Leave</span>
         </button>
@@ -40,8 +40,8 @@ export default function LeavePage() {
 
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
         <StatCard label="Pending Requests" value="2" description="Awaiting manager sign-off" progressPercent={50} progressColor="bg-[#D9A52C]" />
-        <StatCard label="Approved Today" value="12" description="Employees on planned leave" progressPercent={85} progressColor="bg-[#19836F]" />
-        <StatCard label="Leave Allowance" value="24" description="Average annual quota days" progressPercent={70} progressColor="bg-[#197D74]" />
+        <StatCard label="Approved Today" value="12" description="Employees on planned leave" progressPercent={85} progressColor="bg-[#2563EB]" />
+        <StatCard label="Leave Allowance" value="24" description="Average annual quota days" progressPercent={70} progressColor="bg-[#2563EB]" />
         <StatCard label="Upcoming Holidays" value="2" description="In next 30 days" progressPercent={30} progressColor="bg-[#438FA6]" />
       </div>
 
@@ -55,7 +55,7 @@ export default function LeavePage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Filter applications..."
-              className="w-full bg-[#F3F2EA] dark:bg-[#111e1f] border border-[#D8E0D8] dark:border-[#233e3b] rounded-lg pl-8 pr-3 py-1.5 text-xs text-[#17333A] dark:text-[#e6f0ed] focus:outline-none focus:border-[#197D74]"
+              className="w-full bg-[#F3F2EA] dark:bg-[#111e1f] border border-[#D8E0D8] dark:border-[#233e3b] rounded-lg pl-8 pr-3 py-1.5 text-xs text-[#17333A] dark:text-[#e6f0ed] focus:outline-none focus:border-[#2563EB]"
             />
           </div>
         </div>
@@ -86,7 +86,7 @@ export default function LeavePage() {
                   <td className="px-4 py-3.5 text-right space-x-1.5">
                     {l.status === 'pending' ? (
                       <>
-                        <button onClick={() => handleAction(l.id, 'approved')} className="px-2 py-1 bg-[#19836F] hover:bg-[#14665F] text-white rounded text-[11px] font-semibold transition">Approve</button>
+                        <button onClick={() => handleAction(l.id, 'approved')} className="px-2 py-1 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded text-[11px] font-semibold transition">Approve</button>
                         <button onClick={() => handleAction(l.id, 'rejected')} className="px-2 py-1 bg-rose-100 text-rose-700 rounded text-[11px] font-semibold transition">Reject</button>
                       </>
                     ) : (

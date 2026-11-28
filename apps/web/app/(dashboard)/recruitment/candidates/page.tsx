@@ -26,16 +26,16 @@ export default function CandidatesPage() {
             Review active candidate profiles, evaluation scorecards, and interview outcomes.
           </p>
         </div>
-        <button className="px-3.5 py-1.5 bg-[#197D74] hover:bg-[#14665F] text-white rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
+        <button className="px-3.5 py-1.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
           <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
           <span>Add Candidate</span>
         </button>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-        <StatCard label="Active Candidates" value="142" description="In hiring pipeline" progressPercent={75} progressColor="bg-[#197D74]" />
+        <StatCard label="Active Candidates" value="142" description="In hiring pipeline" progressPercent={75} progressColor="bg-[#2563EB]" />
         <StatCard label="In Interview" value="28" description="Technical & leadership rounds" progressPercent={60} progressColor="bg-[#D9A52C]" />
-        <StatCard label="Offers Out" value="6" description="Awaiting candidate reply" progressPercent={85} progressColor="bg-[#19836F]" />
+        <StatCard label="Offers Out" value="6" description="Awaiting candidate reply" progressPercent={85} progressColor="bg-[#2563EB]" />
         <StatCard label="Offer Accept Rate" value="84%" description="Industry benchmark: 75%" progressPercent={84} progressColor="bg-[#438FA6]" />
       </div>
 
@@ -61,10 +61,10 @@ export default function CandidatesPage() {
                   </td>
                   <td className="px-4 py-3.5 text-[#17333A] dark:text-[#e6f0ed]">{c.role}</td>
                   <td className="px-4 py-3.5 font-mono text-[#708681]">{c.experience}</td>
-                  <td className="px-4 py-3.5 font-mono font-bold text-[#19836F] dark:text-[#bef264]">{c.rating} / 5.0</td>
+                  <td className="px-4 py-3.5 font-mono font-bold text-[#2563EB] dark:text-[#60A5FA]">{c.rating} / 5.0</td>
                   <td className="px-4 py-3.5"><StatusBadge status="pending" label={c.stage} /></td>
                   <td className="px-4 py-3.5 text-right">
-                    <button className="text-xs text-[#197D74] font-bold hover:underline">View Dossier</button>
+                    <button className="text-xs text-[#2563EB] font-bold hover:underline">View Dossier</button>
                   </td>
                 </tr>
               ))}

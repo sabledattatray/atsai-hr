@@ -179,7 +179,7 @@ export default function AttendancePage() {
     switch (status) {
       case 'Present':
       case 'Remote':
-        return 'bg-[#dbeee5] text-[#1f786f] border-[#b8dfce]';
+        return 'bg-[#dbeee5] text-[#2563EB] border-[#b8dfce]';
       case 'Late':
       case 'Half Day':
         return 'bg-[#f7edc9] text-[#946c1d] border-[#ebd48a]';
@@ -203,7 +203,7 @@ export default function AttendancePage() {
 
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-[#197D74] text-white flex items-center justify-center shadow-md">
+            <div className="w-10 h-10 rounded-xl bg-[#2563EB] text-white flex items-center justify-center shadow-md">
               <CalendarCheck className="w-5 h-5 stroke-[2.2]" />
             </div>
             <div>
@@ -211,8 +211,8 @@ export default function AttendancePage() {
                 <h1 className="text-2xl font-extrabold text-[#17333A] dark:text-[#e6f0ed] tracking-tight font-hero">
                   Attendance Register
                 </h1>
-                <span className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-[#103332] text-[10px] font-mono text-[#C7E86B]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#C7E86B] animate-pulse" />
+                <span className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-[#0F172A] text-[10px] font-mono text-[#60A5FA]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#60A5FA] animate-pulse" />
                   <span>LIVE · 12 HUBS</span>
                 </span>
               </div>
@@ -224,11 +224,11 @@ export default function AttendancePage() {
 
           <div className="flex items-center space-x-3">
             <div className="flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-[#FBFAF6] dark:bg-[#162728] border border-[#D8E0D8] dark:border-[#233e3b] text-xs font-semibold text-[#17333A] dark:text-[#e6f0ed]">
-              <Calendar className="w-3.5 h-3.5 text-[#197D74]" />
+              <Calendar className="w-3.5 h-3.5 text-[#2563EB]" />
               <span>28 Nov 2026</span>
             </div>
             <button className="px-3.5 py-1.5 rounded-xl border border-[#D8E0D8] dark:border-[#233e3b] bg-[#FBFAF6] dark:bg-[#162728] hover:bg-white text-xs font-bold text-[#17333A] dark:text-[#e6f0ed] flex items-center space-x-1.5 shadow-sm transition">
-              <Download className="w-3.5 h-3.5 text-[#197D74]" />
+              <Download className="w-3.5 h-3.5 text-[#2563EB]" />
               <span>Export CSV</span>
             </button>
           </div>
@@ -239,18 +239,18 @@ export default function AttendancePage() {
       <div className="bg-[#FBFAF6] dark:bg-[#162728] border border-[#D8E0D8] dark:border-[#233e3b] rounded-2xl p-5 shadow-sm space-y-4">
         <div className="flex items-center justify-between pb-2 border-b border-[#D8E0D8] dark:border-[#233e3b]">
           <h3 className="text-sm font-bold text-[#17333A] dark:text-[#e6f0ed] font-hero">Today&apos;s Attendance Snapshot</h3>
-          <span className="text-[11px] font-mono text-[#197D74] dark:text-[#C7E86B] font-semibold flex items-center space-x-1.5">
-            <span className="w-2 h-2 rounded-full bg-[#197D74] dark:bg-[#C7E86B] animate-ping" />
+          <span className="text-[11px] font-mono text-[#2563EB] dark:text-[#60A5FA] font-semibold flex items-center space-x-1.5">
+            <span className="w-2 h-2 rounded-full bg-[#2563EB] dark:bg-[#60A5FA] animate-ping" />
             <span>Live Sync Active</span>
           </span>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-6 gap-3">
           {/* Present */}
-          <div className="p-4 rounded-xl bg-[#E5F1ED]/70 dark:bg-[#122826] border border-[#A1C8B9]/50 space-y-1">
+          <div className="p-4 rounded-xl bg-[#EFF6FF]/70 dark:bg-[#0F172A] border border-[#93C5FD]/50 space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-2xl font-extrabold text-[#197D74] dark:text-[#C7E86B] font-hero">231</span>
-              <span className="text-[9px] font-bold text-[#197D74] dark:text-[#C7E86B] uppercase font-mono">LIVE</span>
+              <span className="text-2xl font-extrabold text-[#2563EB] dark:text-[#60A5FA] font-hero">231</span>
+              <span className="text-[9px] font-bold text-[#2563EB] dark:text-[#60A5FA] uppercase font-mono">LIVE</span>
             </div>
             <h4 className="text-xs font-bold text-[#17333A] dark:text-[#e6f0ed]">Present</h4>
             <p className="text-[10px] text-[#708681] dark:text-[#9cb4ae]">Checked in on schedule</p>
@@ -287,10 +287,10 @@ export default function AttendancePage() {
           </div>
 
           {/* Remote */}
-          <div className="p-4 rounded-xl bg-[#E5F1ED]/70 dark:bg-[#122826] border border-[#A1C8B9]/50 space-y-1">
+          <div className="p-4 rounded-xl bg-[#EFF6FF]/70 dark:bg-[#0F172A] border border-[#93C5FD]/50 space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-2xl font-extrabold text-[#197D74] dark:text-[#C7E86B] font-hero">25</span>
-              <span className="text-[9px] font-bold text-[#197D74] dark:text-[#C7E86B] uppercase font-mono">WFH</span>
+              <span className="text-2xl font-extrabold text-[#2563EB] dark:text-[#60A5FA] font-hero">25</span>
+              <span className="text-[9px] font-bold text-[#2563EB] dark:text-[#60A5FA] uppercase font-mono">WFH</span>
             </div>
             <h4 className="text-xs font-bold text-[#17333A] dark:text-[#e6f0ed]">Remote</h4>
             <p className="text-[10px] text-[#708681] dark:text-[#9cb4ae]">Approved WFH location</p>
@@ -317,14 +317,14 @@ export default function AttendancePage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search employee or ID..."
-            className="w-full bg-[#f2f0e8] border border-[#d6ded7] rounded-xl pl-9 pr-3 py-1.5 text-xs text-[#16292e] focus:outline-none focus:border-[#1f786f]"
+            className="w-full bg-[#f2f0e8] border border-[#d6ded7] rounded-xl pl-9 pr-3 py-1.5 text-xs text-[#16292e] focus:outline-none focus:border-[#2563EB]"
           />
         </div>
 
         <select
           value={selectedOffice}
           onChange={(e) => setSelectedOffice(e.target.value)}
-          className="bg-[#f2f0e8] border border-[#d6ded7] rounded-xl px-3 py-1.5 text-xs text-[#16292e] focus:outline-none focus:border-[#1f786f]"
+          className="bg-[#f2f0e8] border border-[#d6ded7] rounded-xl px-3 py-1.5 text-xs text-[#16292e] focus:outline-none focus:border-[#2563EB]"
         >
           <option value="">All Offices</option>
           <option value="Bangalore HQ">Bangalore HQ</option>
@@ -336,7 +336,7 @@ export default function AttendancePage() {
         <select
           value={selectedDept}
           onChange={(e) => setSelectedDept(e.target.value)}
-          className="bg-[#f2f0e8] border border-[#d6ded7] rounded-xl px-3 py-1.5 text-xs text-[#16292e] focus:outline-none focus:border-[#1f786f]"
+          className="bg-[#f2f0e8] border border-[#d6ded7] rounded-xl px-3 py-1.5 text-xs text-[#16292e] focus:outline-none focus:border-[#2563EB]"
         >
           <option value="">All Departments</option>
           <option value="Engineering">Engineering</option>
@@ -349,7 +349,7 @@ export default function AttendancePage() {
         <select
           value={selectedStatus}
           onChange={(e) => setSelectedStatus(e.target.value)}
-          className="bg-[#f2f0e8] border border-[#d6ded7] rounded-xl px-3 py-1.5 text-xs text-[#16292e] focus:outline-none focus:border-[#1f786f]"
+          className="bg-[#f2f0e8] border border-[#d6ded7] rounded-xl px-3 py-1.5 text-xs text-[#16292e] focus:outline-none focus:border-[#2563EB]"
         >
           <option value="">All Statuses</option>
           <option value="Present">Present</option>
@@ -381,7 +381,7 @@ export default function AttendancePage() {
             <h3 className="text-sm font-bold text-[#16292e]">Global Attendance Register</h3>
             <p className="text-xs text-[#64777c] mt-0.5">Individual check-in stamps and calculated shift hours.</p>
           </div>
-          <span className="px-3 py-1 rounded-full bg-[#e7eee7] border border-[#d6ded7] text-xs font-bold text-[#1f786f]">
+          <span className="px-3 py-1 rounded-full bg-[#e7eee7] border border-[#d6ded7] text-xs font-bold text-[#2563EB]">
             Daily Records ({filteredAttendance.length})
           </span>
         </div>
@@ -407,7 +407,7 @@ export default function AttendancePage() {
                 <tr key={row.id} className="hover:bg-[#f5f6ed] transition">
                   <td className="px-5 py-3.5">
                     <div className="flex items-center space-x-2.5">
-                      <div className="w-7 h-7 rounded-full bg-[#102f32] text-[#bef264] font-extrabold flex items-center justify-center text-xs">
+                      <div className="w-7 h-7 rounded-full bg-[#1E293B] text-[#60A5FA] font-extrabold flex items-center justify-center text-xs">
                         {row.avatarLetter}
                       </div>
                       <div>
@@ -429,7 +429,7 @@ export default function AttendancePage() {
 
                   <td className="px-4 py-3.5 font-mono font-bold text-[#16292e]">{row.workingHours}</td>
 
-                  <td className="px-4 py-3.5 font-mono font-bold text-[#1f786f]">{row.overtime}</td>
+                  <td className="px-4 py-3.5 font-mono font-bold text-[#2563EB]">{row.overtime}</td>
 
                   <td className="px-4 py-3.5">
                     <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold border ${getStatusBadge(row.status)}`}>
@@ -459,7 +459,7 @@ export default function AttendancePage() {
             <button className="p-1 rounded-lg border border-[#d6ded7] hover:bg-white text-[#16292e]">
               <ChevronLeft className="w-4 h-4" />
             </button>
-            <span className="px-3 py-1 rounded-lg bg-[#1f786f] text-white font-bold text-xs">1</span>
+            <span className="px-3 py-1 rounded-lg bg-[#2563EB] text-white font-bold text-xs">1</span>
             <button className="p-1 rounded-lg border border-[#d6ded7] hover:bg-white text-[#16292e]">
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -506,7 +506,7 @@ export default function AttendancePage() {
               <span className="font-bold text-[#16292e]">Early Departures</span>
               <span className="px-1.5 py-0.5 rounded text-[9px] bg-[#e7eee7] text-[#496668] font-bold">Low</span>
             </div>
-            <p className="text-2xl font-extrabold text-[#1f786f]">0</p>
+            <p className="text-2xl font-extrabold text-[#2563EB]">0</p>
             <p className="text-[10px] text-[#71817e] leading-tight">No active exceptions</p>
           </div>
 
@@ -526,7 +526,7 @@ export default function AttendancePage() {
               <span className="font-bold text-[#16292e]">Excessive Overtime</span>
               <span className="px-1.5 py-0.5 rounded text-[9px] bg-[#f7edc9] text-[#946c1d] font-bold">Medium</span>
             </div>
-            <p className="text-2xl font-extrabold text-[#1f786f]">0</p>
+            <p className="text-2xl font-extrabold text-[#2563EB]">0</p>
             <p className="text-[10px] text-[#71817e] leading-tight">No active exceptions</p>
           </div>
         </div>

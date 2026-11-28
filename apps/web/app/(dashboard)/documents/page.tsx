@@ -24,16 +24,16 @@ export default function DocumentsPage() {
             Central repository for legal contracts, HR policies, employee documentation, and compliance files.
           </p>
         </div>
-        <button className="px-3.5 py-1.5 bg-[#197D74] hover:bg-[#14665F] text-white rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
+        <button className="px-3.5 py-1.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
           <UploadCloud className="w-3.5 h-3.5 stroke-[2.5]" />
           <span>Upload File</span>
         </button>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <StatCard label="Total Files" value="48" description="Active policies & forms" progressPercent={80} progressColor="bg-[#197D74]" />
-        <StatCard label="Encrypted Storage" value="1.4 GB" description="AES-256 secure storage" progressPercent={45} progressColor="bg-[#19836F]" />
-        <StatCard label="Compliance Sign-offs" value="98.2%" description="Employees acknowledged" progressPercent={98.2} progressColor="bg-[#C7E86B]" />
+        <StatCard label="Total Files" value="48" description="Active policies & forms" progressPercent={80} progressColor="bg-[#2563EB]" />
+        <StatCard label="Encrypted Storage" value="1.4 GB" description="AES-256 secure storage" progressPercent={45} progressColor="bg-[#2563EB]" />
+        <StatCard label="Compliance Sign-offs" value="98.2%" description="Employees acknowledged" progressPercent={98.2} progressColor="bg-[#60A5FA]" />
       </div>
 
       <div className="bg-[#FBFAF6] dark:bg-[#162728] border border-[#D8E0D8] dark:border-[#233e3b] rounded-xl overflow-hidden shadow-sm p-5 space-y-4">
@@ -56,7 +56,7 @@ export default function DocumentsPage() {
                 <tr key={d.id} className="hover:bg-[#F3F2EA]/60 dark:hover:bg-[#1a2f30]/60">
                   <td className="px-4 py-3.5">
                     <p className="font-bold text-[#17333A] dark:text-[#e6f0ed] flex items-center space-x-2">
-                      <FileText className="w-3.5 h-3.5 text-[#197D74]" />
+                      <FileText className="w-3.5 h-3.5 text-[#2563EB]" />
                       <span>{d.title}</span>
                     </p>
                   </td>
@@ -64,10 +64,10 @@ export default function DocumentsPage() {
                   <td className="px-4 py-3.5 font-mono text-[#708681]">{d.size}</td>
                   <td className="px-4 py-3.5 font-mono text-[#708681]">{d.updated}</td>
                   <td className="px-4 py-3.5">
-                    <span className="text-[10px] font-mono bg-[#E5F1ED] text-[#197D74] px-2 py-0.5 rounded font-semibold">{d.security}</span>
+                    <span className="text-[10px] font-mono bg-[#EFF6FF] text-[#2563EB] px-2 py-0.5 rounded font-semibold">{d.security}</span>
                   </td>
                   <td className="px-4 py-3.5 text-right">
-                    <button className="text-xs text-[#197D74] font-bold hover:underline flex items-center space-x-1 justify-end ml-auto">
+                    <button className="text-xs text-[#2563EB] font-bold hover:underline flex items-center space-x-1 justify-end ml-auto">
                       <Download className="w-3 h-3" />
                       <span>PDF</span>
                     </button>

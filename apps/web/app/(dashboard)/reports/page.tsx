@@ -27,9 +27,9 @@ export default function ReportsPage() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-        <StatCard label="HR Reports" value="14" description="Headcount, diversity & leave" progressPercent={85} progressColor="bg-[#197D74]" />
-        <StatCard label="Service Reports" value="8" description="Dispatch SLAs & ticket times" progressPercent={94.8} progressColor="bg-[#19836F]" />
-        <StatCard label="Payroll Reports" value="12" description="Tax slips & bank disbursement" progressPercent={94} progressColor="bg-[#C7E86B]" />
+        <StatCard label="HR Reports" value="14" description="Headcount, diversity & leave" progressPercent={85} progressColor="bg-[#2563EB]" />
+        <StatCard label="Service Reports" value="8" description="Dispatch SLAs & ticket times" progressPercent={94.8} progressColor="bg-[#2563EB]" />
+        <StatCard label="Payroll Reports" value="12" description="Tax slips & bank disbursement" progressPercent={94} progressColor="bg-[#60A5FA]" />
         <StatCard label="Inventory Reports" value="6" description="Trunk stock & audit logs" progressPercent={70} progressColor="bg-[#438FA6]" />
       </div>
 
@@ -54,11 +54,11 @@ export default function ReportsPage() {
                     <p className="font-bold text-[#17333A] dark:text-[#e6f0ed]">{r.title}</p>
                     <p className="text-[10px] font-mono text-[#708681]">{r.id}</p>
                   </td>
-                  <td className="px-4 py-3.5 text-[#197D74] font-medium">{r.category}</td>
+                  <td className="px-4 py-3.5 text-[#2563EB] font-medium">{r.category}</td>
                   <td className="px-4 py-3.5 text-[#708681]">{r.freq}</td>
                   <td className="px-4 py-3.5 font-mono text-[#708681]">{r.format}</td>
                   <td className="px-4 py-3.5 text-right">
-                    <button className="px-3 py-1 bg-[#197D74] hover:bg-[#14665F] text-white rounded text-[11px] font-semibold transition flex items-center space-x-1 ml-auto">
+                    <button className="px-3 py-1 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded text-[11px] font-semibold transition flex items-center space-x-1 ml-auto">
                       <Download className="w-3 h-3" />
                       <span>Export</span>
                     </button>

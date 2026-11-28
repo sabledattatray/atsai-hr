@@ -125,7 +125,7 @@ export default function OrganizationPage() {
 
         <button
           onClick={() => setIsModalOpen(true)}
-          className="px-3.5 py-1.5 bg-[#197D74] hover:bg-[#14665F] text-white rounded-lg text-xs font-bold shadow-sm shadow-[#197D74]/20 transition flex items-center space-x-1.5"
+          className="px-3.5 py-1.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-lg text-xs font-bold shadow-sm shadow-[#2563EB]/20 transition flex items-center space-x-1.5"
         >
           <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
           <span>
@@ -150,8 +150,8 @@ export default function OrganizationPage() {
           onClick={() => setActiveTab('departments')}
           className={`flex items-center space-x-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${
             activeTab === 'departments'
-              ? 'bg-[#197D74] text-white shadow-xs'
-              : 'text-[#708681] hover:text-[#17333A] dark:hover:text-white hover:bg-[#E5F1ED] dark:hover:bg-[#1a2f30]'
+              ? 'bg-[#2563EB] text-white shadow-xs'
+              : 'text-[#708681] hover:text-[#17333A] dark:hover:text-white hover:bg-[#EFF6FF] dark:hover:bg-[#1a2f30]'
           }`}
         >
           <Layers className="w-3.5 h-3.5" />
@@ -162,8 +162,8 @@ export default function OrganizationPage() {
           onClick={() => setActiveTab('designations')}
           className={`flex items-center space-x-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${
             activeTab === 'designations'
-              ? 'bg-[#197D74] text-white shadow-xs'
-              : 'text-[#708681] hover:text-[#17333A] dark:hover:text-white hover:bg-[#E5F1ED] dark:hover:bg-[#1a2f30]'
+              ? 'bg-[#2563EB] text-white shadow-xs'
+              : 'text-[#708681] hover:text-[#17333A] dark:hover:text-white hover:bg-[#EFF6FF] dark:hover:bg-[#1a2f30]'
           }`}
         >
           <Award className="w-3.5 h-3.5" />
@@ -174,8 +174,8 @@ export default function OrganizationPage() {
           onClick={() => setActiveTab('branches')}
           className={`flex items-center space-x-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${
             activeTab === 'branches'
-              ? 'bg-[#197D74] text-white shadow-xs'
-              : 'text-[#708681] hover:text-[#17333A] dark:hover:text-white hover:bg-[#E5F1ED] dark:hover:bg-[#1a2f30]'
+              ? 'bg-[#2563EB] text-white shadow-xs'
+              : 'text-[#708681] hover:text-[#17333A] dark:hover:text-white hover:bg-[#EFF6FF] dark:hover:bg-[#1a2f30]'
           }`}
         >
           <Building2 className="w-3.5 h-3.5" />
@@ -186,8 +186,8 @@ export default function OrganizationPage() {
           onClick={() => setActiveTab('grades')}
           className={`flex items-center space-x-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${
             activeTab === 'grades'
-              ? 'bg-[#197D74] text-white shadow-xs'
-              : 'text-[#708681] hover:text-[#17333A] dark:hover:text-white hover:bg-[#E5F1ED] dark:hover:bg-[#1a2f30]'
+              ? 'bg-[#2563EB] text-white shadow-xs'
+              : 'text-[#708681] hover:text-[#17333A] dark:hover:text-white hover:bg-[#EFF6FF] dark:hover:bg-[#1a2f30]'
           }`}
         >
           <GitBranch className="w-3.5 h-3.5" />
@@ -199,7 +199,7 @@ export default function OrganizationPage() {
       <div className="bg-[#FBFAF6] dark:bg-[#162728] border border-[#D8E0D8] dark:border-[#233e3b] rounded-xl overflow-hidden shadow-sm">
         {isLoading ? (
           <div className="py-20 flex flex-col items-center justify-center text-[#708681]">
-            <Loader2 className="w-8 h-8 animate-spin text-[#197D74] mb-2" />
+            <Loader2 className="w-8 h-8 animate-spin text-[#2563EB] mb-2" />
             <p className="text-xs font-mono">Loading records...</p>
           </div>
         ) : (
@@ -225,7 +225,7 @@ export default function OrganizationPage() {
                           : '— None assigned —'}
                       </td>
                       <td className="px-5 py-3.5 text-right">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono bg-[#E5F1ED] text-[#197D74] font-semibold">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono bg-[#EFF6FF] text-[#2563EB] font-semibold">
                           ACTIVE
                         </span>
                       </td>
@@ -250,9 +250,9 @@ export default function OrganizationPage() {
                     <tr key={des.id} className="hover:bg-[#F3F2EA]/60 dark:hover:bg-[#1a2f30]/60">
                       <td className="px-5 py-3.5 font-mono text-[#708681] dark:text-[#9cb4ae] font-semibold">{des.code}</td>
                       <td className="px-5 py-3.5 font-bold text-[#17333A] dark:text-[#e6f0ed]">{des.name}</td>
-                      <td className="px-5 py-3.5 font-mono text-[#197D74] dark:text-[#C7E86B] font-bold">Level {des.level}</td>
+                      <td className="px-5 py-3.5 font-mono text-[#2563EB] dark:text-[#60A5FA] font-bold">Level {des.level}</td>
                       <td className="px-5 py-3.5 text-right">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono bg-[#E5F1ED] text-[#197D74] font-semibold">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono bg-[#EFF6FF] text-[#2563EB] font-semibold">
                           ACTIVE
                         </span>
                       </td>
@@ -280,7 +280,7 @@ export default function OrganizationPage() {
                       <td className="px-5 py-3.5 text-[#708681] dark:text-[#9cb4ae] font-mono">{br.city}, {br.state}</td>
                       <td className="px-5 py-3.5 text-right">
                         {br.isHeadquarters ? (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono bg-[#103332] text-[#C7E86B] font-bold">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono bg-[#0F172A] text-[#60A5FA] font-bold">
                             HEADQUARTERS
                           </span>
                         ) : (
@@ -310,7 +310,7 @@ export default function OrganizationPage() {
                       <td className="px-5 py-3.5 font-mono text-[#708681] dark:text-[#9cb4ae] font-semibold">{jg.code}</td>
                       <td className="px-5 py-3.5 font-bold text-[#17333A] dark:text-[#e6f0ed]">{jg.name}</td>
                       <td className="px-5 py-3.5 text-right">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono bg-[#E5F1ED] text-[#197D74] font-semibold">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono bg-[#EFF6FF] text-[#2563EB] font-semibold">
                           ACTIVE
                         </span>
                       </td>
@@ -355,7 +355,7 @@ export default function OrganizationPage() {
                       value={deptForm.name}
                       onChange={(e) => setDeptForm({ ...deptForm, name: e.target.value })}
                       placeholder="e.g. Finance & Accounting"
-                      className="w-full bg-[#F3F2EA] dark:bg-[#111e1f] border border-[#D8E0D8] dark:border-[#233e3b] rounded-lg px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] focus:outline-none focus:border-[#197D74]"
+                      className="w-full bg-[#F3F2EA] dark:bg-[#111e1f] border border-[#D8E0D8] dark:border-[#233e3b] rounded-lg px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] focus:outline-none focus:border-[#2563EB]"
                     />
                   </div>
                   <div>
@@ -368,7 +368,7 @@ export default function OrganizationPage() {
                       value={deptForm.code}
                       onChange={(e) => setDeptForm({ ...deptForm, code: e.target.value.toUpperCase() })}
                       placeholder="e.g. FIN"
-                      className="w-full bg-[#F3F2EA] dark:bg-[#111e1f] border border-[#D8E0D8] dark:border-[#233e3b] rounded-lg px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] font-mono focus:outline-none focus:border-[#197D74]"
+                      className="w-full bg-[#F3F2EA] dark:bg-[#111e1f] border border-[#D8E0D8] dark:border-[#233e3b] rounded-lg px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] font-mono focus:outline-none focus:border-[#2563EB]"
                     />
                   </div>
                 </>
@@ -386,7 +386,7 @@ export default function OrganizationPage() {
                       value={desigForm.name}
                       onChange={(e) => setDesigForm({ ...desigForm, name: e.target.value })}
                       placeholder="e.g. Senior Product Manager"
-                      className="w-full bg-[#F3F2EA] dark:bg-[#111e1f] border border-[#D8E0D8] dark:border-[#233e3b] rounded-lg px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] focus:outline-none focus:border-[#197D74]"
+                      className="w-full bg-[#F3F2EA] dark:bg-[#111e1f] border border-[#D8E0D8] dark:border-[#233e3b] rounded-lg px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] focus:outline-none focus:border-[#2563EB]"
                     />
                   </div>
                   <div>
@@ -399,7 +399,7 @@ export default function OrganizationPage() {
                       value={desigForm.code}
                       onChange={(e) => setDesigForm({ ...desigForm, code: e.target.value.toUpperCase() })}
                       placeholder="e.g. SPM"
-                      className="w-full bg-[#F3F2EA] dark:bg-[#111e1f] border border-[#D8E0D8] dark:border-[#233e3b] rounded-lg px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] font-mono focus:outline-none focus:border-[#197D74]"
+                      className="w-full bg-[#F3F2EA] dark:bg-[#111e1f] border border-[#D8E0D8] dark:border-[#233e3b] rounded-lg px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] font-mono focus:outline-none focus:border-[#2563EB]"
                     />
                   </div>
                   <div>
@@ -413,7 +413,7 @@ export default function OrganizationPage() {
                       max={10}
                       value={desigForm.level}
                       onChange={(e) => setDesigForm({ ...desigForm, level: parseInt(e.target.value) || 1 })}
-                      className="w-full bg-[#F3F2EA] dark:bg-[#111e1f] border border-[#D8E0D8] dark:border-[#233e3b] rounded-lg px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] font-mono focus:outline-none focus:border-[#197D74]"
+                      className="w-full bg-[#F3F2EA] dark:bg-[#111e1f] border border-[#D8E0D8] dark:border-[#233e3b] rounded-lg px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] font-mono focus:outline-none focus:border-[#2563EB]"
                     />
                   </div>
                 </>
@@ -431,7 +431,7 @@ export default function OrganizationPage() {
                       value={branchForm.name}
                       onChange={(e) => setBranchForm({ ...branchForm, name: e.target.value })}
                       placeholder="e.g. Hyderabad Innovation Center"
-                      className="w-full bg-[#F3F2EA] dark:bg-[#111e1f] border border-[#D8E0D8] dark:border-[#233e3b] rounded-lg px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] focus:outline-none focus:border-[#197D74]"
+                      className="w-full bg-[#F3F2EA] dark:bg-[#111e1f] border border-[#D8E0D8] dark:border-[#233e3b] rounded-lg px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] focus:outline-none focus:border-[#2563EB]"
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-3">
@@ -445,7 +445,7 @@ export default function OrganizationPage() {
                         value={branchForm.city}
                         onChange={(e) => setBranchForm({ ...branchForm, city: e.target.value })}
                         placeholder="e.g. Hyderabad"
-                        className="w-full bg-[#F3F2EA] dark:bg-[#111e1f] border border-[#D8E0D8] dark:border-[#233e3b] rounded-lg px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] focus:outline-none focus:border-[#197D74]"
+                        className="w-full bg-[#F3F2EA] dark:bg-[#111e1f] border border-[#D8E0D8] dark:border-[#233e3b] rounded-lg px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] focus:outline-none focus:border-[#2563EB]"
                       />
                     </div>
                     <div>
@@ -458,7 +458,7 @@ export default function OrganizationPage() {
                         value={branchForm.state}
                         onChange={(e) => setBranchForm({ ...branchForm, state: e.target.value })}
                         placeholder="e.g. Telangana"
-                        className="w-full bg-[#F3F2EA] dark:bg-[#111e1f] border border-[#D8E0D8] dark:border-[#233e3b] rounded-lg px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] focus:outline-none focus:border-[#197D74]"
+                        className="w-full bg-[#F3F2EA] dark:bg-[#111e1f] border border-[#D8E0D8] dark:border-[#233e3b] rounded-lg px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] focus:outline-none focus:border-[#2563EB]"
                       />
                     </div>
                   </div>
@@ -476,7 +476,7 @@ export default function OrganizationPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-4 py-1.5 rounded-lg bg-[#197D74] hover:bg-[#14665F] text-white font-bold transition flex items-center space-x-1.5"
+                  className="px-4 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold transition flex items-center space-x-1.5"
                 >
                   {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>Save Record</span>

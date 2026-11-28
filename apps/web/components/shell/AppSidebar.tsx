@@ -198,23 +198,23 @@ export function AppSidebar({
 
   return (
     <aside
-      className={`flex-shrink-0 bg-[#0c2325] text-slate-200 border-r border-[#1b3d3e] flex flex-col justify-between h-screen sticky top-0 z-40 transition-all duration-200 select-none ${
+      className={`flex-shrink-0 bg-[#0B132B] text-slate-200 border-r border-[#1E293B] flex flex-col justify-between h-screen sticky top-0 z-40 transition-all duration-200 select-none ${
         collapsed ? 'w-[76px]' : 'w-[250px]'
       }`}
     >
       {/* Scrollable Nav Area */}
       <div className="overflow-y-auto px-3.5 py-4 space-y-4 flex-1">
         {/* Brand Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-[#1b3d3e]">
+        <div className="flex items-center justify-between pb-3 border-b border-[#1E293B]">
           <div className="flex items-center space-x-2.5 overflow-hidden">
-            <div className="w-9 h-9 rounded-full bg-[#183d3f] border border-[#2e514e] flex items-center justify-center text-[#bef264] flex-shrink-0 shadow-inner">
+            <div className="w-9 h-9 rounded-full bg-[#1E293B] border border-[#2563EB] flex items-center justify-center text-[#60A5FA] flex-shrink-0 shadow-inner">
               <Radio className="w-5 h-5 stroke-[2.2]" />
             </div>
             {!collapsed && (
               <div className="leading-tight">
                 <span className="font-extrabold text-[17px] tracking-tight text-white flex items-center space-x-1 font-hero">
                   <span>SmartHR</span>
-                  <span className="text-[11px] font-bold text-[#bef264] uppercase ml-1">
+                  <span className="text-[11px] font-bold text-[#60A5FA] uppercase ml-1">
                     FSM
                   </span>
                 </span>
@@ -225,7 +225,7 @@ export function AppSidebar({
           <button
             onClick={onToggleCollapse}
             title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            className="p-1 rounded-md text-slate-400 hover:text-white hover:bg-[#183d3f] transition"
+            className="p-1 rounded-md text-slate-400 hover:text-white hover:bg-[#1E293B] transition"
           >
             <ChevronRight
               className={`w-4 h-4 transition-transform duration-200 ${
@@ -237,9 +237,9 @@ export function AppSidebar({
 
         {/* Live Network Status Bar */}
         {!collapsed && (
-          <div className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-[#081a1b] border border-[#1b3d3e] text-[11px] font-mono text-slate-300">
+          <div className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-[#070D1E] border border-[#1E293B] text-[11px] font-mono text-slate-300">
             <span className="flex items-center space-x-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#bef264] animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#60A5FA] animate-pulse" />
               <span className="font-semibold text-slate-200">Network Stable</span>
             </span>
             <span className="text-slate-400 text-[10px]">{timeString}</span>
@@ -285,18 +285,18 @@ export function AppSidebar({
                             collapsed ? 'justify-center px-2 py-2.5' : 'space-x-3 px-3 py-2'
                           } rounded-xl text-xs transition-all ${
                             isActive
-                              ? 'bg-[#1f786f] text-white shadow-sm border border-[#2e514e] font-semibold'
-                              : 'text-slate-300 hover:text-white hover:bg-[#183d3f]'
+                              ? 'bg-[#2563EB] text-white shadow-sm border border-[#2563EB] font-semibold'
+                              : 'text-slate-300 hover:text-white hover:bg-[#1E293B]'
                           }`}
                         >
                           {/* Active Lime Left Border Pill Indicator */}
                           {isActive && !collapsed && (
-                            <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 rounded-r bg-[#bef264]" />
+                            <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 rounded-r bg-[#60A5FA]" />
                           )}
 
                           <Icon
                             className={`w-4 h-4 flex-shrink-0 ${
-                              isActive ? 'text-[#bef264]' : 'text-slate-400'
+                              isActive ? 'text-[#60A5FA]' : 'text-slate-400'
                             }`}
                           />
                           {!collapsed && <span className="truncate">{item.label}</span>}
@@ -312,11 +312,11 @@ export function AppSidebar({
       </div>
 
       {/* User Profile Card */}
-      <div className="p-3 border-t border-[#1b3d3e] bg-[#081a1b]">
+      <div className="p-3 border-t border-[#1E293B] bg-[#070D1E]">
         <div className={`flex items-center ${collapsed ? 'justify-center' : 'justify-between'}`}>
           <div className="flex items-center space-x-2.5 overflow-hidden">
             {/* Avatar Photo / Gradient */}
-            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-amber-500 to-rose-400 text-slate-950 font-bold flex items-center justify-center text-xs flex-shrink-0 ring-2 ring-[#1f786f]/40">
+            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-amber-500 to-rose-400 text-slate-950 font-bold flex items-center justify-center text-xs flex-shrink-0 ring-2 ring-[#2563EB]/40">
               {user.firstName?.[0] || 'A'}
             </div>
             {!collapsed && (
@@ -332,7 +332,7 @@ export function AppSidebar({
             <button
               onClick={onLogout}
               title="Sign Out"
-              className="p-1 rounded-md text-slate-400 hover:text-rose-400 hover:bg-[#183d3f] transition"
+              className="p-1 rounded-md text-slate-400 hover:text-rose-400 hover:bg-[#1E293B] transition"
             >
               <LogOut className="w-3.5 h-3.5" />
             </button>

@@ -31,8 +31,8 @@ export function StatusBadge({ status, label, className = '' }: StatusBadgeProps)
   let displayText = label || status;
 
   if (norm === 'active' || norm === 'present' || norm === 'approved') {
-    bg = 'bg-[#E5F1ED] dark:bg-[#132f2b] text-[#19836F] dark:text-[#C7E86B] border-[#A1C8B9]/40';
-    dot = 'bg-[#19836F] dark:bg-[#C7E86B]';
+    bg = 'bg-[#EFF6FF] dark:bg-[#132f2b] text-[#2563EB] dark:text-[#60A5FA] border-[#93C5FD]/40';
+    dot = 'bg-[#2563EB] dark:bg-[#60A5FA]';
   } else if (norm === 'on_leave' || norm === 'leave' || norm === 'late' || norm === 'pending') {
     bg = 'bg-amber-50 dark:bg-amber-950/30 text-[#D9A52C] border-amber-300/40';
     dot = 'bg-[#D9A52C]';

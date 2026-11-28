@@ -24,15 +24,15 @@ export default function ShiftsPage() {
             Manage 24/7 rotational rosters, shift swaps, and on-duty workforce coverage.
           </p>
         </div>
-        <button className="px-3.5 py-1.5 bg-[#197D74] hover:bg-[#14665F] text-white rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
+        <button className="px-3.5 py-1.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
           <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
           <span>Create Shift</span>
         </button>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <StatCard label="Total On-Duty" value="231" description="Currently active on shifts" progressPercent={93} progressColor="bg-[#19836F]" />
-        <StatCard label="Shift Coverage" value="94.2%" description="Average daily fulfillment" progressPercent={94.2} progressColor="bg-[#197D74]" />
+        <StatCard label="Total On-Duty" value="231" description="Currently active on shifts" progressPercent={93} progressColor="bg-[#2563EB]" />
+        <StatCard label="Shift Coverage" value="94.2%" description="Average daily fulfillment" progressPercent={94.2} progressColor="bg-[#2563EB]" />
         <StatCard label="Swap Requests" value="3" description="Pending peer handovers" progressPercent={40} progressColor="bg-[#D9A52C]" />
       </div>
 
@@ -42,7 +42,7 @@ export default function ShiftsPage() {
             <div className="flex items-center justify-between pb-2 border-b border-[#D8E0D8] dark:border-[#233e3b]">
               <div>
                 <h3 className="text-sm font-bold text-[#17333A] dark:text-[#e6f0ed] font-hero">{s.name}</h3>
-                <p className="text-xs font-mono text-[#197D74] dark:text-[#bef264] mt-0.5">{s.timing}</p>
+                <p className="text-xs font-mono text-[#2563EB] dark:text-[#60A5FA] mt-0.5">{s.timing}</p>
               </div>
               <StatusBadge status="ACTIVE" label="LIVE" />
             </div>
@@ -54,7 +54,7 @@ export default function ShiftsPage() {
               </div>
               <div className="flex justify-between text-[#708681]">
                 <span>Currently Active:</span>
-                <span className="font-bold text-[#19836F]">{s.activeNow}</span>
+                <span className="font-bold text-[#2563EB]">{s.activeNow}</span>
               </div>
               <div className="flex justify-between text-[#708681]">
                 <span>Shift Supervisor:</span>
@@ -64,7 +64,7 @@ export default function ShiftsPage() {
 
             <div className="pt-2 border-t border-[#D8E0D8] dark:border-[#233e3b] flex items-center justify-between">
               <span className="text-[11px] font-mono text-[#708681]">Coverage: {s.coverage}</span>
-              <button className="text-xs text-[#197D74] font-bold hover:underline">View Roster →</button>
+              <button className="text-xs text-[#2563EB] font-bold hover:underline">View Roster →</button>
             </div>
           </div>
         ))}

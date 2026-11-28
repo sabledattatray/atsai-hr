@@ -6,24 +6,24 @@
 
 :root {
   /* PRIMARY COLORS */
-  --color-sidebar: #103332;
-  --color-sidebar-hover: #194844;
-  --color-sidebar-active: #197D74;
-  --color-primary: #197D74;
-  --color-primary-hover: #14665F;
-  --color-primary-soft: #E5F1ED;
+  --color-sidebar: #0F172A;
+  --color-sidebar-hover: #1E293B;
+  --color-sidebar-active: #2563EB;
+  --color-primary: #2563EB;
+  --color-primary-hover: #1D4ED8;
+  --color-primary-soft: #EFF6FF;
 
   /* BACKGROUND COLORS */
   --color-background: #F3F2EA;
   --color-surface: #FBFAF6;
   --color-surface-secondary: #F5F5EF;
-  --color-hero: #203B38;
+  --color-hero: #0F172A;
   --color-white: #FFFFFF;
 
   /* ACCENT COLORS */
-  --color-accent-lime: #C7E86B;
+  --color-accent-lime: #60A5FA;
   --color-accent-amber: #D9A52C;
-  --color-accent-sage: #A1C8B9;
+  --color-accent-sage: #93C5FD;
   --color-accent-coral: #E58B78;
 
   /* TEXT COLORS */
@@ -37,7 +37,7 @@
   --color-border-strong: #C5D2CA;
 
   /* STATUS COLORS */
-  --color-success: #19836F;
+  --color-success: #2563EB;
   --color-warning: #D9A52C;
   --color-danger: #D65C5C;
   --color-info: #438FA6;
@@ -50,17 +50,17 @@
 
 .dark {
   /* DARK THEME TOKENS */
-  --color-sidebar: #091e1d;
-  --color-sidebar-hover: #112d2c;
-  --color-sidebar-active: #197D74;
-  --color-primary: #197D74;
-  --color-primary-hover: #14665F;
-  --color-primary-soft: #122826;
+  --color-sidebar: #070D1E;
+  --color-sidebar-hover: #0B132B;
+  --color-sidebar-active: #2563EB;
+  --color-primary: #2563EB;
+  --color-primary-hover: #1D4ED8;
+  --color-primary-soft: #0F172A;
 
   --color-background: #111e1f;
   --color-surface: #162728;
   --color-surface-secondary: #1a2f30;
-  --color-hero: #132726;
+  --color-hero: #0B132B;
   --color-white: #1c3234;
 
   --color-text-primary: #e6f0ed;
@@ -120,8 +120,8 @@ body {
 .fsm-grid-pattern {
   background-size: 24px 24px;
   background-image: 
-    linear-gradient(to right, rgba(199, 232, 107, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(199, 232, 107, 0.08) 1px, transparent 1px);
+    linear-gradient(to right, rgba(37, 99, 235, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.12) 1px, transparent 1px);
 }
 
 /* Custom scrollbars */

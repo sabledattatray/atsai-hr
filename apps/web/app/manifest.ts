@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'Enterprise Human Capital Management Platform & FSM Operations',
     start_url: '/dashboard',
     display: 'standalone',
-    background_color: '#102f32',
-    theme_color: '#1f786f',
+    background_color: '#1E293B',
+    theme_color: '#2563EB',
     icons: [
       {
         src: '/favicon.ico',

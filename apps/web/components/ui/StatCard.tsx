@@ -23,7 +23,7 @@ export function StatCard({
   comparison,
   isPositive = true,
   progressPercent,
-  progressColor = 'bg-[#197D74]',
+  progressColor = 'bg-[#2563EB]',
   icon: Icon,
   href,
 }: StatCardProps) {
@@ -38,7 +38,7 @@ export function StatCard({
           {comparison && (
             <span
               className={`inline-flex items-center space-x-0.5 text-[11px] font-mono font-bold ${
-                isPositive ? 'text-[#19836F] dark:text-[#C7E86B]' : 'text-[#D65C5C]'
+                isPositive ? 'text-[#2563EB] dark:text-[#60A5FA]' : 'text-[#D65C5C]'
               }`}
             >
               {isPositive ? (
@@ -50,7 +50,7 @@ export function StatCard({
             </span>
           )}
           {Icon && (
-            <Icon className="w-3.5 h-3.5 text-[#91A29B] group-hover:text-[#197D74] dark:group-hover:text-[#C7E86B] transition" />
+            <Icon className="w-3.5 h-3.5 text-[#91A29B] group-hover:text-[#2563EB] dark:group-hover:text-[#60A5FA] transition" />
           )}
         </div>
       </div>
@@ -67,7 +67,7 @@ export function StatCard({
 
       {/* Thin Progress Indicator */}
       {progressPercent !== undefined && (
-        <div className="w-full bg-[#E5F1ED] dark:bg-[#1f3a38] h-1 rounded-full overflow-hidden">
+        <div className="w-full bg-[#EFF6FF] dark:bg-[#1f3a38] h-1 rounded-full overflow-hidden">
           <div
             className={`h-full rounded-full transition-all duration-500 ${progressColor}`}
             style={{ width: `${Math.min(100, Math.max(0, progressPercent))}%` }}

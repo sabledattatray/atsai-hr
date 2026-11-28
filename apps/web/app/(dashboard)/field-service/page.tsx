@@ -25,16 +25,16 @@ export default function FieldServicePage() {
             Live telemetry, technician route dispatching, SLA tracking, and ticket resolution.
           </p>
         </div>
-        <button className="px-3.5 py-1.5 bg-[#197D74] hover:bg-[#14665F] text-white rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
+        <button className="px-3.5 py-1.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
           <Activity className="w-3.5 h-3.5" />
           <span>Dispatch Order</span>
         </button>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-        <StatCard label="Active Jobs" value="128" description="38 working · 64 moving" progressPercent={65} progressColor="bg-[#197D74]" />
+        <StatCard label="Active Jobs" value="128" description="38 working · 64 moving" progressPercent={65} progressColor="bg-[#2563EB]" />
         <StatCard label="Field Technicians" value="86 / 112" description="76.8% fleet utilization" progressPercent={76.8} progressColor="bg-[#D9A52C]" />
-        <StatCard label="SLA Compliance" value="94.8%" description="7 jobs at risk" progressPercent={94.8} progressColor="bg-[#19836F]" />
+        <StatCard label="SLA Compliance" value="94.8%" description="7 jobs at risk" progressPercent={94.8} progressColor="bg-[#2563EB]" />
         <StatCard label="Active Zones" value="85" description="Covering metro operational hubs" progressPercent={90} progressColor="bg-[#438FA6]" />
       </div>
 
@@ -61,14 +61,14 @@ export default function FieldServicePage() {
                     <p className="text-[10px] font-mono text-[#708681]">{j.id}</p>
                   </td>
                   <td className="px-4 py-3.5 text-[#708681] flex items-center space-x-1.5 pt-4">
-                    <MapPin className="w-3.5 h-3.5 text-[#197D74]" />
+                    <MapPin className="w-3.5 h-3.5 text-[#2563EB]" />
                     <span>{j.location}</span>
                   </td>
                   <td className="px-4 py-3.5 font-medium text-[#17333A] dark:text-[#e6f0ed]">{j.tech}</td>
                   <td className="px-4 py-3.5"><StatusBadge status="ACTIVE" label={j.status} /></td>
                   <td className="px-4 py-3.5 font-mono text-[#708681]">{j.eta}</td>
                   <td className="px-4 py-3.5 text-right">
-                    <button className="text-xs text-[#197D74] font-bold hover:underline">Track GPS →</button>
+                    <button className="text-xs text-[#2563EB] font-bold hover:underline">Track GPS →</button>
                   </td>
                 </tr>
               ))}

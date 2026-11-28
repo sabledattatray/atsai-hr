@@ -25,16 +25,16 @@ export default function FleetPage() {
             Monitor GPS fleet positions, battery/fuel levels, driver assignments, and preventive maintenance.
           </p>
         </div>
-        <button className="px-3.5 py-1.5 bg-[#197D74] hover:bg-[#14665F] text-white rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
+        <button className="px-3.5 py-1.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
           <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
           <span>Add Vehicle</span>
         </button>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-        <StatCard label="Total Fleet" value="112" description="Commercial vans & EV units" progressPercent={100} progressColor="bg-[#197D74]" />
-        <StatCard label="Active on Routes" value="86" description="Currently delivering service" progressPercent={76.8} progressColor="bg-[#19836F]" />
-        <StatCard label="Average EV Charge" value="84%" description="Fleet battery health" progressPercent={84} progressColor="bg-[#C7E86B]" />
+        <StatCard label="Total Fleet" value="112" description="Commercial vans & EV units" progressPercent={100} progressColor="bg-[#2563EB]" />
+        <StatCard label="Active on Routes" value="86" description="Currently delivering service" progressPercent={76.8} progressColor="bg-[#2563EB]" />
+        <StatCard label="Average EV Charge" value="84%" description="Fleet battery health" progressPercent={84} progressColor="bg-[#60A5FA]" />
         <StatCard label="Service Due" value="3" description="Scheduled maintenance" progressPercent={25} progressColor="bg-[#D9A52C]" />
       </div>
 
@@ -62,10 +62,10 @@ export default function FleetPage() {
                   </td>
                   <td className="px-4 py-3.5 font-medium text-[#17333A] dark:text-[#e6f0ed]">{v.tech}</td>
                   <td className="px-4 py-3.5 text-[#708681] flex items-center space-x-1 pt-3.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#197D74]" />
+                    <MapPin className="w-3.5 h-3.5 text-[#2563EB]" />
                     <span>{v.zone}</span>
                   </td>
-                  <td className="px-4 py-3.5 font-mono font-bold text-[#19836F] dark:text-[#bef264]">{v.fuelBattery}</td>
+                  <td className="px-4 py-3.5 font-mono font-bold text-[#2563EB] dark:text-[#60A5FA]">{v.fuelBattery}</td>
                   <td className="px-4 py-3.5 text-[#708681]">{v.health}</td>
                   <td className="px-4 py-3.5 text-right"><StatusBadge status={v.status === 'ON_ROUTE' ? 'ACTIVE' : 'pending'} label={v.status} /></td>
                 </tr>

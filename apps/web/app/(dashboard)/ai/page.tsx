@@ -37,25 +37,25 @@ export default function AIPage() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <StatCard label="Predictive Accuracy" value="96.4%" description="Dispatch SLA forecast accuracy" progressPercent={96.4} progressColor="bg-[#19836F]" />
-        <StatCard label="Automated Actions" value="142" description="Auto-assigned tickets today" progressPercent={85} progressColor="bg-[#197D74]" />
-        <StatCard label="Insights Generated" value="18" description="Active workforce recommendations" progressPercent={60} progressColor="bg-[#C7E86B]" />
+        <StatCard label="Predictive Accuracy" value="96.4%" description="Dispatch SLA forecast accuracy" progressPercent={96.4} progressColor="bg-[#2563EB]" />
+        <StatCard label="Automated Actions" value="142" description="Auto-assigned tickets today" progressPercent={85} progressColor="bg-[#2563EB]" />
+        <StatCard label="Insights Generated" value="18" description="Active workforce recommendations" progressPercent={60} progressColor="bg-[#60A5FA]" />
       </div>
 
       {/* Interactive AI Chat & Insights Terminal */}
       <div className="bg-[#FBFAF6] dark:bg-[#162728] border border-[#D8E0D8] dark:border-[#233e3b] rounded-xl overflow-hidden shadow-sm p-5 space-y-4">
         <div className="flex items-center justify-between pb-3 border-b border-[#D8E0D8] dark:border-[#233e3b]">
           <div className="flex items-center space-x-2">
-            <Sparkles className="w-4 h-4 text-[#C7E86B]" />
+            <Sparkles className="w-4 h-4 text-[#60A5FA]" />
             <h3 className="text-sm font-bold text-[#17333A] dark:text-[#e6f0ed] font-hero">Live Operational Copilot</h3>
           </div>
-          <span className="text-[10px] font-mono text-[#19836F] bg-[#E5F1ED] px-2 py-0.5 rounded font-bold">ONLINE</span>
+          <span className="text-[10px] font-mono text-[#2563EB] bg-[#EFF6FF] px-2 py-0.5 rounded font-bold">ONLINE</span>
         </div>
 
         <div className="space-y-3 min-h-[220px] max-h-[340px] overflow-y-auto p-3 bg-[#F3F2EA] dark:bg-[#111e1f] rounded-xl text-xs space-y-2.5">
           {messages.map((m, idx) => (
             <div key={idx} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-              <div className={`p-3 rounded-xl max-w-lg leading-relaxed ${m.role === 'user' ? 'bg-[#197D74] text-white' : 'bg-white dark:bg-[#1a2f30] text-[#17333A] dark:text-[#e6f0ed] border border-[#D8E0D8] dark:border-[#233e3b]'}`}>
+              <div className={`p-3 rounded-xl max-w-lg leading-relaxed ${m.role === 'user' ? 'bg-[#2563EB] text-white' : 'bg-white dark:bg-[#1a2f30] text-[#17333A] dark:text-[#e6f0ed] border border-[#D8E0D8] dark:border-[#233e3b]'}`}>
                 {m.text}
               </div>
             </div>
@@ -68,9 +68,9 @@ export default function AIPage() {
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             placeholder="Ask AI Copilot: 'Show overtime forecast for North zone' or 'Who is available for shift swap?'"
-            className="flex-1 bg-[#F3F2EA] dark:bg-[#111e1f] border border-[#D8E0D8] dark:border-[#233e3b] rounded-lg px-3.5 py-2 text-xs text-[#17333A] dark:text-[#e6f0ed] focus:outline-none focus:border-[#197D74]"
+            className="flex-1 bg-[#F3F2EA] dark:bg-[#111e1f] border border-[#D8E0D8] dark:border-[#233e3b] rounded-lg px-3.5 py-2 text-xs text-[#17333A] dark:text-[#e6f0ed] focus:outline-none focus:border-[#2563EB]"
           />
-          <button type="submit" className="px-4 py-2 bg-[#197D74] hover:bg-[#14665F] text-white rounded-lg text-xs font-bold transition flex items-center space-x-1.5 shadow-sm">
+          <button type="submit" className="px-4 py-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-lg text-xs font-bold transition flex items-center space-x-1.5 shadow-sm">
             <Send className="w-3.5 h-3.5" />
             <span>Ask</span>
           </button>

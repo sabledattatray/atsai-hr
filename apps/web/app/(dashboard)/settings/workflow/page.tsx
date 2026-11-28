@@ -24,16 +24,16 @@ export default function WorkflowPage() {
             Define automated conditional approval ladders, email notifications, and auto-delegation triggers.
           </p>
         </div>
-        <button className="px-3.5 py-1.5 bg-[#197D74] hover:bg-[#14665F] text-white rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
+        <button className="px-3.5 py-1.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
           <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
           <span>New Workflow Rule</span>
         </button>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <StatCard label="Active Workflows" value="12" description="Configured automated rules" progressPercent={85} progressColor="bg-[#197D74]" />
-        <StatCard label="Auto-Resolved This Month" value="482" description="SLA-based automated approvals" progressPercent={95} progressColor="bg-[#19836F]" />
-        <StatCard label="Average Turnaround" value="1.4 Hrs" description="Down from 18 hrs manual review" progressPercent={92} progressColor="bg-[#C7E86B]" />
+        <StatCard label="Active Workflows" value="12" description="Configured automated rules" progressPercent={85} progressColor="bg-[#2563EB]" />
+        <StatCard label="Auto-Resolved This Month" value="482" description="SLA-based automated approvals" progressPercent={95} progressColor="bg-[#2563EB]" />
+        <StatCard label="Average Turnaround" value="1.4 Hrs" description="Down from 18 hrs manual review" progressPercent={92} progressColor="bg-[#60A5FA]" />
       </div>
 
       <div className="space-y-4">

@@ -24,23 +24,23 @@ export default function InterviewsPage() {
             Coordinate hiring panels, calendar invites, and candidate evaluation feedback.
           </p>
         </div>
-        <button className="px-3.5 py-1.5 bg-[#197D74] hover:bg-[#14665F] text-white rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
+        <button className="px-3.5 py-1.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
           <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
           <span>Schedule Interview</span>
         </button>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <StatCard label="Today's Rounds" value="3" description="Scheduled video & onsite interviews" progressPercent={60} progressColor="bg-[#197D74]" />
+        <StatCard label="Today's Rounds" value="3" description="Scheduled video & onsite interviews" progressPercent={60} progressColor="bg-[#2563EB]" />
         <StatCard label="This Week" value="18" description="Across all active engineering roles" progressPercent={75} progressColor="bg-[#D9A52C]" />
-        <StatCard label="Feedback Submitted" value="95%" description="Panel submission SLA compliance" progressPercent={95} progressColor="bg-[#19836F]" />
+        <StatCard label="Feedback Submitted" value="95%" description="Panel submission SLA compliance" progressPercent={95} progressColor="bg-[#2563EB]" />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {INTERVIEWS.map((i) => (
           <div key={i.id} className="bg-[#FBFAF6] dark:bg-[#162728] border border-[#D8E0D8] dark:border-[#233e3b] rounded-xl p-5 shadow-sm space-y-3">
             <div className="flex items-center justify-between pb-2 border-b border-[#D8E0D8] dark:border-[#233e3b]">
-              <span className="text-[11px] font-mono text-[#197D74] dark:text-[#bef264] font-bold">{i.stage}</span>
+              <span className="text-[11px] font-mono text-[#2563EB] dark:text-[#60A5FA] font-bold">{i.stage}</span>
               <StatusBadge status="ACTIVE" label="CONFIRMED" />
             </div>
 
@@ -51,7 +51,7 @@ export default function InterviewsPage() {
 
             <div className="space-y-1.5 text-xs text-[#708681]">
               <div className="flex items-center space-x-2">
-                <CalendarClock className="w-3.5 h-3.5 text-[#197D74]" />
+                <CalendarClock className="w-3.5 h-3.5 text-[#2563EB]" />
                 <span className="font-mono text-[#17333A] dark:text-[#e6f0ed] font-medium">{i.time}</span>
               </div>
               <div className="flex items-center space-x-2">
@@ -62,7 +62,7 @@ export default function InterviewsPage() {
 
             <div className="pt-2 border-t border-[#D8E0D8] dark:border-[#233e3b] flex items-center justify-between">
               <span className="text-[10px] text-[#708681]">Interviewer: {i.panel}</span>
-              <button className="text-xs text-[#197D74] font-bold hover:underline">Join Meeting →</button>
+              <button className="text-xs text-[#2563EB] font-bold hover:underline">Join Meeting →</button>
             </div>
           </div>
         ))}

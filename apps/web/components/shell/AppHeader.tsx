@@ -111,9 +111,9 @@ export function AppHeader({ user, onLogout, onToggleSidebar }: AppHeaderProps) {
           <input
             type="text"
             placeholder="Search workspace..."
-            className="w-full bg-[#F3F2EA] dark:bg-[#111e1f] border border-[#D8E0D8] dark:border-[#233e3b] rounded-lg pl-8 pr-10 py-1.5 text-xs text-[#17333A] dark:text-[#e6f0ed] placeholder-[#708681] focus:outline-none focus:border-[#197D74]"
+            className="w-full bg-[#F3F2EA] dark:bg-[#111e1f] border border-[#D8E0D8] dark:border-[#233e3b] rounded-lg pl-8 pr-10 py-1.5 text-xs text-[#17333A] dark:text-[#e6f0ed] placeholder-[#708681] focus:outline-none focus:border-[#2563EB]"
           />
-          <span className="absolute right-2.5 top-2 text-[10px] bg-[#E5F1ED] dark:bg-[#1a2f30] text-[#197D74] dark:text-[#C7E86B] px-1 py-0.5 rounded font-mono font-semibold">
+          <span className="absolute right-2.5 top-2 text-[10px] bg-[#EFF6FF] dark:bg-[#1a2f30] text-[#2563EB] dark:text-[#60A5FA] px-1 py-0.5 rounded font-mono font-semibold">
             ⌘K
           </span>
         </div>
@@ -122,7 +122,7 @@ export function AppHeader({ user, onLogout, onToggleSidebar }: AppHeaderProps) {
         <div className="relative">
           <button
             onClick={() => setQuickAddOpen(!quickAddOpen)}
-            className="px-3 py-1.5 bg-[#197D74] hover:bg-[#14665F] text-white rounded-lg text-xs font-semibold shadow-sm shadow-[#197D74]/20 transition flex items-center space-x-1.5"
+            className="px-3 py-1.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-lg text-xs font-semibold shadow-sm shadow-[#2563EB]/20 transition flex items-center space-x-1.5"
           >
             <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
             <span className="hidden md:inline">Quick Add</span>
@@ -134,15 +134,15 @@ export function AppHeader({ user, onLogout, onToggleSidebar }: AppHeaderProps) {
               <Link
                 href="/employees/new"
                 onClick={() => setQuickAddOpen(false)}
-                className="flex items-center space-x-2.5 px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] hover:bg-[#E5F1ED] dark:hover:bg-[#1f3a38]"
+                className="flex items-center space-x-2.5 px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] hover:bg-[#EFF6FF] dark:hover:bg-[#1f3a38]"
               >
-                <UserPlus className="w-4 h-4 text-[#197D74]" />
+                <UserPlus className="w-4 h-4 text-[#2563EB]" />
                 <span>Onboard New Employee</span>
               </Link>
               <Link
                 href="/attendance#leave"
                 onClick={() => setQuickAddOpen(false)}
-                className="flex items-center space-x-2.5 px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] hover:bg-[#E5F1ED] dark:hover:bg-[#1f3a38]"
+                className="flex items-center space-x-2.5 px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] hover:bg-[#EFF6FF] dark:hover:bg-[#1f3a38]"
               >
                 <CalendarPlus className="w-4 h-4 text-[#D9A52C]" />
                 <span>Apply Employee Leave</span>
@@ -150,15 +150,15 @@ export function AppHeader({ user, onLogout, onToggleSidebar }: AppHeaderProps) {
               <Link
                 href="/recruitment#new-job"
                 onClick={() => setQuickAddOpen(false)}
-                className="flex items-center space-x-2.5 px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] hover:bg-[#E5F1ED] dark:hover:bg-[#1f3a38]"
+                className="flex items-center space-x-2.5 px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] hover:bg-[#EFF6FF] dark:hover:bg-[#1f3a38]"
               >
-                <Briefcase className="w-4 h-4 text-[#19836F]" />
+                <Briefcase className="w-4 h-4 text-[#2563EB]" />
                 <span>Create Job Requisition</span>
               </Link>
               <Link
                 href="/attendance"
                 onClick={() => setQuickAddOpen(false)}
-                className="flex items-center space-x-2.5 px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] hover:bg-[#E5F1ED] dark:hover:bg-[#1f3a38]"
+                className="flex items-center space-x-2.5 px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] hover:bg-[#EFF6FF] dark:hover:bg-[#1f3a38]"
               >
                 <Clock className="w-4 h-4 text-[#438FA6]" />
                 <span>Manual Attendance Entry</span>
@@ -181,11 +181,11 @@ export function AppHeader({ user, onLogout, onToggleSidebar }: AppHeaderProps) {
             <div className="absolute right-0 mt-2 w-80 bg-[#FBFAF6] dark:bg-[#162728] border border-[#D8E0D8] dark:border-[#233e3b] rounded-xl shadow-lg p-3 z-50 text-xs space-y-2">
               <div className="flex items-center justify-between pb-2 border-b border-[#D8E0D8] dark:border-[#233e3b]">
                 <span className="font-bold text-[#17333A] dark:text-[#e6f0ed]">Notifications</span>
-                <span className="text-[10px] text-[#197D74] font-medium cursor-pointer">Mark all read</span>
+                <span className="text-[10px] text-[#2563EB] font-medium cursor-pointer">Mark all read</span>
               </div>
               <div className="space-y-2 pt-1">
                 <div className="flex items-start space-x-2.5 p-2 rounded-lg bg-[#F5F5EF] dark:bg-[#1a2f30]">
-                  <CheckCircle2 className="w-4 h-4 text-[#19836F] flex-shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#2563EB] flex-shrink-0 mt-0.5" />
                   <div>
                     <p className="font-semibold text-[#17333A] dark:text-[#e6f0ed]">Payroll Run Completed</p>
                     <p className="text-[11px] text-[#708681]">94% of monthly disbursements processed.</p>
@@ -209,7 +209,7 @@ export function AppHeader({ user, onLogout, onToggleSidebar }: AppHeaderProps) {
           title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
           className="p-2 rounded-lg border border-[#D8E0D8] dark:border-[#233e3b] bg-[#FBFAF6] dark:bg-[#162728] text-[#708681] hover:text-[#17333A] dark:hover:text-white transition"
         >
-          {darkMode ? <Sun className="w-3.5 h-3.5 text-[#C7E86B]" /> : <Moon className="w-3.5 h-3.5" />}
+          {darkMode ? <Sun className="w-3.5 h-3.5 text-[#60A5FA]" /> : <Moon className="w-3.5 h-3.5" />}
         </button>
 
         {/* User Profile Dropdown */}
@@ -238,7 +238,7 @@ export function AppHeader({ user, onLogout, onToggleSidebar }: AppHeaderProps) {
               <Link
                 href="/profile"
                 onClick={() => setUserDropdownOpen(false)}
-                className="flex items-center space-x-2 px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] hover:bg-[#E5F1ED] dark:hover:bg-[#1f3a38]"
+                className="flex items-center space-x-2 px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] hover:bg-[#EFF6FF] dark:hover:bg-[#1f3a38]"
               >
                 <User className="w-3.5 h-3.5 text-[#708681]" />
                 <span>My Profile</span>
@@ -246,7 +246,7 @@ export function AppHeader({ user, onLogout, onToggleSidebar }: AppHeaderProps) {
               <Link
                 href="/organization"
                 onClick={() => setUserDropdownOpen(false)}
-                className="flex items-center space-x-2 px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] hover:bg-[#E5F1ED] dark:hover:bg-[#1f3a38]"
+                className="flex items-center space-x-2 px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] hover:bg-[#EFF6FF] dark:hover:bg-[#1f3a38]"
               >
                 <Settings className="w-3.5 h-3.5 text-[#708681]" />
                 <span>Settings</span>

@@ -256,17 +256,21 @@ export default function OnboardingPage() {
 
   // Real-time Action: Advance to Next Stage
   const advanceStep = () => {
+    let advancedStageTitle = 'Next Stage';
     setHires((prev) =>
       prev.map((h) => {
         if (h.id !== selectedHire.id) return h;
-        const nextSteps = [...h.steps];
+        const nextSteps = h.steps.map((s) => ({ ...s }));
         const inProgressIdx = nextSteps.findIndex((s) => s.status === 'IN_PROGRESS');
         if (inProgressIdx !== -1) {
           nextSteps[inProgressIdx].status = 'COMPLETED';
-          nextSteps[inProgressIdx].timestamp = 'Just now (Real-time)';
+          nextSteps[inProgressIdx].timestamp = 'Completed just now';
           if (inProgressIdx + 1 < nextSteps.length) {
             nextSteps[inProgressIdx + 1].status = 'IN_PROGRESS';
-            nextSteps[inProgressIdx + 1].timestamp = 'Started just now';
+            nextSteps[inProgressIdx + 1].timestamp = 'Active now';
+            advancedStageTitle = nextSteps[inProgressIdx + 1].title;
+          } else {
+            advancedStageTitle = 'Induction Completed';
           }
         }
         const completedCount = nextSteps.filter((s) => s.status === 'COMPLETED').length;
@@ -291,7 +295,9 @@ export default function OnboardingPage() {
         };
       })
     );
-    triggerToast(`Candidate advanced to "${selectedHire.steps.find((s, idx) => idx === selectedHire.steps.findIndex((st) => st.status === 'IN_PROGRESS') + 1)?.title || 'Next Stage'}" in real time!`);
+    setTimeout(() => {
+      triggerToast(`Candidate advanced to "${advancedStageTitle}" in real time!`);
+    }, 50);
   };
 
   // Real-time Action: Quick Telemetry Ping
@@ -327,8 +333,8 @@ export default function OnboardingPage() {
     <div className="space-y-6 w-full pb-10">
       {/* Toast Notification Banner */}
       {toastMessage && (
-        <div className="fixed top-20 right-6 z-50 bg-[#103332] text-white border border-[#bef264]/40 px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-3 animate-in fade-in slide-in-from-top-2">
-          <Sparkles className="w-4 h-4 text-[#bef264] animate-spin" />
+        <div className="fixed top-20 right-6 z-50 bg-[#0F172A] text-white border border-[#60A5FA]/40 px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-3 animate-in fade-in slide-in-from-top-2">
+          <Sparkles className="w-4 h-4 text-[#60A5FA] animate-spin" />
           <span className="text-xs font-semibold">{toastMessage}</span>
         </div>
       )}
@@ -337,8 +343,8 @@ export default function OnboardingPage() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <div className="flex items-center space-x-2">
-            <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-[#183d3f] border border-[#2e595b] text-[11px] font-mono text-[#bef264]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#bef264] animate-pulse" />
+            <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-[#1E293B] border border-[#2563EB] text-[11px] font-mono text-[#60A5FA]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#60A5FA] animate-pulse" />
               <span>Standard Recruitment-to-Induction Radar</span>
             </span>
             <span className="text-xs font-mono text-[#708681]">Sync: {livePulseTime}</span>
@@ -357,15 +363,15 @@ export default function OnboardingPage() {
             onClick={simulateLiveEvent}
             className="px-3.5 py-2 rounded-xl bg-white dark:bg-[#162728] border border-[#d6ded7] dark:border-[#233e3b] text-xs font-semibold text-[#17333A] dark:text-slate-200 hover:bg-[#F3F2EA] transition flex items-center space-x-1.5 shadow-xs"
           >
-            <RefreshCw className="w-3.5 h-3.5 text-[#197D74]" />
+            <RefreshCw className="w-3.5 h-3.5 text-[#2563EB]" />
             <span>Simulate Real-Time Event</span>
           </button>
 
           <button
             onClick={advanceStep}
-            className="px-4 py-2 rounded-xl bg-[#197D74] hover:bg-[#14665F] text-white text-xs font-bold transition flex items-center space-x-1.5 shadow-sm"
+            className="px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold transition flex items-center space-x-1.5 shadow-sm"
           >
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#bef264]" />
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#60A5FA]" />
             <span>Advance Next Stage</span>
           </button>
         </div>
@@ -376,7 +382,7 @@ export default function OnboardingPage() {
         <div className="bg-[#FAF9F5] dark:bg-[#162728] border border-[#DCE3DC] dark:border-[#233E3B] rounded-2xl p-5 shadow-xs flex flex-col justify-between">
           <div className="flex justify-between items-center text-xs text-[#708681] font-mono">
             <span>ACTIVE PIPELINE TRACKERS</span>
-            <span className="text-[#197D74] font-bold">● 5 Candidates</span>
+            <span className="text-[#2563EB] font-bold">● 5 Candidates</span>
           </div>
           <div className="my-2">
             <span className="text-3xl font-extrabold font-hero text-[#17333A] dark:text-white">
@@ -387,14 +393,14 @@ export default function OnboardingPage() {
             </p>
           </div>
           <div className="w-full bg-[#E5ECE5] dark:bg-[#1F3A38] h-1.5 rounded-full overflow-hidden">
-            <div className="bg-[#197D74] h-full rounded-full" style={{ width: '80%' }} />
+            <div className="bg-[#2563EB] h-full rounded-full" style={{ width: '80%' }} />
           </div>
         </div>
 
         <div className="bg-[#FAF9F5] dark:bg-[#162728] border border-[#DCE3DC] dark:border-[#233E3B] rounded-2xl p-5 shadow-xs flex flex-col justify-between">
           <div className="flex justify-between items-center text-xs text-[#708681] font-mono">
             <span>OFFER ACCEPTANCE RATIO</span>
-            <span className="text-emerald-600 font-bold">100% Win Rate</span>
+            <span className="text-[#2563EB] font-bold">100% Win Rate</span>
           </div>
           <div className="my-2">
             <span className="text-3xl font-extrabold font-hero text-[#17333A] dark:text-white">92.4%</span>
@@ -408,7 +414,7 @@ export default function OnboardingPage() {
         <div className="bg-[#FAF9F5] dark:bg-[#162728] border border-[#DCE3DC] dark:border-[#233E3B] rounded-2xl p-5 shadow-xs flex flex-col justify-between">
           <div className="flex justify-between items-center text-xs text-[#708681] font-mono">
             <span>READY FOR DAY 1</span>
-            <span className="text-[#197D74] font-bold">Zero-Day Productivity</span>
+            <span className="text-[#2563EB] font-bold">Zero-Day Productivity</span>
           </div>
           <div className="my-2">
             <span className="text-3xl font-extrabold font-hero text-[#17333A] dark:text-white">
@@ -417,7 +423,7 @@ export default function OnboardingPage() {
             <p className="text-xs text-[#708681] font-mono mt-0.5">Laptop in courier · Buddy paired</p>
           </div>
           <div className="w-full bg-[#E5ECE5] dark:bg-[#1F3A38] h-1.5 rounded-full overflow-hidden">
-            <div className="bg-[#197D74] h-full rounded-full" style={{ width: '88%' }} />
+            <div className="bg-[#2563EB] h-full rounded-full" style={{ width: '88%' }} />
           </div>
         </div>
       </div>
@@ -442,13 +448,13 @@ export default function OnboardingPage() {
                   onClick={() => setSelectedId(hire.id)}
                   className={`p-3.5 rounded-xl border transition-all cursor-pointer relative ${
                     isSelected
-                      ? 'bg-white dark:bg-[#111e1f] border-[#197D74] ring-2 ring-[#197D74]/20 shadow-sm'
+                      ? 'bg-white dark:bg-[#111e1f] border-[#2563EB] ring-2 ring-[#2563EB]/20 shadow-sm'
                       : 'bg-[#F5F5EF]/60 dark:bg-[#1a2f30]/40 border-transparent hover:border-[#DCE3DC] hover:bg-white'
                   }`}
                 >
                   {/* Left Accent indicator for active */}
                   {isSelected && (
-                    <span className="absolute left-0 top-3 bottom-3 w-1 rounded-r bg-[#197D74]" />
+                    <span className="absolute left-0 top-3 bottom-3 w-1 rounded-r bg-[#2563EB]" />
                   )}
 
                   <div className="flex items-start justify-between gap-2">
@@ -456,12 +462,12 @@ export default function OnboardingPage() {
                       <p className="text-xs font-bold text-[#17333A] dark:text-white flex items-center space-x-1.5">
                         <span>{hire.name}</span>
                         {hire.overallProgress === 100 && (
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#2563EB]" />
                         )}
                       </p>
                       <p className="text-[11px] text-[#708681]">{hire.role}</p>
                     </div>
-                    <span className="px-2 py-0.5 rounded font-mono text-[10px] font-bold bg-[#183d3f]/10 text-[#197D74]">
+                    <span className="px-2 py-0.5 rounded font-mono text-[10px] font-bold bg-[#1E293B]/10 text-[#2563EB]">
                       {hire.overallProgress}%
                     </span>
                   </div>
@@ -477,7 +483,7 @@ export default function OnboardingPage() {
                   {/* Progress Line */}
                   <div className="w-full bg-[#E5ECE5] dark:bg-[#1F3A38] h-1 rounded-full overflow-hidden mt-2">
                     <div
-                      className="bg-[#197D74] h-full rounded-full transition-all duration-300"
+                      className="bg-[#2563EB] h-full rounded-full transition-all duration-300"
                       style={{ width: `${hire.overallProgress}%` }}
                     />
                   </div>
@@ -492,12 +498,12 @@ export default function OnboardingPage() {
           {/* Main Tracking Hero Card */}
           <div className="bg-[#FAF9F5] dark:bg-[#162728] border border-[#DCE3DC] dark:border-[#233E3B] rounded-2xl overflow-hidden shadow-xs">
             {/* Dark Forest Header with Live Stepper */}
-            <div className="bg-[#0c2325] text-white p-5 sm:p-6 border-b border-[#234749] relative">
+            <div className="bg-[#0B132B] text-white p-5 sm:p-6 border-b border-[#1E3A8A] relative">
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center space-x-2">
-                    <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-[#183d3f] border border-[#2e595b] text-[10px] font-mono text-[#bef264]">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#bef264] animate-pulse" />
+                    <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-[#1E293B] border border-[#2563EB] text-[10px] font-mono text-[#60A5FA]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#60A5FA] animate-pulse" />
                       <span>STAGE: {selectedHire.currentStage.toUpperCase()}</span>
                     </span>
                     <span className="text-[11px] font-mono text-slate-300">
@@ -512,7 +518,7 @@ export default function OnboardingPage() {
                     </span>
                   </h2>
 
-                  <p className="text-xs text-emerald-300 font-mono">
+                  <p className="text-xs text-blue-300 font-mono">
                     Department: <span className="font-bold">{selectedHire.department}</span>
                   </p>
                 </div>
@@ -520,7 +526,7 @@ export default function OnboardingPage() {
                 {/* Right Tracking Meta */}
                 <div className="text-left sm:text-right font-mono">
                   <p className="text-[10px] text-slate-400 uppercase">Target Day 1 Joining</p>
-                  <p className="text-lg font-extrabold text-[#bef264] font-hero">{selectedHire.joinDate}</p>
+                  <p className="text-lg font-extrabold text-[#60A5FA] font-hero">{selectedHire.joinDate}</p>
                   <p className="text-[11px] text-slate-300">
                     {selectedHire.etaDays > 0 ? `In ${selectedHire.etaDays} business days` : 'Ready for Induction'}
                   </p>
@@ -533,7 +539,7 @@ export default function OnboardingPage() {
                   {/* Connecting Horizontal Line */}
                   <div className="absolute top-4 left-6 right-6 h-1 bg-[#1a3d3e] z-0 hidden sm:block" />
                   <div
-                    className="absolute top-4 left-6 h-1 bg-[#bef264] z-0 hidden sm:block transition-all duration-500"
+                    className="absolute top-4 left-6 h-1 bg-[#60A5FA] z-0 hidden sm:block transition-all duration-500"
                     style={{
                       width: `${
                         (selectedHire.steps.filter((s) => s.status === 'COMPLETED').length /
@@ -554,10 +560,10 @@ export default function OnboardingPage() {
                           <div
                             className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-all mb-2 ${
                               isDone
-                                ? 'bg-[#bef264] text-slate-950 ring-4 ring-[#bef264]/20 shadow-md'
+                                ? 'bg-[#60A5FA] text-slate-950 ring-4 ring-[#60A5FA]/20 shadow-md'
                                 : isCurrent
-                                ? 'bg-[#197D74] text-white ring-4 ring-[#197D74]/40 animate-pulse'
-                                : 'bg-[#163335] text-slate-400 border border-[#2e595b]'
+                                ? 'bg-[#2563EB] text-white ring-4 ring-[#2563EB]/40 animate-pulse'
+                                : 'bg-[#1E293B] text-slate-400 border border-[#2563EB]'
                             }`}
                           >
                             {isDone ? <Check className="w-4 h-4 stroke-[3]" /> : idx + 1}
@@ -566,7 +572,7 @@ export default function OnboardingPage() {
                           <p
                             className={`text-xs font-bold leading-tight ${
                               isCurrent
-                                ? 'text-[#bef264]'
+                                ? 'text-[#60A5FA]'
                                 : isDone
                                 ? 'text-white'
                                 : 'text-slate-400'
@@ -592,7 +598,7 @@ export default function OnboardingPage() {
                 onClick={() => setActiveTab('timeline')}
                 className={`py-3 px-3 border-b-2 transition flex items-center space-x-1.5 whitespace-nowrap ${
                   activeTab === 'timeline'
-                    ? 'border-[#197D74] text-[#197D74] font-bold'
+                    ? 'border-[#2563EB] text-[#2563EB] font-bold'
                     : 'border-transparent text-[#708681] hover:text-[#17333A]'
                 }`}
               >
@@ -604,7 +610,7 @@ export default function OnboardingPage() {
                 onClick={() => setActiveTab('interview')}
                 className={`py-3 px-3 border-b-2 transition flex items-center space-x-1.5 whitespace-nowrap ${
                   activeTab === 'interview'
-                    ? 'border-[#197D74] text-[#197D74] font-bold'
+                    ? 'border-[#2563EB] text-[#2563EB] font-bold'
                     : 'border-transparent text-[#708681] hover:text-[#17333A]'
                 }`}
               >
@@ -616,7 +622,7 @@ export default function OnboardingPage() {
                 onClick={() => setActiveTab('offer')}
                 className={`py-3 px-3 border-b-2 transition flex items-center space-x-1.5 whitespace-nowrap ${
                   activeTab === 'offer'
-                    ? 'border-[#197D74] text-[#197D74] font-bold'
+                    ? 'border-[#2563EB] text-[#2563EB] font-bold'
                     : 'border-transparent text-[#708681] hover:text-[#17333A]'
                 }`}
               >
@@ -628,7 +634,7 @@ export default function OnboardingPage() {
                 onClick={() => setActiveTab('joining')}
                 className={`py-3 px-3 border-b-2 transition flex items-center space-x-1.5 whitespace-nowrap ${
                   activeTab === 'joining'
-                    ? 'border-[#197D74] text-[#197D74] font-bold'
+                    ? 'border-[#2563EB] text-[#2563EB] font-bold'
                     : 'border-transparent text-[#708681] hover:text-[#17333A]'
                 }`}
               >
@@ -640,7 +646,7 @@ export default function OnboardingPage() {
                 onClick={() => setActiveTab('induction')}
                 className={`py-3 px-3 border-b-2 transition flex items-center space-x-1.5 whitespace-nowrap ${
                   activeTab === 'induction'
-                    ? 'border-[#197D74] text-[#197D74] font-bold'
+                    ? 'border-[#2563EB] text-[#2563EB] font-bold'
                     : 'border-transparent text-[#708681] hover:text-[#17333A]'
                 }`}
               >
@@ -658,7 +664,7 @@ export default function OnboardingPage() {
                     <span className="text-xs font-mono font-bold text-[#17333A] dark:text-white uppercase tracking-wider">
                       Immutable Real-Time Audit Trail
                     </span>
-                    <span className="text-[11px] font-mono text-emerald-600 dark:text-[#bef264]">
+                    <span className="text-[11px] font-mono text-[#2563EB] dark:text-[#60A5FA]">
                       ● Live Socket Sync
                     </span>
                   </div>
@@ -669,7 +675,7 @@ export default function OnboardingPage() {
                         <div
                           className={`absolute -left-6 top-1 w-3 h-3 rounded-full border-2 border-white dark:border-[#162728] ${
                             event.type === 'success'
-                              ? 'bg-[#197D74]'
+                              ? 'bg-[#2563EB]'
                               : event.type === 'warn'
                               ? 'bg-amber-500'
                               : 'bg-indigo-600'
@@ -677,7 +683,7 @@ export default function OnboardingPage() {
                         />
                         <div className="bg-white dark:bg-[#111e1f] p-3 rounded-xl border border-[#DCE3DC] dark:border-[#233E3B] shadow-xs">
                           <div className="flex justify-between items-center text-[10px] font-mono text-[#708681] mb-1">
-                            <span className="font-bold text-[#197D74]">{event.actor}</span>
+                            <span className="font-bold text-[#2563EB]">{event.actor}</span>
                             <span>{event.time}</span>
                           </div>
                           <p className="text-xs text-[#17333A] dark:text-slate-200 leading-relaxed font-medium">
@@ -703,7 +709,7 @@ export default function OnboardingPage() {
                           Conducted: {selectedHire.interviewScore.date} · Panel: {selectedHire.interviewScore.panel}
                         </p>
                       </div>
-                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-mono font-bold">
+                      <span className="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[11px] font-mono font-bold">
                         {selectedHire.interviewScore.result}
                       </span>
                     </div>
@@ -711,7 +717,7 @@ export default function OnboardingPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-[#E5ECE5] dark:border-[#233E3B] text-xs">
                       <div>
                         <span className="text-[10px] font-mono text-[#708681] uppercase">Interview Score</span>
-                        <p className="text-base font-extrabold text-[#197D74] font-hero mt-0.5">
+                        <p className="text-base font-extrabold text-[#2563EB] font-hero mt-0.5">
                           {selectedHire.interviewScore.rating > 0 ? `${selectedHire.interviewScore.rating} / 5.0` : 'Pending Score'}
                         </p>
                       </div>
@@ -738,12 +744,12 @@ export default function OnboardingPage() {
                           Executive Compensation & CTC Breakdown
                         </p>
                         <p className="text-[11px] font-mono text-[#708681]">
-                          Status: <span className="text-[#197D74] font-bold">{selectedHire.compensation.status}</span>
+                          Status: <span className="text-[#2563EB] font-bold">{selectedHire.compensation.status}</span>
                         </p>
                       </div>
                       <button
                         onClick={() => triggerToast(`Offer letter PDF downloaded for ${selectedHire.name}`)}
-                        className="px-3 py-1 rounded-lg bg-[#FAF9F5] border border-[#DCE3DC] text-xs font-bold text-[#197D74] hover:bg-slate-100"
+                        className="px-3 py-1 rounded-lg bg-[#FAF9F5] border border-[#DCE3DC] text-xs font-bold text-[#2563EB] hover:bg-slate-100"
                       >
                         Download PDF
                       </button>
@@ -764,7 +770,7 @@ export default function OnboardingPage() {
                       </div>
                       <div>
                         <span className="text-[10px] font-mono text-[#708681] uppercase">Variable / Signing</span>
-                        <p className="font-bold text-[#197D74] mt-0.5 font-mono">
+                        <p className="font-bold text-[#2563EB] mt-0.5 font-mono">
                           {selectedHire.compensation.bonus}
                         </p>
                       </div>
@@ -779,7 +785,7 @@ export default function OnboardingPage() {
                   <div className="p-4 rounded-xl bg-white dark:bg-[#111e1f] border border-[#DCE3DC] dark:border-[#233E3B] space-y-3">
                     <div className="flex items-start justify-between">
                       <div className="flex items-center space-x-3">
-                        <div className="w-10 h-10 rounded-xl bg-[#197D74]/10 text-[#197D74] flex items-center justify-center">
+                        <div className="w-10 h-10 rounded-xl bg-[#2563EB]/10 text-[#2563EB] flex items-center justify-center">
                           <Laptop className="w-5 h-5" />
                         </div>
                         <div>
@@ -791,7 +797,7 @@ export default function OnboardingPage() {
                           </p>
                         </div>
                       </div>
-                      <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-mono font-bold">
+                      <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-mono font-bold">
                         Zero-Touch MDM Configured
                       </span>
                     </div>
@@ -805,7 +811,7 @@ export default function OnboardingPage() {
                       </div>
                       <div>
                         <span className="text-[10px] font-mono text-[#708681] uppercase">Air Waybill / Tracking #</span>
-                        <p className="font-bold font-mono text-[#197D74] mt-0.5 flex items-center space-x-1">
+                        <p className="font-bold font-mono text-[#2563EB] mt-0.5 flex items-center space-x-1">
                           <span>{selectedHire.hardware.trackingId}</span>
                           <ExternalLink className="w-3 h-3" />
                         </p>
@@ -814,14 +820,14 @@ export default function OnboardingPage() {
 
                     <div className="p-2.5 rounded-lg bg-[#FAF9F5] dark:bg-[#162728] border border-[#E5ECE5] dark:border-[#233E3B] text-xs flex items-center justify-between">
                       <div className="flex items-center space-x-2">
-                        <Truck className="w-4 h-4 text-[#197D74]" />
+                        <Truck className="w-4 h-4 text-[#2563EB]" />
                         <span className="font-medium text-[#17333A] dark:text-slate-200">
                           {selectedHire.hardware.status}
                         </span>
                       </div>
                       <button
                         onClick={simulateLiveEvent}
-                        className="text-[11px] font-bold text-[#197D74] hover:underline"
+                        className="text-[11px] font-bold text-[#2563EB] hover:underline"
                       >
                         Refresh GPS Checkpoint
                       </button>
@@ -836,7 +842,7 @@ export default function OnboardingPage() {
                   {/* Buddy Card */}
                   <div className="p-4 rounded-xl bg-white dark:bg-[#111e1f] border border-[#DCE3DC] dark:border-[#233E3B] flex items-center justify-between">
                     <div className="flex items-center space-x-3">
-                      <div className="w-10 h-10 rounded-full bg-[#197D74] text-[#bef264] font-bold flex items-center justify-center font-hero">
+                      <div className="w-10 h-10 rounded-full bg-[#2563EB] text-[#60A5FA] font-bold flex items-center justify-center font-hero">
                         {selectedHire.buddy.name[0]}
                       </div>
                       <div>
@@ -850,7 +856,7 @@ export default function OnboardingPage() {
                     </div>
                     <button
                       onClick={() => triggerToast(`Buddy ping sent to ${selectedHire.buddy.name} via Slack!`)}
-                      className="px-3 py-1.5 rounded-lg bg-[#197D74] hover:bg-[#14665F] text-white text-xs font-bold transition flex items-center space-x-1"
+                      className="px-3 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold transition flex items-center space-x-1"
                     >
                       <Send className="w-3 h-3" />
                       <span>Ping Buddy</span>
@@ -885,7 +891,7 @@ export default function OnboardingPage() {
                           <p className="font-bold text-[#17333A] dark:text-white">01:00 PM · Team Welcome Lunch</p>
                           <p className="text-[11px] text-[#708681]">Executive Cafeteria</p>
                         </div>
-                        <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-mono font-bold">Confirmed</span>
+                        <span className="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[10px] font-mono font-bold">Confirmed</span>
                       </div>
                     </div>
                   </div>

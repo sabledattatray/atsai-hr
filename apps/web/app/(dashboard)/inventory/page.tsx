@@ -25,15 +25,15 @@ export default function InventoryPage() {
             Manage spare parts, technician trunk stock, automated replenishment, and purchase orders.
           </p>
         </div>
-        <button className="px-3.5 py-1.5 bg-[#197D74] hover:bg-[#14665F] text-white rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
+        <button className="px-3.5 py-1.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
           <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
           <span>Add SKU Item</span>
         </button>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-        <StatCard label="Total Stock Value" value="$482.5K" description="Across 4 central warehouses" progressPercent={85} progressColor="bg-[#197D74]" />
-        <StatCard label="Active SKUs" value="1,240" description="Tracked hardware & spares" progressPercent={90} progressColor="bg-[#19836F]" />
+        <StatCard label="Total Stock Value" value="$482.5K" description="Across 4 central warehouses" progressPercent={85} progressColor="bg-[#2563EB]" />
+        <StatCard label="Active SKUs" value="1,240" description="Tracked hardware & spares" progressPercent={90} progressColor="bg-[#2563EB]" />
         <StatCard label="Technician Stock" value="$64.8K" description="Assigned across 86 active vans" progressPercent={65} progressColor="bg-[#D9A52C]" />
         <StatCard label="Low Stock Alerts" value="4" description="Reorder triggers initiated" progressPercent={20} progressColor="bg-[#D65C5C]" />
       </div>

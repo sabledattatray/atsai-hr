@@ -72,7 +72,7 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6 w-full pb-10">
       {/* 1. Chamfered Hero Operations Banner */}
-      <div className="relative rounded-2xl bg-[#0c2325] border border-[#234749] text-white overflow-hidden fsm-hero-banner shadow-sm">
+      <div className="relative rounded-2xl bg-[#0B132B] border border-[#1E3A8A] text-white overflow-hidden fsm-hero-banner shadow-sm">
         {/* Subtle grid pattern background */}
         <div className="absolute inset-0 fsm-grid-pattern opacity-60 pointer-events-none" />
 
@@ -80,18 +80,18 @@ export default function DashboardPage() {
           {/* Left Title & Status */}
           <div className="space-y-3 max-w-xl">
             <div className="flex items-center space-x-2">
-              <span className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-[#183d3f] border border-[#2e595b] text-[11px] font-mono text-[#bef264]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#bef264] animate-pulse" />
+              <span className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-[#1E293B] border border-[#2563EB] text-[11px] font-mono text-[#60A5FA]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#60A5FA] animate-pulse" />
                 <span>Live Operations</span>
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#183d3f]/60 text-slate-300 text-[11px] font-mono">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#1E293B]/60 text-slate-300 text-[11px] font-mono">
                 85 Zones Active
               </span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight font-hero leading-tight">
               {greeting},<br />
-              <span className="text-[#bef264]">{user?.firstName || 'Avery'}.</span>
+              <span className="text-[#60A5FA]">{user?.firstName || 'Avery'}.</span>
             </h1>
 
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-light">
@@ -100,7 +100,7 @@ export default function DashboardPage() {
           </div>
 
           {/* Right Widget: Network Pulse with Top-Right Chamfer */}
-          <div className="w-full lg:w-80 bg-[#102f32]/95 border border-[#2a5052] rounded-xl p-5 space-y-3 fsm-pulse-widget backdrop-blur-sm shadow-md">
+          <div className="w-full lg:w-80 bg-[#1E293B]/95 border border-[#1E3A8A] rounded-xl p-5 space-y-3 fsm-pulse-widget backdrop-blur-sm shadow-md">
             <div className="flex items-center justify-between text-[11px] text-slate-400 font-mono">
               <span>Network Pulse / {currentTime}</span>
             </div>
@@ -116,15 +116,15 @@ export default function DashboardPage() {
             <div className="flex items-center space-x-2.5 pt-1">
               <button
                 onClick={() => window.print()}
-                className="flex-1 py-1.5 px-3 bg-[#183d3f] hover:bg-[#204e50] text-slate-200 text-xs font-semibold rounded-lg border border-[#2e595b] transition flex items-center justify-center space-x-1.5"
+                className="flex-1 py-1.5 px-3 bg-[#1E293B] hover:bg-[#204e50] text-slate-200 text-xs font-semibold rounded-lg border border-[#2563EB] transition flex items-center justify-center space-x-1.5"
               >
-                <Download className="w-3.5 h-3.5 text-emerald-300" />
+                <Download className="w-3.5 h-3.5 text-blue-300" />
                 <span>Export</span>
               </button>
 
               <Link
                 href="/employees/new"
-                className="flex-1 py-1.5 px-3 bg-[#bef264] hover:bg-[#a3e635] text-slate-950 text-xs font-bold rounded-lg transition flex items-center justify-center space-x-1.5 shadow-sm"
+                className="flex-1 py-1.5 px-3 bg-[#60A5FA] hover:bg-[#3B82F6] text-slate-950 text-xs font-bold rounded-lg transition flex items-center justify-center space-x-1.5 shadow-sm"
               >
                 <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
                 <span>Create job</span>
@@ -137,7 +137,7 @@ export default function DashboardPage() {
       {/* 2. 5-Column KPI Cards (Ultra-Premium SmartHR FSM Design with Proper Padding & Margins) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 xl:gap-5">
         {/* Card 1: Active Jobs */}
-        <div className="bg-[#FAF9F5] dark:bg-[#162728] border border-[#DCE3DC] dark:border-[#233E3B] rounded-2xl p-5 xl:p-6 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-[#197D74]/40 transition-all duration-200 group">
+        <div className="bg-[#FAF9F5] dark:bg-[#162728] border border-[#DCE3DC] dark:border-[#233E3B] rounded-2xl p-5 xl:p-6 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-[#2563EB]/40 transition-all duration-200 group">
           <div className="flex items-center justify-between gap-2 mb-3">
             <span className="text-xs font-mono font-medium text-[#657774] dark:text-[#9BB3AD] tracking-tight">Active Jobs</span>
             <span className="text-xs font-mono font-bold text-[#C84D38] dark:text-[#F87171] tracking-tight">-12.4%</span>
@@ -147,15 +147,15 @@ export default function DashboardPage() {
             <p className="text-[11.5px] text-[#556F6C] dark:text-[#9CB4AE] font-mono tracking-tight">38 working · 64 moving</p>
           </div>
           <div className="w-full bg-[#E5ECE5] dark:bg-[#1F3A38] h-1.5 rounded-full overflow-hidden mt-auto">
-            <div className="bg-[#197D74] h-full rounded-full transition-all duration-300" style={{ width: '45%' }} />
+            <div className="bg-[#2563EB] h-full rounded-full transition-all duration-300" style={{ width: '45%' }} />
           </div>
         </div>
 
         {/* Card 2: Field Technicians */}
-        <div className="bg-[#FAF9F5] dark:bg-[#162728] border border-[#DCE3DC] dark:border-[#233E3B] rounded-2xl p-5 xl:p-6 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-[#197D74]/40 transition-all duration-200 group">
+        <div className="bg-[#FAF9F5] dark:bg-[#162728] border border-[#DCE3DC] dark:border-[#233E3B] rounded-2xl p-5 xl:p-6 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-[#2563EB]/40 transition-all duration-200 group">
           <div className="flex items-center justify-between gap-2 mb-3">
             <span className="text-xs font-mono font-medium text-[#657774] dark:text-[#9BB3AD] tracking-tight">Field Technicians</span>
-            <span className="text-xs font-mono font-bold text-[#197D74] dark:text-[#BEF264] tracking-tight">+5.2%</span>
+            <span className="text-xs font-mono font-bold text-[#2563EB] dark:text-[#60A5FA] tracking-tight">+5.2%</span>
           </div>
           <div className="space-y-1 mb-4">
             <div className="text-2xl sm:text-[28px] xl:text-3xl font-extrabold text-[#112625] dark:text-[#E6F0ED] tracking-tight font-hero leading-tight">86 / 112</div>
@@ -167,7 +167,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Card 3: SLA Compliance */}
-        <div className="bg-[#FAF9F5] dark:bg-[#162728] border border-[#DCE3DC] dark:border-[#233E3B] rounded-2xl p-5 xl:p-6 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-[#197D74]/40 transition-all duration-200 group">
+        <div className="bg-[#FAF9F5] dark:bg-[#162728] border border-[#DCE3DC] dark:border-[#233E3B] rounded-2xl p-5 xl:p-6 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-[#2563EB]/40 transition-all duration-200 group">
           <div className="flex items-center justify-between gap-2 mb-3">
             <span className="text-xs font-mono font-medium text-[#657774] dark:text-[#9BB3AD] tracking-tight">SLA Compliance</span>
             <span className="text-xs font-mono font-bold text-[#C84D38] dark:text-[#F87171] tracking-tight">-2.8%</span>
@@ -177,37 +177,37 @@ export default function DashboardPage() {
             <p className="text-[11.5px] text-[#556F6C] dark:text-[#9CB4AE] font-mono tracking-tight">7 jobs at risk</p>
           </div>
           <div className="w-full bg-[#E5ECE5] dark:bg-[#1F3A38] h-1.5 rounded-full overflow-hidden mt-auto">
-            <div className="bg-[#197D74] h-full rounded-full transition-all duration-300" style={{ width: '94.8%' }} />
+            <div className="bg-[#2563EB] h-full rounded-full transition-all duration-300" style={{ width: '94.8%' }} />
           </div>
         </div>
 
         {/* Card 4: Workforce Attendance */}
-        <div className="bg-[#FAF9F5] dark:bg-[#162728] border border-[#DCE3DC] dark:border-[#233E3B] rounded-2xl p-5 xl:p-6 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-[#197D74]/40 transition-all duration-200 group">
+        <div className="bg-[#FAF9F5] dark:bg-[#162728] border border-[#DCE3DC] dark:border-[#233E3B] rounded-2xl p-5 xl:p-6 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-[#2563EB]/40 transition-all duration-200 group">
           <div className="flex items-center justify-between gap-2 mb-3">
             <span className="text-xs font-mono font-medium text-[#657774] dark:text-[#9BB3AD] tracking-tight">Workforce Attendance</span>
-            <span className="text-xs font-mono font-bold text-[#197D74] dark:text-[#BEF264] tracking-tight">+1.6%</span>
+            <span className="text-xs font-mono font-bold text-[#2563EB] dark:text-[#60A5FA] tracking-tight">+1.6%</span>
           </div>
           <div className="space-y-1 mb-4">
             <div className="text-2xl sm:text-[28px] xl:text-3xl font-extrabold text-[#112625] dark:text-[#E6F0ED] tracking-tight font-hero leading-tight">92.6%</div>
             <p className="text-[11.5px] text-[#556F6C] dark:text-[#9CB4AE] font-mono tracking-tight">231 present · 12 absent</p>
           </div>
           <div className="w-full bg-[#E5ECE5] dark:bg-[#1F3A38] h-1.5 rounded-full overflow-hidden mt-auto">
-            <div className="bg-[#197D74] h-full rounded-full transition-all duration-300" style={{ width: '92.6%' }} />
+            <div className="bg-[#2563EB] h-full rounded-full transition-all duration-300" style={{ width: '92.6%' }} />
           </div>
         </div>
 
         {/* Card 5: Service Revenue */}
-        <div className="bg-[#FAF9F5] dark:bg-[#162728] border border-[#DCE3DC] dark:border-[#233E3B] rounded-2xl p-5 xl:p-6 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-[#197D74]/40 transition-all duration-200 group">
+        <div className="bg-[#FAF9F5] dark:bg-[#162728] border border-[#DCE3DC] dark:border-[#233E3B] rounded-2xl p-5 xl:p-6 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-[#2563EB]/40 transition-all duration-200 group">
           <div className="flex items-center justify-between gap-2 mb-3">
             <span className="text-xs font-mono font-medium text-[#657774] dark:text-[#9BB3AD] tracking-tight">Service Revenue</span>
-            <span className="text-xs font-mono font-bold text-[#197D74] dark:text-[#BEF264] tracking-tight">+13.4%</span>
+            <span className="text-xs font-mono font-bold text-[#2563EB] dark:text-[#60A5FA] tracking-tight">+13.4%</span>
           </div>
           <div className="space-y-1 mb-4">
             <div className="text-2xl sm:text-[28px] xl:text-3xl font-extrabold text-[#112625] dark:text-[#E6F0ED] tracking-tight font-hero leading-tight">$248.6K</div>
             <p className="text-[11.5px] text-[#556F6C] dark:text-[#9CB4AE] font-mono tracking-tight">$31.4K pending · MTD</p>
           </div>
           <div className="w-full bg-[#E5ECE5] dark:bg-[#1F3A38] h-1.5 rounded-full overflow-hidden mt-auto">
-            <div className="bg-[#197D74] h-full rounded-full transition-all duration-300" style={{ width: '85%' }} />
+            <div className="bg-[#2563EB] h-full rounded-full transition-all duration-300" style={{ width: '85%' }} />
           </div>
         </div>
       </div>
@@ -247,7 +247,7 @@ export default function DashboardPage() {
           {/* Legend */}
           <div className="flex items-center space-x-4 text-xs font-medium">
             <span className="flex items-center space-x-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#1f786f]" />
+              <span className="w-2 h-2 rounded-full bg-[#2563EB]" />
               <span className="text-[#16292e] dark:text-[#e6f0ed] text-[11px]">Completed jobs</span>
             </span>
             <span className="flex items-center space-x-1.5">
@@ -255,7 +255,7 @@ export default function DashboardPage() {
               <span className="text-[#71817e] dark:text-[#9cb4ae] text-[11px]">New requests</span>
             </span>
             <span className="flex items-center space-x-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#a1c8b9]" />
+              <span className="w-2 h-2 rounded-full bg-[#93C5FD]" />
               <span className="text-[#71817e] dark:text-[#9cb4ae] text-[11px]">Active jobs</span>
             </span>
           </div>
@@ -272,7 +272,7 @@ export default function DashboardPage() {
               <path
                 d="M 0 150 C 70 148, 120 140, 180 142 C 240 145, 300 135, 360 130 C 420 125, 460 115, 500 110"
                 fill="none"
-                stroke="#a1c8b9"
+                stroke="#93C5FD"
                 strokeWidth="2"
                 strokeDasharray="2 3"
               />
@@ -290,16 +290,16 @@ export default function DashboardPage() {
               <path
                 d="M 0 130 C 70 125, 120 95, 180 100 C 240 105, 300 65, 360 60 C 420 55, 460 30, 500 25"
                 fill="none"
-                stroke="#1f786f"
+                stroke="#2563EB"
                 strokeWidth="2.5"
                 strokeLinecap="round"
               />
 
               {/* Tooltip on curve */}
               <g transform="translate(360, 60)">
-                <circle r="4" fill="#bef264" stroke="#1f786f" strokeWidth="2" />
-                <rect x="-35" y="-28" width="70" height="20" rx="4" fill="#102f32" />
-                <text x="0" y="-14" fill="#bef264" fontSize="9" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
+                <circle r="4" fill="#60A5FA" stroke="#2563EB" strokeWidth="2" />
+                <rect x="-35" y="-28" width="70" height="20" rx="4" fill="#1E293B" />
+                <text x="0" y="-14" fill="#60A5FA" fontSize="9" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
                   82 jobs +14%
                 </text>
               </g>
@@ -351,7 +351,7 @@ export default function DashboardPage() {
             </div>
             <Link
               href="/attendance"
-              className="text-xs text-[#1f786f] dark:text-[#bef264] font-semibold hover:underline flex items-center space-x-1"
+              className="text-xs text-[#2563EB] dark:text-[#60A5FA] font-semibold hover:underline flex items-center space-x-1"
             >
               <span>View Roster</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -371,7 +371,7 @@ export default function DashboardPage() {
                   cy="18"
                   r="15.915"
                   fill="none"
-                  stroke="#1f786f"
+                  stroke="#2563EB"
                   strokeWidth="3.8"
                   strokeDasharray="48 52"
                   strokeDashoffset="0"
@@ -393,7 +393,7 @@ export default function DashboardPage() {
                   cy="18"
                   r="15.915"
                   fill="none"
-                  stroke="#a1c8b9"
+                  stroke="#93C5FD"
                   strokeWidth="3.8"
                   strokeDasharray="10 90"
                   strokeDashoffset="-90"
@@ -413,7 +413,7 @@ export default function DashboardPage() {
                   <span className="font-mono text-[#71817e] dark:text-[#9cb4ae]">119 · 48%</span>
                 </div>
                 <div className="w-full bg-[#e3e9e2] dark:bg-[#1f3a38] h-1.5 rounded-full overflow-hidden">
-                  <div className="bg-[#1f786f] h-full rounded-full" style={{ width: '48%' }} />
+                  <div className="bg-[#2563EB] h-full rounded-full" style={{ width: '48%' }} />
                 </div>
               </div>
 
@@ -433,7 +433,7 @@ export default function DashboardPage() {
                   <span className="font-mono text-[#71817e] dark:text-[#9cb4ae]">25 · 10%</span>
                 </div>
                 <div className="w-full bg-[#e3e9e2] dark:bg-[#1f3a38] h-1.5 rounded-full overflow-hidden">
-                  <div className="bg-[#a1c8b9] h-full rounded-full" style={{ width: '10%' }} />
+                  <div className="bg-[#93C5FD] h-full rounded-full" style={{ width: '10%' }} />
                 </div>
               </div>
             </div>
@@ -445,10 +445,10 @@ export default function DashboardPage() {
             <div className="space-y-1">
               <div className="flex justify-between text-[#496668] dark:text-[#9cb4ae]">
                 <span>Morning · 06:00-14:00</span>
-                <span className="font-mono font-bold text-[#1f786f] dark:text-[#bef264]">92%</span>
+                <span className="font-mono font-bold text-[#2563EB] dark:text-[#60A5FA]">92%</span>
               </div>
               <div className="w-full bg-[#e3e9e2] dark:bg-[#1f3a38] h-1.5 rounded-full overflow-hidden">
-                <div className="bg-[#1f786f] h-full rounded-full" style={{ width: '92%' }} />
+                <div className="bg-[#2563EB] h-full rounded-full" style={{ width: '92%' }} />
               </div>
             </div>
 
@@ -468,7 +468,7 @@ export default function DashboardPage() {
                 <span className="font-mono font-bold text-[#71817e]">61%</span>
               </div>
               <div className="w-full bg-[#e3e9e2] dark:bg-[#1f3a38] h-1.5 rounded-full overflow-hidden">
-                <div className="bg-[#a1c8b9] h-full rounded-full" style={{ width: '61%' }} />
+                <div className="bg-[#93C5FD] h-full rounded-full" style={{ width: '61%' }} />
               </div>
             </div>
           </div>
@@ -477,7 +477,7 @@ export default function DashboardPage() {
           <div className="grid grid-cols-3 gap-2 pt-3 border-t border-[#d6ded7] dark:border-[#233e3b] text-center">
             <div>
               <p className="text-[10px] font-mono text-[#71817e] uppercase">Present</p>
-              <p className="text-base font-extrabold text-[#1f786f] font-hero">231</p>
+              <p className="text-base font-extrabold text-[#2563EB] font-hero">231</p>
             </div>
             <div>
               <p className="text-[10px] font-mono text-[#71817e] uppercase">On Leave</p>
@@ -506,7 +506,7 @@ export default function DashboardPage() {
             </div>
             <Link
               href="/field-service"
-              className="text-xs text-[#1f786f] dark:text-[#bef264] font-semibold hover:underline flex items-center space-x-1"
+              className="text-xs text-[#2563EB] dark:text-[#60A5FA] font-semibold hover:underline flex items-center space-x-1"
             >
               <span>Open Dispatch</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -539,7 +539,7 @@ export default function DashboardPage() {
                   placeholder="Search people"
                   value={searchDispatch}
                   onChange={(e) => setSearchDispatch(e.target.value)}
-                  className="w-full pl-8 pr-3 py-1.5 text-xs bg-white dark:bg-[#111e1f] border border-[#d6ded7] dark:border-[#233e3b] rounded-lg focus:outline-none focus:ring-1 focus:ring-[#1f786f]"
+                  className="w-full pl-8 pr-3 py-1.5 text-xs bg-white dark:bg-[#111e1f] border border-[#d6ded7] dark:border-[#233e3b] rounded-lg focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
                 />
               </div>
               <button className="p-1.5 rounded-lg border border-[#d6ded7] dark:border-[#233e3b] bg-white dark:bg-[#111e1f] text-slate-500 hover:text-slate-800">
@@ -558,25 +558,25 @@ export default function DashboardPage() {
 
             {/* Concentric Radar Circles */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <div className="w-96 h-96 rounded-full border border-[#197d74]/20 border-dashed" />
-              <div className="absolute w-64 h-64 rounded-full border border-[#197d74]/30" />
-              <div className="absolute w-36 h-36 rounded-full border border-[#197d74]/40 bg-[#197d74]/5" />
+              <div className="w-96 h-96 rounded-full border border-[#2563EB]/20 border-dashed" />
+              <div className="absolute w-64 h-64 rounded-full border border-[#2563EB]/30" />
+              <div className="absolute w-36 h-36 rounded-full border border-[#2563EB]/40 bg-[#2563EB]/5" />
             </div>
 
             {/* Connecting Dispatch Vectors */}
             <svg className="absolute inset-0 w-full h-full pointer-events-none">
               <line x1="22%" y1="65%" x2="45%" y2="52%" stroke="#c84d38" strokeWidth="1.5" strokeDasharray="3 3" />
-              <line x1="45%" y1="52%" x2="72%" y2="35%" stroke="#197d74" strokeWidth="1.5" />
+              <line x1="45%" y1="52%" x2="72%" y2="35%" stroke="#2563EB" strokeWidth="1.5" />
               <line x1="45%" y1="52%" x2="82%" y2="60%" stroke="#d9a52c" strokeWidth="1.5" strokeDasharray="4 4" />
             </svg>
 
             {/* Badge top-left */}
-            <div className="absolute top-3 left-3 px-2 py-0.5 rounded bg-white/80 dark:bg-[#102f32]/80 backdrop-blur-sm text-[10px] font-mono text-slate-600 dark:text-slate-300 border border-[#d6ded7] dark:border-[#233e3b]">
+            <div className="absolute top-3 left-3 px-2 py-0.5 rounded bg-white/80 dark:bg-[#1E293B]/80 backdrop-blur-sm text-[10px] font-mono text-slate-600 dark:text-slate-300 border border-[#d6ded7] dark:border-[#233e3b]">
               Live · 85 Units
             </div>
 
             {/* Badge bottom-right */}
-            <div className="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-white/80 dark:bg-[#102f32]/80 backdrop-blur-sm text-[10px] font-mono text-slate-600 dark:text-slate-300 border border-[#d6ded7] dark:border-[#233e3b]">
+            <div className="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-white/80 dark:bg-[#1E293B]/80 backdrop-blur-sm text-[10px] font-mono text-slate-600 dark:text-slate-300 border border-[#d6ded7] dark:border-[#233e3b]">
               North zone · 08:42
             </div>
 
@@ -584,7 +584,7 @@ export default function DashboardPage() {
             <div className="absolute top-[60%] left-[20%] group cursor-pointer">
               <div className="w-8 h-8 rounded-full bg-amber-500 border-2 border-white shadow-md flex items-center justify-center text-xs font-bold text-white relative">
                 AK
-                <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />
+                <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#2563EB] ring-2 ring-white" />
               </div>
               <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 px-2 py-0.5 rounded bg-slate-900 text-white text-[10px] font-mono whitespace-nowrap opacity-0 group-hover:opacity-100 transition shadow">
                 Adam King · WO-10482
@@ -593,9 +593,9 @@ export default function DashboardPage() {
 
             {/* Technician Pin 2: Peyton Scott */}
             <div className="absolute top-[48%] left-[44%] group cursor-pointer">
-              <div className="w-8 h-8 rounded-full bg-emerald-600 border-2 border-white shadow-md flex items-center justify-center text-xs font-bold text-white relative">
+              <div className="w-8 h-8 rounded-full bg-[#2563EB] border-2 border-white shadow-md flex items-center justify-center text-xs font-bold text-white relative">
                 PS
-                <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />
+                <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#2563EB] ring-2 ring-white" />
               </div>
               <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 px-2 py-0.5 rounded bg-slate-900 text-white text-[10px] font-mono whitespace-nowrap opacity-0 group-hover:opacity-100 transition shadow">
                 Peyton Scott · In Route
@@ -604,7 +604,7 @@ export default function DashboardPage() {
 
             {/* Technician Pin 3: Michael D */}
             <div className="absolute top-[32%] left-[70%] group cursor-pointer">
-              <div className="w-8 h-8 rounded-full bg-teal-600 border-2 border-white shadow-md flex items-center justify-center text-xs font-bold text-white relative">
+              <div className="w-8 h-8 rounded-full bg-[#2563EB] border-2 border-white shadow-md flex items-center justify-center text-xs font-bold text-white relative">
                 MD
                 <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-white" />
               </div>
@@ -617,7 +617,7 @@ export default function DashboardPage() {
             <div className="absolute top-[56%] left-[80%] group cursor-pointer">
               <div className="w-8 h-8 rounded-full bg-indigo-600 border-2 border-white shadow-md flex items-center justify-center text-xs font-bold text-white relative">
                 RK
-                <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />
+                <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#2563EB] ring-2 ring-white" />
               </div>
               <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 px-2 py-0.5 rounded bg-slate-900 text-white text-[10px] font-mono whitespace-nowrap opacity-0 group-hover:opacity-100 transition shadow">
                 Ryan King · Standby
@@ -630,14 +630,14 @@ export default function DashboardPage() {
         <div className="lg:col-span-4 bg-[#fbfaf5] dark:bg-[#162728] border border-[#d6ded7] dark:border-[#233e3b] rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
           <div>
             {/* Dark Forest Top Header */}
-            <div className="bg-[#103332] text-white p-4 sm:p-5 flex items-center justify-between">
+            <div className="bg-[#0F172A] text-white p-4 sm:p-5 flex items-center justify-between">
               <div>
-                <p className="text-[10px] font-mono text-emerald-300 uppercase tracking-wide">
+                <p className="text-[10px] font-mono text-blue-300 uppercase tracking-wide">
                   Dispatch Queue · Tuesday, 24 Sep
                 </p>
                 <h3 className="text-base font-bold font-hero tracking-tight">Today's Jobs</h3>
               </div>
-              <button className="p-1 rounded bg-[#183d3f] border border-[#2e595b] text-slate-300">
+              <button className="p-1 rounded bg-[#1E293B] border border-[#2563EB] text-slate-300">
                 <Grid className="w-4 h-4" />
               </button>
             </div>
@@ -653,7 +653,7 @@ export default function DashboardPage() {
                     <p className="text-[11px] text-[#71817e] font-mono">ABC Industries · Adam King</p>
                   </div>
                 </div>
-                <span className="px-2 py-0.5 rounded-full bg-[#197d74]/10 text-[#197d74] text-[10px] font-mono font-bold">
+                <span className="px-2 py-0.5 rounded-full bg-[#2563EB]/10 text-[#2563EB] text-[10px] font-mono font-bold">
                   Completed
                 </span>
               </div>
@@ -706,7 +706,7 @@ export default function DashboardPage() {
           <div className="p-3 bg-[#f2f0e8] dark:bg-[#111e1f] border-t border-[#e3e9e2] dark:border-[#233e3b] text-center">
             <Link
               href="/field-service"
-              className="text-xs text-[#197d74] dark:text-[#bef264] font-semibold hover:underline inline-flex items-center space-x-1"
+              className="text-xs text-[#2563EB] dark:text-[#60A5FA] font-semibold hover:underline inline-flex items-center space-x-1"
             >
               <span>View Full Calendar</span>
               <ChevronDown className="w-3.5 h-3.5" />
@@ -730,7 +730,7 @@ export default function DashboardPage() {
             </div>
             <Link
               href="/employees"
-              className="text-xs text-[#1f786f] dark:text-[#bef264] font-semibold hover:underline"
+              className="text-xs text-[#2563EB] dark:text-[#60A5FA] font-semibold hover:underline"
             >
               View All
             </Link>
@@ -752,7 +752,7 @@ export default function DashboardPage() {
                   <span className="w-5 text-center font-mono font-bold text-xs text-[#71817e]">
                     {tech.rank}
                   </span>
-                  <div className="w-8 h-8 rounded-full bg-[#183d3f] text-[#bef264] font-bold text-xs flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-full bg-[#1E293B] text-[#60A5FA] font-bold text-xs flex items-center justify-center">
                     {tech.name[0]}
                   </div>
                   <div>
@@ -765,7 +765,7 @@ export default function DashboardPage() {
 
                 <div className="flex items-center space-x-3 w-40 sm:w-48">
                   <div className="flex-1 bg-[#e3e9e2] dark:bg-[#1f3a38] h-1.5 rounded-full overflow-hidden">
-                    <div className="bg-[#1f786f] h-full rounded-full" style={{ width: tech.score }} />
+                    <div className="bg-[#2563EB] h-full rounded-full" style={{ width: tech.score }} />
                   </div>
                   <span className="text-xs font-mono font-bold text-[#16292e] dark:text-white w-8 text-right">
                     {tech.score}
@@ -848,7 +848,7 @@ export default function DashboardPage() {
                   <span>72m</span>
                 </div>
                 <div className="w-full bg-[#e3e9e2] dark:bg-[#1f3a38] h-1.5 rounded-full overflow-hidden">
-                  <div className="bg-[#1f786f] h-full rounded-full" style={{ width: '30%' }} />
+                  <div className="bg-[#2563EB] h-full rounded-full" style={{ width: '30%' }} />
                 </div>
               </div>
             </div>
@@ -857,20 +857,20 @@ export default function DashboardPage() {
       </div>
 
       {/* 6. AI Workforce Insights Full Banner (Screenshot 3 & 4) */}
-      <div className="relative rounded-2xl bg-[#0c2325] border border-[#234749] text-white p-6 sm:p-7 shadow-sm overflow-hidden">
+      <div className="relative rounded-2xl bg-[#0B132B] border border-[#1E3A8A] text-white p-6 sm:p-7 shadow-sm overflow-hidden">
         {/* Grid pattern overlay */}
         <div className="absolute inset-0 fsm-grid-pattern opacity-50 pointer-events-none" />
 
         <div className="relative space-y-5">
           <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2">
             <div className="flex items-center space-x-2">
-              <Sparkles className="w-4 h-4 text-[#bef264]" />
+              <Sparkles className="w-4 h-4 text-[#60A5FA]" />
               <span className="text-xs font-mono uppercase tracking-wider text-slate-300">
                 AI Workforce Insights
               </span>
             </div>
             <div className="flex items-center space-x-2 text-[11px] font-mono">
-              <span className="text-emerald-300">● Updated 2 Min Ago</span>
+              <span className="text-blue-300">● Updated 2 Min Ago</span>
               <span className="text-slate-400">· Confidence 92%</span>
             </div>
           </div>
@@ -879,26 +879,26 @@ export default function DashboardPage() {
 
           {/* 4 Metric Columns */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-1">
-            <div className="p-4 rounded-xl bg-[#102f32]/80 border border-[#244c4e]">
-              <span className="text-3xl font-extrabold text-[#bef264] font-hero">12</span>
+            <div className="p-4 rounded-xl bg-[#1E293B]/80 border border-[#1E3A8A]">
+              <span className="text-3xl font-extrabold text-[#60A5FA] font-hero">12</span>
               <p className="text-xs text-slate-300 mt-1 leading-relaxed">
                 Jobs may need additional technician capacity
               </p>
             </div>
-            <div className="p-4 rounded-xl bg-[#102f32]/80 border border-[#244c4e]">
+            <div className="p-4 rounded-xl bg-[#1E293B]/80 border border-[#1E3A8A]">
               <span className="text-3xl font-extrabold text-white font-hero">3</span>
               <p className="text-xs text-slate-300 mt-1 leading-relaxed">
                 Technicians are currently under-utilized
               </p>
             </div>
-            <div className="p-4 rounded-xl bg-[#102f32]/80 border border-[#244c4e]">
+            <div className="p-4 rounded-xl bg-[#1E293B]/80 border border-[#1E3A8A]">
               <span className="text-3xl font-extrabold text-[#e58b78] font-hero">5</span>
               <p className="text-xs text-slate-300 mt-1 leading-relaxed">
                 Jobs are at risk of SLA breach
               </p>
             </div>
-            <div className="p-4 rounded-xl bg-[#102f32]/80 border border-[#244c4e]">
-              <span className="text-3xl font-extrabold text-[#bef264] font-hero">$4.2K</span>
+            <div className="p-4 rounded-xl bg-[#1E293B]/80 border border-[#1E3A8A]">
+              <span className="text-3xl font-extrabold text-[#60A5FA] font-hero">$4.2K</span>
               <p className="text-xs text-slate-300 mt-1 leading-relaxed">
                 Est. overtime cost if unresolved today
               </p>
@@ -914,7 +914,7 @@ export default function DashboardPage() {
                   <span className="text-slate-300">North zone</span>
                   <span className="text-[#e58b78] font-bold">High</span>
                 </div>
-                <div className="w-full bg-[#1b3d3e] h-1.5 rounded-full overflow-hidden">
+                <div className="w-full bg-[#1E293B] h-1.5 rounded-full overflow-hidden">
                   <div className="bg-[#e58b78] h-full rounded-full" style={{ width: '85%' }} />
                 </div>
               </div>
@@ -923,17 +923,17 @@ export default function DashboardPage() {
                   <span className="text-slate-300">Central zone</span>
                   <span className="text-[#d9a52c] font-bold">Moderate</span>
                 </div>
-                <div className="w-full bg-[#1b3d3e] h-1.5 rounded-full overflow-hidden">
+                <div className="w-full bg-[#1E293B] h-1.5 rounded-full overflow-hidden">
                   <div className="bg-[#d9a52c] h-full rounded-full" style={{ width: '50%' }} />
                 </div>
               </div>
               <div className="space-y-1">
                 <div className="flex justify-between text-[11px] font-mono">
                   <span className="text-slate-300">South zone</span>
-                  <span className="text-[#bef264] font-bold">Stable</span>
+                  <span className="text-[#60A5FA] font-bold">Stable</span>
                 </div>
-                <div className="w-full bg-[#1b3d3e] h-1.5 rounded-full overflow-hidden">
-                  <div className="bg-[#bef264] h-full rounded-full" style={{ width: '25%' }} />
+                <div className="w-full bg-[#1E293B] h-1.5 rounded-full overflow-hidden">
+                  <div className="bg-[#60A5FA] h-full rounded-full" style={{ width: '25%' }} />
                 </div>
               </div>
             </div>
@@ -942,9 +942,9 @@ export default function DashboardPage() {
       </div>
 
       {/* 7. Recommended Action Banner (Screenshot 4) */}
-      <div className="rounded-2xl bg-[#103332] border border-[#234749] text-white p-4 sm:p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shadow-sm">
+      <div className="rounded-2xl bg-[#0F172A] border border-[#1E3A8A] text-white p-4 sm:p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shadow-sm">
         <div className="space-y-1">
-          <p className="text-[11px] font-mono text-[#bef264] uppercase tracking-wider">
+          <p className="text-[11px] font-mono text-[#60A5FA] uppercase tracking-wider">
             Recommended Action
           </p>
           <p className="text-sm font-semibold text-slate-100">
@@ -953,7 +953,7 @@ export default function DashboardPage() {
         </div>
         <Link
           href="/ai"
-          className="px-4 py-2 rounded-xl bg-[#bef264] hover:bg-[#aee050] text-slate-950 text-xs font-bold transition flex items-center space-x-1.5 shadow-sm whitespace-nowrap"
+          className="px-4 py-2 rounded-xl bg-[#60A5FA] hover:bg-[#3B82F6] text-slate-950 text-xs font-bold transition flex items-center space-x-1.5 shadow-sm whitespace-nowrap"
         >
           <span>Review Recommendations</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -967,7 +967,7 @@ export default function DashboardPage() {
             <h3 className="text-base font-bold text-[#16292e] dark:text-[#e6f0ed] tracking-tight font-hero">
               Recent Activity
             </h3>
-            <span className="text-xs font-mono text-emerald-600 dark:text-[#bef264]">Live Log ●</span>
+            <span className="text-xs font-mono text-[#2563EB] dark:text-[#60A5FA]">Live Log ●</span>
           </div>
           <button
             onClick={() => {}}
@@ -981,7 +981,7 @@ export default function DashboardPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
           {/* Activity 1 */}
           <div className="bg-[#FAF9F5] dark:bg-[#162728] border border-[#DCE3DC] dark:border-[#233E3B] rounded-2xl p-4 space-y-2 shadow-xs">
-            <div className="w-7 h-7 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-300 flex items-center justify-center">
+            <div className="w-7 h-7 rounded-full bg-blue-100 dark:bg-blue-900/40 text-[#2563EB] dark:text-blue-300 flex items-center justify-center">
               <Check className="w-4 h-4" />
             </div>
             <p className="text-xs font-bold text-[#16292e] dark:text-white leading-snug">
@@ -1003,7 +1003,7 @@ export default function DashboardPage() {
 
           {/* Activity 3 */}
           <div className="bg-[#FAF9F5] dark:bg-[#162728] border border-[#DCE3DC] dark:border-[#233E3B] rounded-2xl p-4 space-y-2 shadow-xs">
-            <div className="w-7 h-7 rounded-full bg-teal-100 dark:bg-teal-900/40 text-teal-600 dark:text-teal-300 flex items-center justify-center">
+            <div className="w-7 h-7 rounded-full bg-blue-100 dark:bg-teal-900/40 text-[#2563EB] dark:text-teal-300 flex items-center justify-center">
               <MapPin className="w-4 h-4" />
             </div>
             <p className="text-xs font-bold text-[#16292e] dark:text-white leading-snug">
@@ -1025,7 +1025,7 @@ export default function DashboardPage() {
 
           {/* Activity 5 */}
           <div className="bg-[#FAF9F5] dark:bg-[#162728] border border-[#DCE3DC] dark:border-[#233E3B] rounded-2xl p-4 space-y-2 shadow-xs">
-            <div className="w-7 h-7 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-300 flex items-center justify-center">
+            <div className="w-7 h-7 rounded-full bg-blue-100 dark:bg-blue-900/40 text-[#2563EB] dark:text-blue-300 flex items-center justify-center">
               <CheckCircle2 className="w-4 h-4" />
             </div>
             <p className="text-xs font-bold text-[#16292e] dark:text-white leading-snug">
@@ -1050,13 +1050,13 @@ export default function DashboardPage() {
                   Fleet Status
                 </h3>
               </div>
-              <Truck className="w-4 h-4 text-[#197d74]" />
+              <Truck className="w-4 h-4 text-[#2563EB]" />
             </div>
 
             {/* Top Fleet Stats */}
             <div className="grid grid-cols-3 gap-2 p-2.5 rounded-xl bg-[#f2f0e8] dark:bg-[#111e1f] text-center">
               <div>
-                <p className="text-base font-extrabold text-[#197d74] font-hero">21</p>
+                <p className="text-base font-extrabold text-[#2563EB] font-hero">21</p>
                 <p className="text-[10px] font-mono text-[#71817e] uppercase">Active</p>
               </div>
               <div>
@@ -1081,7 +1081,7 @@ export default function DashboardPage() {
                     <p className="text-[11px] text-[#71817e]">Adam King · North zone</p>
                   </div>
                 </div>
-                <span className="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-mono font-bold">
+                <span className="px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-[10px] font-mono font-bold">
                   On route
                 </span>
               </div>
@@ -1167,7 +1167,7 @@ export default function DashboardPage() {
                   Customer Satisfaction
                 </h3>
               </div>
-              <Heart className="w-4 h-4 text-[#197d74]" />
+              <Heart className="w-4 h-4 text-[#2563EB]" />
             </div>
 
             {/* Score & Stars */}
@@ -1191,7 +1191,7 @@ export default function DashboardPage() {
                   <span className="font-mono font-bold text-[#16292e] dark:text-white">68%</span>
                 </div>
                 <div className="w-full bg-[#e3e9e2] dark:bg-[#1f3a38] h-1.5 rounded-full overflow-hidden">
-                  <div className="bg-[#1f786f] h-full rounded-full" style={{ width: '68%' }} />
+                  <div className="bg-[#2563EB] h-full rounded-full" style={{ width: '68%' }} />
                 </div>
               </div>
 
@@ -1211,7 +1211,7 @@ export default function DashboardPage() {
                   <span className="font-mono font-bold text-[#16292e] dark:text-white">10%</span>
                 </div>
                 <div className="w-full bg-[#e3e9e2] dark:bg-[#1f3a38] h-1.5 rounded-full overflow-hidden">
-                  <div className="bg-[#a1c8b9] h-full rounded-full" style={{ width: '10%' }} />
+                  <div className="bg-[#93C5FD] h-full rounded-full" style={{ width: '10%' }} />
                 </div>
               </div>
             </div>

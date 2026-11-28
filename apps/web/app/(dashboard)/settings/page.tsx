@@ -33,12 +33,12 @@ export default function SettingsPage() {
             <Link
               key={sec.title}
               href={sec.href}
-              className="bg-[#FBFAF6] dark:bg-[#162728] border border-[#D8E0D8] dark:border-[#233e3b] rounded-xl p-5 shadow-sm space-y-3 hover:border-[#197D74] transition group"
+              className="bg-[#FBFAF6] dark:bg-[#162728] border border-[#D8E0D8] dark:border-[#233e3b] rounded-xl p-5 shadow-sm space-y-3 hover:border-[#2563EB] transition group"
             >
-              <div className="w-9 h-9 rounded-lg bg-[#E5F1ED] dark:bg-[#1f3a38] text-[#197D74] dark:text-[#C7E86B] flex items-center justify-center">
+              <div className="w-9 h-9 rounded-lg bg-[#EFF6FF] dark:bg-[#1f3a38] text-[#2563EB] dark:text-[#60A5FA] flex items-center justify-center">
                 <Icon className="w-5 h-5" />
               </div>
-              <h3 className="text-sm font-bold text-[#17333A] dark:text-[#e6f0ed] font-hero group-hover:text-[#197D74] transition">{sec.title}</h3>
+              <h3 className="text-sm font-bold text-[#17333A] dark:text-[#e6f0ed] font-hero group-hover:text-[#2563EB] transition">{sec.title}</h3>
               <p className="text-xs text-[#708681] leading-relaxed">{sec.desc}</p>
             </Link>
           );

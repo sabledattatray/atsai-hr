@@ -26,15 +26,15 @@ export default function RolesPage() {
             Configure permission matrices, fine-grained access policies, and user privilege tiers.
           </p>
         </div>
-        <button className="px-3.5 py-1.5 bg-[#197D74] hover:bg-[#14665F] text-white rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
+        <button className="px-3.5 py-1.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
           <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
           <span>Create Custom Role</span>
         </button>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <StatCard label="Configured Roles" value="8" description="System & custom organization roles" progressPercent={80} progressColor="bg-[#197D74]" />
-        <StatCard label="Assigned Users" value="248" description="Active workforce mapped to RBAC" progressPercent={100} progressColor="bg-[#19836F]" />
+        <StatCard label="Configured Roles" value="8" description="System & custom organization roles" progressPercent={80} progressColor="bg-[#2563EB]" />
+        <StatCard label="Assigned Users" value="248" description="Active workforce mapped to RBAC" progressPercent={100} progressColor="bg-[#2563EB]" />
         <StatCard label="Permissions" value="64" description="Granular module API scopes" progressPercent={95} progressColor="bg-[#438FA6]" />
       </div>
 
@@ -43,13 +43,13 @@ export default function RolesPage() {
           <div key={r.id} className="bg-[#FBFAF6] dark:bg-[#162728] border border-[#D8E0D8] dark:border-[#233e3b] rounded-xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center space-x-2.5">
-                <ShieldCheck className="w-4 h-4 text-[#197D74]" />
+                <ShieldCheck className="w-4 h-4 text-[#2563EB]" />
                 <h3 className="text-sm font-bold text-[#17333A] dark:text-[#e6f0ed] font-hero">{r.name}</h3>
-                <span className="text-[10px] font-mono bg-[#E5F1ED] text-[#197D74] px-2 py-0.5 rounded font-bold">{r.usersCount} users</span>
+                <span className="text-[10px] font-mono bg-[#EFF6FF] text-[#2563EB] px-2 py-0.5 rounded font-bold">{r.usersCount} users</span>
               </div>
               <p className="text-xs text-[#708681]">{r.desc}</p>
             </div>
-            <button className="text-xs text-[#197D74] font-bold hover:underline self-start sm:self-auto">Configure Permissions →</button>
+            <button className="text-xs text-[#2563EB] font-bold hover:underline self-start sm:self-auto">Configure Permissions →</button>
           </div>
         ))}
       </div>

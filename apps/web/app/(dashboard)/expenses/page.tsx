@@ -27,23 +27,23 @@ export default function ExpensesPage() {
             Review submitted employee expense receipts, corporate claims, and direct disbursements.
           </p>
         </div>
-        <button className="px-3.5 py-1.5 bg-[#197D74] hover:bg-[#14665F] text-white rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
+        <button className="px-3.5 py-1.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
           <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
           <span>Submit Claim</span>
         </button>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-        <StatCard label="Total Reimbursed" value="$8.2K" description="Current calendar month" progressPercent={85} progressColor="bg-[#19836F]" />
+        <StatCard label="Total Reimbursed" value="$8.2K" description="Current calendar month" progressPercent={85} progressColor="bg-[#2563EB]" />
         <StatCard label="Pending Approval" value="$152.70" description="2 claims awaiting review" progressPercent={35} progressColor="bg-[#D9A52C]" />
-        <StatCard label="Average Claim" value="$179.40" description="Per approved submission" progressPercent={65} progressColor="bg-[#197D74]" />
+        <StatCard label="Average Claim" value="$179.40" description="Per approved submission" progressPercent={65} progressColor="bg-[#2563EB]" />
         <StatCard label="Tax Compliant" value="100%" description="All receipts attached" progressPercent={100} progressColor="bg-[#438FA6]" />
       </div>
 
       <div className="bg-[#FBFAF6] dark:bg-[#162728] border border-[#D8E0D8] dark:border-[#233e3b] rounded-xl overflow-hidden shadow-sm p-5 space-y-4">
         <div className="flex items-center justify-between pb-3 border-b border-[#D8E0D8] dark:border-[#233e3b]">
           <h3 className="text-sm font-bold text-[#17333A] dark:text-[#e6f0ed] font-hero">Recent Expense Claims</h3>
-          <button className="px-3 py-1.5 rounded-lg border border-[#D8E0D8] text-xs font-semibold flex items-center space-x-1.5 text-[#197D74]">
+          <button className="px-3 py-1.5 rounded-lg border border-[#D8E0D8] text-xs font-semibold flex items-center space-x-1.5 text-[#2563EB]">
             <Download className="w-3.5 h-3.5" />
             <span>Export CSV</span>
           </button>
@@ -75,7 +75,7 @@ export default function ExpensesPage() {
                   <td className="px-4 py-3.5 font-mono font-bold text-[#17333A] dark:text-[#e6f0ed]">{e.amount}</td>
                   <td className="px-4 py-3.5"><StatusBadge status={e.status} /></td>
                   <td className="px-4 py-3.5 text-right">
-                    <button className="text-xs text-[#197D74] font-bold hover:underline">View Receipt</button>
+                    <button className="text-xs text-[#2563EB] font-bold hover:underline">View Receipt</button>
                   </td>
                 </tr>
               ))}

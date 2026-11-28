@@ -58,7 +58,7 @@ export default function EmployeeSelfProfilePage() {
               <h1 className="text-2xl font-bold text-white tracking-tight">
                 {user?.firstName} {user?.lastName}
               </h1>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-950 text-emerald-300 border border-emerald-800">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-950 text-blue-300 border border-emerald-800">
                 {employee?.status || 'Active Member'}
               </span>
             </div>
@@ -143,7 +143,7 @@ export default function EmployeeSelfProfilePage() {
             </div>
             <div>
               <span className="text-slate-500 block">Bank Account #</span>
-              <span className="font-mono text-emerald-400 font-medium">
+              <span className="font-mono text-blue-400 font-medium">
                 {employee?.accountNumber || '50100234567890'}
               </span>
             </div>

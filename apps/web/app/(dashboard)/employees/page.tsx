@@ -156,13 +156,13 @@ export default function EmployeesPage() {
             onClick={() => window.print()}
             className="px-3 py-1.5 rounded-lg border border-[#D8E0D8] dark:border-[#233e3b] bg-[#FBFAF6] dark:bg-[#162728] hover:bg-white text-xs font-semibold text-[#17333A] dark:text-[#e6f0ed] flex items-center space-x-1.5 shadow-sm transition"
           >
-            <Download className="w-3.5 h-3.5 text-[#197D74]" />
+            <Download className="w-3.5 h-3.5 text-[#2563EB]" />
             <span>Export Roster</span>
           </button>
 
           <Link
             href="/employees/new"
-            className="px-3.5 py-1.5 bg-[#197D74] hover:bg-[#14665F] text-white rounded-lg text-xs font-bold shadow-sm shadow-[#197D74]/20 transition flex items-center space-x-1.5"
+            className="px-3.5 py-1.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-lg text-xs font-bold shadow-sm shadow-[#2563EB]/20 transition flex items-center space-x-1.5"
           >
             <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
             <span>Onboard Employee</span>
@@ -186,7 +186,7 @@ export default function EmployeesPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by name, ID, or email..."
-            className="w-full bg-[#F3F2EA] dark:bg-[#111e1f] border border-[#D8E0D8] dark:border-[#233e3b] rounded-lg pl-8 pr-3 py-1.5 text-xs text-[#17333A] dark:text-[#e6f0ed] placeholder-[#708681] focus:outline-none focus:border-[#197D74]"
+            className="w-full bg-[#F3F2EA] dark:bg-[#111e1f] border border-[#D8E0D8] dark:border-[#233e3b] rounded-lg pl-8 pr-3 py-1.5 text-xs text-[#17333A] dark:text-[#e6f0ed] placeholder-[#708681] focus:outline-none focus:border-[#2563EB]"
           />
         </div>
 
@@ -194,7 +194,7 @@ export default function EmployeesPage() {
           <select
             value={selectedDept}
             onChange={(e) => setSelectedDept(e.target.value)}
-            className="w-full bg-[#F3F2EA] dark:bg-[#111e1f] border border-[#D8E0D8] dark:border-[#233e3b] rounded-lg px-3 py-1.5 text-xs text-[#17333A] dark:text-[#e6f0ed] focus:outline-none focus:border-[#197D74]"
+            className="w-full bg-[#F3F2EA] dark:bg-[#111e1f] border border-[#D8E0D8] dark:border-[#233e3b] rounded-lg px-3 py-1.5 text-xs text-[#17333A] dark:text-[#e6f0ed] focus:outline-none focus:border-[#2563EB]"
           >
             <option value="">All Departments</option>
             {departments.map((d) => (
@@ -209,7 +209,7 @@ export default function EmployeesPage() {
           <select
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
-            className="w-full bg-[#F3F2EA] dark:bg-[#111e1f] border border-[#D8E0D8] dark:border-[#233e3b] rounded-lg px-3 py-1.5 text-xs text-[#17333A] dark:text-[#e6f0ed] focus:outline-none focus:border-[#197D74]"
+            className="w-full bg-[#F3F2EA] dark:bg-[#111e1f] border border-[#D8E0D8] dark:border-[#233e3b] rounded-lg px-3 py-1.5 text-xs text-[#17333A] dark:text-[#e6f0ed] focus:outline-none focus:border-[#2563EB]"
           >
             <option value="">All Statuses</option>
             <option value="ACTIVE">Active</option>
@@ -225,7 +225,7 @@ export default function EmployeesPage() {
       <div className="bg-[#FBFAF6] dark:bg-[#162728] border border-[#D8E0D8] dark:border-[#233e3b] rounded-xl overflow-hidden shadow-sm">
         {isLoading ? (
           <div className="py-20 flex flex-col items-center justify-center text-[#708681]">
-            <Loader2 className="w-8 h-8 animate-spin text-[#197D74] mb-2" />
+            <Loader2 className="w-8 h-8 animate-spin text-[#2563EB] mb-2" />
             <p className="text-xs font-mono">Retrieving workforce records...</p>
           </div>
         ) : employees.length === 0 ? (
@@ -256,7 +256,7 @@ export default function EmployeesPage() {
                   >
                     <td className="px-5 py-3.5">
                       <div className="flex items-center space-x-2.5">
-                        <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-[#197D74] to-[#C7E86B] text-slate-950 font-bold flex items-center justify-center text-xs flex-shrink-0">
+                        <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-[#2563EB] to-[#60A5FA] text-slate-950 font-bold flex items-center justify-center text-xs flex-shrink-0">
                           {emp.firstName?.[0] || 'E'}
                         </div>
                         <div>
@@ -294,7 +294,7 @@ export default function EmployeesPage() {
                     <td className="px-5 py-3.5 text-right">
                       <Link
                         href={`/employees/${emp.id}`}
-                        className="inline-flex items-center space-x-1 text-[#197D74] dark:text-[#C7E86B] font-semibold hover:underline"
+                        className="inline-flex items-center space-x-1 text-[#2563EB] dark:text-[#60A5FA] font-semibold hover:underline"
                       >
                         <span>Profile</span>
                         <ChevronRight className="w-3.5 h-3.5" />
