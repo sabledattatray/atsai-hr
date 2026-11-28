@@ -18,6 +18,14 @@
     "prettier": "^3.5.3"
   },
   "pnpm": {
+    "onlyBuiltDependencies": [
+      "@prisma/client",
+      "@prisma/engines",
+      "@scarf/scarf",
+      "argon2",
+      "esbuild",
+      "prisma"
+    ],
     "overrides": {
       "@types/validator": "13.15.2",
       "autoprefixer": "10.4.20",
