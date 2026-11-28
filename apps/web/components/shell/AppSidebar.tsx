@@ -207,17 +207,22 @@ export function AppSidebar({
         {/* Brand Header */}
         <div className="flex items-center justify-between pb-3 border-b border-[#1E293B]">
           <div className="flex items-center space-x-2.5 overflow-hidden">
-            <div className="w-9 h-9 rounded-full bg-[#1E293B] border border-[#2563EB] flex items-center justify-center text-[#60A5FA] flex-shrink-0 shadow-inner">
-              <Radio className="w-5 h-5 stroke-[2.2]" />
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#1D4ED8] to-[#2563EB] border border-[#3B82F6] flex items-center justify-center text-white flex-shrink-0 shadow-md">
+              <Sparkles className="w-5 h-5 text-white stroke-[2.2]" />
             </div>
             {!collapsed && (
               <div className="leading-tight">
-                <span className="font-extrabold text-[17px] tracking-tight text-white flex items-center space-x-1 font-hero">
-                  <span>SmartHR</span>
-                  <span className="text-[11px] font-bold text-[#60A5FA] uppercase ml-1">
-                    FSM
+                <div className="font-black text-[18px] tracking-tight text-white flex items-center space-x-1.5 font-hero">
+                  <span className="bg-gradient-to-r from-white via-slate-100 to-slate-200 bg-clip-text text-transparent">
+                    ATS
                   </span>
-                </span>
+                  <span className="px-1.5 py-0.5 rounded-md bg-[#2563EB] text-[10px] font-bold text-white tracking-widest font-mono shadow-xs">
+                    AI
+                  </span>
+                </div>
+                <p className="text-[9.5px] font-mono text-slate-400 tracking-wider uppercase mt-0.5">
+                  Talent & HRMS Cloud
+                </p>
               </div>
             )}
           </div>

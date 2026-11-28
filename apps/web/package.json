@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@atsai/config": "workspace:*",
     "@nexora/types": "workspace:*",
     "@nexora/validation": "workspace:*",
     "clsx": "^2.1.1",

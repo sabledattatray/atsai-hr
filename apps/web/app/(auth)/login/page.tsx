@@ -30,11 +30,11 @@ export default function LoginPage() {
     <div className="min-h-screen bg-slate-950 flex flex-col justify-center items-center px-4 py-12">
       <div className="max-w-md w-full bg-slate-900 border border-slate-800 p-8 rounded-2xl shadow-2xl">
         <div className="text-center mb-8">
-          <div className="w-12 h-12 bg-indigo-600 rounded-xl mx-auto flex items-center justify-center text-white font-bold text-2xl shadow-lg shadow-indigo-500/30 mb-3">
-            N
+          <div className="w-12 h-12 bg-gradient-to-tr from-[#1D4ED8] to-[#2563EB] rounded-2xl mx-auto flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-[#2563EB]/30 mb-3 border border-[#3B82F6]/50">
+            AI
           </div>
-          <h2 className="text-2xl font-bold text-white tracking-tight">Sign in to NEXORA HR</h2>
-          <p className="text-sm text-slate-400 mt-1">Enter your organization credentials</p>
+          <h2 className="text-2xl font-bold text-white tracking-tight">Sign in to ATS AI</h2>
+          <p className="text-sm text-slate-400 mt-1">One Platform. Every Talent Journey.</p>
         </div>
 
         {error && (

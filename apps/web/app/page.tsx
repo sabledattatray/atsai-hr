@@ -1,33 +1,72 @@
 import Link from 'next/link';
-import { ShieldCheck, Building2, Users2, FileText, ArrowRight, CheckCircle2 } from 'lucide-react';
+import {
+  ShieldCheck,
+  Building2,
+  Users2,
+  FileText,
+  ArrowRight,
+  CheckCircle2,
+  Sparkles,
+  Laptop,
+  Activity,
+  Layers,
+  Clock,
+  DollarSign,
+  Briefcase,
+  Award,
+  ExternalLink,
+} from 'lucide-react';
+import { BRAND, DOMAINS } from '@atsai/config';
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-slate-900 text-slate-100 flex flex-col justify-between">
-      {/* Top Navigation */}
-      <header className="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center font-bold text-xl text-white shadow-lg shadow-indigo-500/30">
-              N
+    <div className="min-h-screen bg-[#0B132B] text-slate-100 flex flex-col justify-between selection:bg-[#2563EB] selection:text-white">
+      {/* Top Header Navigation */}
+      <header className="border-b border-slate-800/80 bg-[#0F172A]/90 backdrop-blur-md sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-6 h-18 flex items-center justify-between">
+          {/* Logo & Brand */}
+          <Link href="/" className="flex items-center space-x-3 group">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#1D4ED8] to-[#2563EB] flex items-center justify-center font-bold text-xl text-white shadow-lg shadow-[#2563EB]/25 border border-[#3B82F6]/40 transition group-hover:scale-105">
+              <Sparkles className="w-5 h-5 text-white" />
             </div>
-            <span className="font-bold text-xl tracking-tight bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">
-              NEXORA HR
-            </span>
-          </div>
-          <div className="flex items-center space-x-4">
+            <div className="leading-tight">
+              <div className="flex items-center space-x-1.5">
+                <span className="font-black text-2xl tracking-tight text-white font-hero">
+                  ATS
+                </span>
+                <span className="px-1.5 py-0.5 rounded-md bg-[#2563EB] text-[10px] font-bold text-white tracking-widest font-mono shadow-xs">
+                  AI
+                </span>
+              </div>
+              <p className="text-[10px] font-mono text-slate-400 tracking-wider uppercase">
+                {BRAND.tagline}
+              </p>
+            </div>
+          </Link>
+
+          {/* Center Nav Links */}
+          <nav className="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+            <Link href="#features" className="hover:text-white transition">Platform Overview</Link>
+            <Link href="/recruitment" className="hover:text-white transition">ATS & Talent</Link>
+            <Link href="/recruitment/onboarding" className="hover:text-white transition">Onboarding Radar</Link>
+            <Link href="/payroll" className="hover:text-white transition">Payroll & Compliance</Link>
+            <Link href="#solutions" className="hover:text-white transition">Multi-Subdomains</Link>
+          </nav>
+
+          {/* Right Action CTAs */}
+          <div className="flex items-center space-x-3">
             <Link
               href="/login"
-              className="text-sm font-medium text-slate-300 hover:text-white transition px-4 py-2"
+              className="text-xs font-semibold text-slate-300 hover:text-white transition px-4 py-2 rounded-lg hover:bg-slate-800"
             >
               Sign In
             </Link>
             <Link
-              href="/register"
-              className="text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-2.5 rounded-lg shadow-md shadow-indigo-600/30 transition flex items-center space-x-1.5"
+              href="/dashboard"
+              className="text-xs font-bold bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-4 py-2.5 rounded-xl shadow-md shadow-[#2563EB]/30 transition flex items-center space-x-1.5"
             >
-              <span>Get Started</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>Launch App</span>
+              <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </div>
@@ -35,73 +74,164 @@ export default function HomePage() {
 
       {/* Hero Section */}
       <main className="max-w-6xl mx-auto px-6 py-20 text-center flex flex-col items-center">
-        <div className="inline-flex items-center space-x-2 bg-indigo-950/80 border border-indigo-700/50 px-3.5 py-1.5 rounded-full text-indigo-300 text-xs font-medium mb-8">
-          <span className="flex h-2 w-2 rounded-full bg-indigo-400 animate-pulse" />
-          <span>Multi-Tenant Enterprise Architecture Ready</span>
+        {/* Top Intelligence Pill */}
+        <div className="inline-flex items-center space-x-2 bg-[#1E293B] border border-[#2563EB]/40 px-4 py-1.5 rounded-full text-slate-200 text-xs font-mono mb-8 shadow-sm">
+          <span className="flex h-2 w-2 rounded-full bg-[#60A5FA] animate-pulse" />
+          <span>Next-Generation AI Human Capital Management</span>
+          <span className="text-slate-400">·</span>
+          <span className="text-[#60A5FA]">v1.0 Enterprise</span>
         </div>
 
-        <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white max-w-4xl leading-tight sm:leading-none">
-          Unified Human Capital Management for Modern Enterprise
+        {/* Main Headline */}
+        <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-black tracking-tight text-white max-w-5xl leading-tight font-hero">
+          Your Entire Workforce.<br />
+          <span className="bg-gradient-to-r from-white via-[#93C5FD] to-[#2563EB] bg-clip-text text-transparent">
+            One Intelligent Platform.
+          </span>
         </h1>
 
-        <p className="mt-6 text-lg sm:text-xl text-slate-400 max-w-2xl font-light">
-          From talent acquisition to payroll, attendance, compliance, and exit management.
-          NEXORA HR brings every step of the employee lifecycle into one high-performance platform.
+        {/* Supporting Copy */}
+        <p className="mt-6 text-base sm:text-xl text-slate-300 max-w-3xl font-light leading-relaxed">
+          From discovering exceptional talent to managing your entire workforce, ATS AI brings recruitment, HR operations, payroll, performance, and workforce intelligence together in one powerful platform.
         </p>
 
+        {/* Dual Primary Actions */}
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
           <Link
-            href="/register"
-            className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold shadow-lg shadow-indigo-600/30 transition flex items-center justify-center space-x-2"
+            href="/dashboard"
+            className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold shadow-xl shadow-[#2563EB]/30 transition flex items-center justify-center space-x-2"
           >
-            <span>Create Workspace</span>
+            <span>Get Started</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
           <Link
-            href="/login"
-            className="w-full sm:w-auto px-8 py-3.5 rounded-xl border border-slate-700 hover:border-slate-500 text-slate-200 font-medium transition flex items-center justify-center"
+            href="/register"
+            className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#1E293B] hover:bg-[#334155] border border-slate-700 text-slate-200 font-semibold transition flex items-center justify-center space-x-2"
           >
-            Sign In to Organization
+            <span>Book a Demo</span>
+            <ExternalLink className="w-4 h-4 text-slate-400" />
           </Link>
         </div>
 
-        {/* Feature Grid */}
-        <div className="mt-24 grid grid-cols-1 md:grid-cols-3 gap-8 text-left w-full">
-          <div className="p-6 rounded-2xl bg-slate-800/50 border border-slate-700/60 hover:border-indigo-500/50 transition">
-            <div className="w-12 h-12 rounded-lg bg-indigo-900/60 text-indigo-400 flex items-center justify-center mb-5">
+        {/* Multi-Subdomain Architecture Navigation Map */}
+        <div id="solutions" className="mt-16 w-full max-w-4xl p-5 rounded-2xl bg-[#0F172A] border border-slate-800 text-left">
+          <p className="text-xs font-mono uppercase tracking-wider text-[#60A5FA] mb-3">
+            Official Multi-Subdomain Cloud Architecture (atsai.pro)
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+            <div className="p-3 rounded-xl bg-[#1E293B] border border-slate-800">
+              <span className="font-mono text-slate-400 text-[10px] block">EMPLOYER PORTAL</span>
+              <span className="font-bold text-white block mt-0.5">app.atsai.pro</span>
+              <p className="text-[11px] text-slate-400 mt-1">HRMS, Roster & Payroll</p>
+            </div>
+            <div className="p-3 rounded-xl bg-[#1E293B] border border-slate-800">
+              <span className="font-mono text-slate-400 text-[10px] block">CANDIDATE PORTAL</span>
+              <span className="font-bold text-white block mt-0.5">careers.atsai.pro</span>
+              <p className="text-[11px] text-slate-400 mt-1">Job Applications & Offers</p>
+            </div>
+            <div className="p-3 rounded-xl bg-[#1E293B] border border-slate-800">
+              <span className="font-mono text-slate-400 text-[10px] block">BACKEND API</span>
+              <span className="font-bold text-white block mt-0.5">api.atsai.pro</span>
+              <p className="text-[11px] text-slate-400 mt-1">NestJS & PostgreSQL</p>
+            </div>
+            <div className="p-3 rounded-xl bg-[#1E293B] border border-slate-800">
+              <span className="font-mono text-slate-400 text-[10px] block">SUPER ADMIN</span>
+              <span className="font-bold text-white block mt-0.5">admin.atsai.pro</span>
+              <p className="text-[11px] text-slate-400 mt-1">Multi-Tenant Governance</p>
+            </div>
+          </div>
+        </div>
+
+        {/* 6 Feature Pillars Grid */}
+        <div id="features" className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-6 text-left w-full">
+          {/* Card 1 */}
+          <div className="p-6 rounded-2xl bg-[#0F172A] border border-slate-800 hover:border-[#2563EB]/60 transition shadow-sm">
+            <div className="w-12 h-12 rounded-xl bg-[#1E293B] text-[#60A5FA] flex items-center justify-center mb-4">
+              <Briefcase className="w-6 h-6" />
+            </div>
+            <h3 className="text-lg font-bold text-white font-hero">AI-Powered ATS & Recruitment</h3>
+            <p className="mt-2 text-xs text-slate-300 leading-relaxed">
+              Intelligent candidate scoring, resume parsing, interview scheduling, and automated offer letter dispatch.
+            </p>
+          </div>
+
+          {/* Card 2 */}
+          <div className="p-6 rounded-2xl bg-[#0F172A] border border-slate-800 hover:border-[#2563EB]/60 transition shadow-sm">
+            <div className="w-12 h-12 rounded-xl bg-[#1E293B] text-[#60A5FA] flex items-center justify-center mb-4">
+              <Laptop className="w-6 h-6" />
+            </div>
+            <h3 className="text-lg font-bold text-white font-hero">End-to-End Onboarding Radar</h3>
+            <p className="mt-2 text-xs text-slate-300 leading-relaxed">
+              6-stage parcel-delivery tracking from interview to Day 1 induction, with Jamf MDM laptop dispatch telemetry.
+            </p>
+          </div>
+
+          {/* Card 3 */}
+          <div className="p-6 rounded-2xl bg-[#0F172A] border border-slate-800 hover:border-[#2563EB]/60 transition shadow-sm">
+            <div className="w-12 h-12 rounded-xl bg-[#1E293B] text-[#60A5FA] flex items-center justify-center mb-4">
+              <Activity className="w-6 h-6" />
+            </div>
+            <h3 className="text-lg font-bold text-white font-hero">Workforce & Field Operations</h3>
+            <p className="mt-2 text-xs text-slate-300 leading-relaxed">
+              Real-time shift coverage, technician dispatch radar, live GPS vectors, and automated overtime tracking.
+            </p>
+          </div>
+
+          {/* Card 4 */}
+          <div className="p-6 rounded-2xl bg-[#0F172A] border border-slate-800 hover:border-[#2563EB]/60 transition shadow-sm">
+            <div className="w-12 h-12 rounded-xl bg-[#1E293B] text-[#60A5FA] flex items-center justify-center mb-4">
+              <DollarSign className="w-6 h-6" />
+            </div>
+            <h3 className="text-lg font-bold text-white font-hero">Automated Payroll & Statutory</h3>
+            <p className="mt-2 text-xs text-slate-300 leading-relaxed">
+              India-first statutory compliance (PF, ESI, TDS, PT) with configurable pay frequency and automated payslips.
+            </p>
+          </div>
+
+          {/* Card 5 */}
+          <div className="p-6 rounded-2xl bg-[#0F172A] border border-slate-800 hover:border-[#2563EB]/60 transition shadow-sm">
+            <div className="w-12 h-12 rounded-xl bg-[#1E293B] text-[#60A5FA] flex items-center justify-center mb-4">
+              <Award className="w-6 h-6" />
+            </div>
+            <h3 className="text-lg font-bold text-white font-hero">Performance & 360° Appraisals</h3>
+            <p className="mt-2 text-xs text-slate-300 leading-relaxed">
+              H2 appraisal scorecards, peer feedback, OKR alignment, and transparent promotional ladders.
+            </p>
+          </div>
+
+          {/* Card 6 */}
+          <div className="p-6 rounded-2xl bg-[#0F172A] border border-slate-800 hover:border-[#2563EB]/60 transition shadow-sm">
+            <div className="w-12 h-12 rounded-xl bg-[#1E293B] text-[#60A5FA] flex items-center justify-center mb-4">
               <ShieldCheck className="w-6 h-6" />
             </div>
-            <h3 className="text-lg font-semibold text-white">Multi-Tenant Isolation</h3>
-            <p className="mt-2 text-sm text-slate-400 leading-relaxed">
-              Strict database-level and query-level multi-tenancy ensures data confidentiality across all organizational entities.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-slate-800/50 border border-slate-700/60 hover:border-indigo-500/50 transition">
-            <div className="w-12 h-12 rounded-lg bg-indigo-900/60 text-indigo-400 flex items-center justify-center mb-5">
-              <Users2 className="w-6 h-6" />
-            </div>
-            <h3 className="text-lg font-semibold text-white">Granular RBAC System</h3>
-            <p className="mt-2 text-sm text-slate-400 leading-relaxed">
-              19 specialized roles and module-level permission enforcement from SuperAdmin to Employee self-service.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-slate-800/50 border border-slate-700/60 hover:border-indigo-500/50 transition">
-            <div className="w-12 h-12 rounded-lg bg-indigo-900/60 text-indigo-400 flex items-center justify-center mb-5">
-              <Building2 className="w-6 h-6" />
-            </div>
-            <h3 className="text-lg font-semibold text-white">Indian Statutory & Global Scale</h3>
-            <p className="mt-2 text-sm text-slate-400 leading-relaxed">
-              Built for Indian statutory standards (PF, ESI, TDS, PT) with flexible multi-currency and timezone internationalization.
+            <h3 className="text-lg font-bold text-white font-hero">Multi-Tenant Enterprise Security</h3>
+            <p className="mt-2 text-xs text-slate-300 leading-relaxed">
+              19 granular RBAC roles, tenant schema isolation, audit logging, and encrypted sessions with rotation.
             </p>
           </div>
         </div>
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-800 py-8 text-center text-xs text-slate-500">
-        <p>© 2026 NEXORA HR. Enterprise Human Capital Management Platform. All rights reserved.</p>
+      <footer className="border-t border-slate-800/80 bg-[#070D1E] py-10">
+        <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400">
+          <div className="flex items-center space-x-2">
+            <span className="font-bold text-white font-hero">ATS AI</span>
+            <span>·</span>
+            <span>{BRAND.tagline}</span>
+          </div>
+
+          <div className="flex items-center space-x-6 text-[11px] font-mono">
+            <Link href="/dashboard" className="hover:text-white transition">Application Portal</Link>
+            <Link href="/recruitment" className="hover:text-white transition">Careers</Link>
+            <Link href="/api/docs" className="hover:text-white transition">API Swagger</Link>
+            <span className="text-[#60A5FA]">https://atsai.pro</span>
+          </div>
+
+          <p className="text-[11px]">
+            © 2026 {BRAND.legalName}. All rights reserved.
+          </p>
+        </div>
       </footer>
     </div>
   );

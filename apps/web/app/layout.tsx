@@ -6,9 +6,24 @@ import { AuthProvider } from '../context/auth-context';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'NEXORA HR — Enterprise Human Capital Management Platform',
-  description: 'Complete employee lifecycle management platform for enterprise, recruitment, attendance, and payroll.',
-  manifest: '/manifest.json',
+  metadataBase: new URL('https://atsai.pro'),
+  title: {
+    default: 'ATS AI — One Platform. Every Talent Journey.',
+    template: '%s | ATS AI',
+  },
+  description:
+    'ATS AI is a next-generation, enterprise-ready, AI-powered talent acquisition and human resource management platform designed to manage the complete employee lifecycle.',
+  keywords: [
+    'ATS AI',
+    'Applicant Tracking System',
+    'AI Recruitment',
+    'HRMS',
+    'Human Capital Management',
+    'Payroll Automation',
+    'Attendance Tracking',
+    'Field Service Management',
+  ],
+  manifest: '/manifest.webmanifest',
 };
 
 export default function RootLayout({

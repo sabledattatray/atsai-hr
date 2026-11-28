@@ -1,8 +1,9 @@
 <div align="center">
 
-# ⚡ ATSAI HR — Enterprise Human Capital Management & ATS Platform
+# ⚡ ATS AI — Enterprise AI-Powered HRMS & ATS Platform
 
-### *Next-Generation Multi-Tenant HRMS, Field Service Operations & AI-Powered Talent Acquisition*
+### *One Platform. Every Talent Journey.*
+**Official Canonical Domain:** [https://atsai.pro](https://atsai.pro)
 
 [![Next.js 15](https://img.shields.io/badge/Next.js-15.5-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
 [![NestJS 11](https://img.shields.io/badge/NestJS-11.0-ea2845?style=for-the-badge&logo=nestjs)](https://nestjs.com/)
@@ -14,38 +15,50 @@
 [![Turborepo](https://img.shields.io/badge/Turborepo-Monorepo-ef4444?style=for-the-badge&logo=turborepo)](https://turbo.build/)
 
 <p align="center">
+  <a href="#-domain-architecture">Domain Architecture</a> •
   <a href="#-key-capabilities">Key Capabilities</a> •
   <a href="#-visual-design-system">Design System</a> •
   <a href="#-architecture--monorepo-structure">Architecture</a> •
   <a href="#-interactive-modules-32-routes">Module Catalog</a> •
-  <a href="#-quick-start">Quick Start</a> •
-  <a href="#-production-deployment">Deployment</a>
+  <a href="#-hostinger-deployment">Deployment</a>
 </p>
 
 ---
 
 </div>
 
+## 🌐 Official Domain Architecture
+
+| Subdomain | Environment | Primary Role | Service |
+| :--- | :--- | :--- | :--- |
+| **`https://atsai.pro`** | Production | Public Marketing, Platform Overview, Pricing & Solutions | Next.js :3000 |
+| **`https://app.atsai.pro`** | Production | Authenticated Enterprise HRMS, Workforce & Analytics | Next.js :3000 |
+| **`https://careers.atsai.pro`** | Production | Candidate Experience, Job Applications & Lifecycle Radar | Next.js :3000 |
+| **`https://api.atsai.pro`** | Production | Core NestJS REST API, OpenAPI Docs & Webhooks | NestJS :4000 |
+| **`https://admin.atsai.pro`** | Production | Platform Super-Administration & Tenant Governance | Next.js :3000 |
+
+---
+
 ## 🌟 Executive Summary
 
-**ATSAI HR** (powered by NEXORA HR Core) is a mission-critical, enterprise-grade **Human Capital Management (HRMS), Field Service Management (FSM), and AI-Native Applicant Tracking System (ATS)**. Engineered from the ground up for high-scale multi-tenancy, it delivers end-to-end employee lifecycle automation — from requisition drafting and automated candidate scoring to GPS-dispatched field workforce operations, rotational shift rostering, Indian statutory payroll compliance (PF/ESI/PT/TDS), and executive board reporting.
+**ATS AI** is a next-generation, enterprise-ready, AI-powered talent acquisition and human resource management platform designed to manage the complete employee lifecycle — from workforce planning and job publishing to recruitment, candidate selection, onboarding, employee management, payroll, performance, workforce analytics, compliance, and employee exit.
 
-Visually inspired by the **SmartHR FSM** design philosophy, the interface pairs deep forest dark-teal surfaces with a warm neutral canvas, subtle geometric chamfers, high-contrast lime operational accents, and zero-latency client interactions.
+The platform combines an **ATS Candidate Radar**, **Field Service Management (FSM)** dispatch grid, and **India-First Statutory Payroll Compliance (PF/ESI/PT/TDS)** into a single unified cloud ecosystem.
 
 ---
 
 ## 🎨 Visual Design System
 
-The platform strictly implements the **Master UI/UX Design System**:
+The platform strictly implements the **ATS AI Royal Blue Design System**:
 
 ```
 Primary Palette
-├── Sidebar & Dark Surfaces: #103332 / #0C2325
-├── Primary Teal Actions:    #197D74 (Hover: #14665F, Soft: #E5F1ED)
-├── Accent Lime Glow:       #BEF264 / #C7E86B (Active badges & chamfer highlights)
+├── Primary Brand Blue:      #2563EB (Hover: #1D4ED8, Soft: #EFF6FF)
+├── Accent Electric Blue:    #60A5FA / #3B82F6 (Glow badges & chamfer highlights)
+├── Deep Midnight Slate:     #0F172A / #0B132B (Sidebar & Dark Operations Header)
 ├── Warning & Amber Accents: #D9A52C (Pending reviews & alerts)
-├── Warm Neutral Canvas:    #F3F2EA (Secondary Surface: #FBFAF6)
-└── Clean Borders:          #D8E0D8 / #C5D2CA (Dark: #233E3B)
+├── Warm Neutral Canvas:     #F3F2EA (Secondary Surface: #FBFAF6)
+└── Clean Borders:           #D8E0D8 / #C5D2CA (Dark: #1E3A8A / #334155)
 ```
 
 - **Hero Operations Chamfer:** Diagonal geometry cutouts on the bottom-left of the welcome banner and top-right of the telemetry pulse widget.
