@@ -95,12 +95,24 @@ body {
   );
 }
 
-.fsm-chamfer-banner {
+/* Outer hero banner: diagonal cut on bottom-left */
+.fsm-hero-banner {
   clip-path: polygon(
     0 0,
     100% 0,
-    100% calc(100% - 24px),
-    calc(100% - 24px) 100%,
+    100% 100%,
+    32px 100%,
+    0 calc(100% - 32px)
+  );
+}
+
+/* Inner pulse widget: diagonal cut on top-right */
+.fsm-pulse-widget {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 32px) 0,
+    100% 32px,
+    100% 100%,
     0 100%
   );
 }

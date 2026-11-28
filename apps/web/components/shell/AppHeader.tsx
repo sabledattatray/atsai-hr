@@ -70,7 +70,7 @@ export function AppHeader({ user, onLogout, onToggleSidebar }: AppHeaderProps) {
 
   return (
     <header className="h-[70px] sticky top-0 z-30 bg-[#FBFAF6] dark:bg-[#162728] backdrop-blur border-b border-[#D8E0D8] dark:border-[#233e3b] px-6 sm:px-8 flex items-center justify-between transition-colors">
-      {/* Left: Mobile Toggle & Breadcrumbs / Page Title */}
+      {/* Left: Mobile Toggle & Page Title (Stacked Dashboard / Overview) */}
       <div className="flex items-center space-x-3">
         {onToggleSidebar && (
           <button
@@ -80,12 +80,12 @@ export function AppHeader({ user, onLogout, onToggleSidebar }: AppHeaderProps) {
             <Menu className="w-5 h-5" />
           </button>
         )}
-        <div>
-          <p className="text-[11px] font-medium text-[#708681] dark:text-[#9cb4ae] font-mono tracking-tight">
-            {crumb}
+        <div className="leading-tight">
+          <p className="text-[11px] font-medium text-[#708681] dark:text-[#9cb4ae]">
+            {pathname === '/attendance' ? 'Attendance' : 'Dashboard'}
           </p>
-          <h2 className="text-sm font-bold text-[#17333A] dark:text-[#e6f0ed] tracking-tight font-hero">
-            {title}
+          <h2 className="text-sm font-bold text-[#17333A] dark:text-[#e6f0ed] tracking-tight">
+            {pathname === '/attendance' ? 'Register' : 'Overview'}
           </h2>
         </div>
       </div>

@@ -64,85 +64,35 @@ interface AppSidebarProps {
 
 export const navGroups = [
   {
-    group: 'MAIN',
+    group: 'Main',
     items: [
       { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
     ],
   },
   {
-    group: 'HR MANAGEMENT',
+    group: 'Field Service',
+    items: [],
+  },
+  {
+    group: 'HR Management',
     items: [
       { label: 'HR Dashboard', href: '/dashboard', icon: LayoutDashboard },
       { label: 'Employees', href: '/employees', icon: Users },
-      { label: 'Departments', href: '/organization?tab=departments', icon: Building2 },
-      { label: 'Designations', href: '/organization?tab=designations', icon: BadgeCheck },
       { label: 'Attendance', href: '/attendance', icon: CalendarCheck },
-      { label: 'Leave Management', href: '/attendance#leave', icon: Calendar },
-      { label: 'Shift Management', href: '/organization#shifts', icon: Clock },
-      { label: 'Holidays', href: '/organization#holidays', icon: Sun },
-      { label: 'Timesheets', href: '/attendance#timesheets', icon: Timer },
+      { label: 'Leave', href: '/attendance#leave', icon: Calendar },
+      { label: 'Shifts', href: '/organization#shifts', icon: Clock },
+      { label: 'Payroll', href: '/payroll', icon: DollarSign },
+      { label: 'Expenses', href: '/payroll#expenses', icon: Receipt },
+      { label: 'Performance', href: '/performance', icon: Award },
+      { label: 'Documents', href: '/organization#documents', icon: FolderOpen },
     ],
   },
   {
-    group: 'PAYROLL',
-    items: [
-      { label: 'Payroll Dashboard', href: '/payroll', icon: DollarSign },
-      { label: 'Salary Structure', href: '/payroll#structure', icon: Layers },
-      { label: 'Payroll Processing', href: '/payroll#processing', icon: Cpu },
-      { label: 'Payslips', href: '/payroll#payslips', icon: FileText },
-      { label: 'Tax & Deductions', href: '/payroll#tax', icon: Percent },
-      { label: 'Reimbursements', href: '/payroll#reimbursements', icon: Receipt },
-      { label: 'Expenses', href: '/payroll#expenses', icon: CreditCard },
-    ],
-  },
-  {
-    group: 'RECRUITMENT',
+    group: 'Recruitment',
     items: [
       { label: 'Job Openings', href: '/recruitment', icon: Briefcase },
       { label: 'Candidates', href: '/recruitment#candidates', icon: UserPlus },
-      { label: 'Applications', href: '/recruitment#applications', icon: FileSpreadsheet },
       { label: 'Interviews', href: '/recruitment#interviews', icon: MessagesSquare },
-      { label: 'Recruitment Pipeline', href: '/recruitment#pipeline', icon: GitBranch },
-      { label: 'Offer Management', href: '/recruitment#offers', icon: Award },
-    ],
-  },
-  {
-    group: 'PERFORMANCE',
-    items: [
-      { label: 'Performance Dashboard', href: '/performance', icon: BarChart3 },
-      { label: 'Goals & Objectives', href: '/performance#goals', icon: Target },
-      { label: 'Appraisals', href: '/performance#appraisals', icon: Sparkles },
-      { label: 'Reviews', href: '/performance#reviews', icon: MessageSquareCode },
-      { label: 'Training & Development', href: '/performance#training', icon: GraduationCap },
-    ],
-  },
-  {
-    group: 'ORGANIZATION',
-    items: [
-      { label: 'Organization Chart', href: '/organization', icon: Workflow },
-      { label: 'Branches & Locations', href: '/organization#branches', icon: MapPin },
-      { label: 'Company Policies', href: '/organization#policies', icon: ShieldCheck },
-      { label: 'Documents', href: '/organization#documents', icon: FolderOpen },
-      { label: 'Assets', href: '/organization#assets', icon: Laptop },
-    ],
-  },
-  {
-    group: 'REPORTS & ANALYTICS',
-    items: [
-      { label: 'HR Analytics', href: '/reports', icon: LineChart },
-      { label: 'Attendance Reports', href: '/reports#attendance', icon: FileCheck },
-      { label: 'Payroll Reports', href: '/reports#payroll', icon: PieChart },
-      { label: 'Recruitment Reports', href: '/reports#recruitment', icon: TrendingUp },
-      { label: 'Employee Reports', href: '/reports#employee', icon: Contact2 },
-    ],
-  },
-  {
-    group: 'ADMINISTRATION',
-    items: [
-      { label: 'User Management', href: '/admin/users', icon: UserCog },
-      { label: 'Roles & Permissions', href: '/admin/roles', icon: KeyRound },
-      { label: 'Audit Logs', href: '/admin/audit', icon: History },
-      { label: 'System Settings', href: '/admin/settings', icon: Settings },
     ],
   },
 ];
@@ -180,13 +130,12 @@ export function AppSidebar({
             </div>
             {!collapsed && (
               <div className="leading-tight">
-                <span className="font-extrabold text-[15px] tracking-tight text-white flex items-center space-x-1.5 font-hero">
-                  <span>NEXORA</span>
-                  <span className="text-[10px] font-bold text-[#C7E86B] px-1 py-0.2 rounded bg-emerald-950/80 border border-emerald-500/40">
-                    HRMS
+                <span className="font-extrabold text-[16px] tracking-tight text-white flex items-center space-x-1.5 font-hero">
+                  <span>SmartHR</span>
+                  <span className="text-[10px] font-bold text-[#bef264] px-1.5 py-0.5 rounded bg-emerald-950/80 border border-emerald-500/40">
+                    FSM
                   </span>
                 </span>
-                <p className="text-[10px] text-[#708681] font-mono">Enterprise FSM</p>
               </div>
             )}
           </div>
@@ -248,16 +197,16 @@ export function AppSidebar({
                           href={item.href}
                           title={collapsed ? item.label : undefined}
                           className={`flex items-center ${
-                            collapsed ? 'justify-center px-2 py-2' : 'space-x-2.5 px-2.5 py-1.5'
-                          } rounded-lg text-xs font-medium transition-all ${
+                            collapsed ? 'justify-center px-2 py-2' : 'space-x-2.5 px-3 py-2'
+                          } rounded-xl text-xs font-semibold transition-all ${
                             isActive
-                              ? 'bg-[#197D74] text-white shadow-sm font-semibold'
-                              : 'text-slate-300 hover:text-white hover:bg-[#194844]'
+                              ? 'bg-[#1f786f] text-white shadow-sm border border-[#2e514e] font-bold'
+                              : 'text-slate-300 hover:text-white hover:bg-[#183d3f]'
                           }`}
                         >
                           <Icon
-                            className={`w-3.5 h-3.5 flex-shrink-0 ${
-                              isActive ? 'text-[#C7E86B]' : 'text-[#91A29B]'
+                            className={`w-4 h-4 flex-shrink-0 ${
+                              isActive ? 'text-[#bef264]' : 'text-slate-400'
                             }`}
                           />
                           {!collapsed && <span className="truncate">{item.label}</span>}
@@ -284,7 +233,7 @@ export function AppSidebar({
                 <p className="text-xs font-bold text-white truncate">
                   {user.firstName} {user.lastName}
                 </p>
-                <p className="text-[10px] text-[#708681] truncate">Admin · HQ Bangalore</p>
+                <p className="text-[10px] text-[#708681] truncate">Admin · HQ</p>
               </div>
             )}
           </div>

@@ -3,230 +3,200 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '../../../context/auth-context';
-import { StatCard } from '../../../components/ui/StatCard';
-import { StatusBadge } from '../../../components/ui/StatusBadge';
 import {
   Download,
-  UserPlus,
-  Users,
-  CalendarCheck,
-  Calendar,
-  Briefcase,
-  DollarSign,
-  TrendingUp,
-  Clock,
-  CheckCircle2,
-  AlertCircle,
+  Plus,
   ExternalLink,
-  ChevronRight,
-  Cake,
-  Award,
-  Video,
+  TrendingUp,
+  TrendingDown,
+  Clock,
+  Users,
+  Activity,
+  Layers,
+  CheckCircle2,
 } from 'lucide-react';
 
 export default function DashboardPage() {
   const { user } = useAuth();
   const [activeRange, setActiveRange] = useState<'7 Days' | '30 Days' | '3 Months' | '12 Months'>('7 Days');
 
-  // Interactive sample state for quick leave approval
-  const [leaveRequests, setLeaveRequests] = useState([
-    {
-      id: 'LR-101',
-      employee: 'Sarah Jenkins',
-      role: 'Staff Systems Architect',
-      type: 'Casual Leave',
-      dates: '02 Dec - 04 Dec (3 days)',
-      reason: 'Family event',
-      status: 'pending',
-    },
-    {
-      id: 'LR-102',
-      employee: 'Rajesh Kumar',
-      role: 'Senior Backend Engineer',
-      type: 'Sick Leave',
-      dates: '30 Nov (1 day)',
-      reason: 'Medical appointment',
-      status: 'pending',
-    },
-    {
-      id: 'LR-103',
-      employee: 'Priya Sharma',
-      role: 'Product Lead',
-      type: 'Earned Leave',
-      dates: '08 Dec - 12 Dec (5 days)',
-      reason: 'Annual vacation',
-      status: 'pending',
-    },
-  ]);
-
-  const handleLeaveAction = (id: string, action: 'approved' | 'rejected') => {
-    setLeaveRequests((prev) =>
-      prev.map((req) => (req.id === id ? { ...req, status: action } : req)),
-    );
-  };
-
   return (
-    <div className="space-y-6">
-      {/* 1. SECTION 7: DASHBOARD HERO SECTION */}
-      <div className="relative rounded-2xl bg-[#203B38] text-white overflow-hidden fsm-chamfer-banner shadow-md border border-[#2e595b]">
-        {/* Subtle grid pattern & glow */}
-        <div className="absolute inset-0 fsm-grid-pattern opacity-70 pointer-events-none" />
-        <div className="absolute -right-20 -top-20 w-96 h-96 rounded-full bg-[#197D74]/20 blur-3xl pointer-events-none" />
+    <div className="space-y-6 w-full">
+      {/* 1. Chamfered Hero Operations Banner (Exact match with reference image) */}
+      <div className="relative rounded-2xl bg-[#0c2325] border border-[#234749] text-white overflow-hidden fsm-hero-banner shadow-sm">
+        {/* Subtle grid pattern background */}
+        <div className="absolute inset-0 fsm-grid-pattern opacity-60 pointer-events-none" />
 
         <div className="relative p-6 sm:p-8 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
-          {/* Left Greeting & Subtitle */}
+          {/* Left Title & Status */}
           <div className="space-y-3 max-w-xl">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-[#132827] border border-[#2b5451] text-[11px] font-mono text-[#C7E86B]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C7E86B] animate-pulse" />
-                <span>HR Operations Live</span>
+            <div className="flex items-center space-x-2">
+              <span className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-[#183d3f] border border-[#2e595b] text-[11px] font-mono text-[#bef264]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#bef264] animate-pulse" />
+                <span>Live Operations</span>
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#132827]/80 text-emerald-100 text-[11px] font-mono">
-                Workforce Active
-              </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#132827]/50 text-slate-300 text-[11px] font-mono">
-                28 Nov 2026
+              <span className="px-2.5 py-0.5 rounded-full bg-[#183d3f]/60 text-slate-300 text-[11px] font-mono">
+                85 Zones Active
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight font-hero leading-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight font-hero leading-tight">
               Good morning,<br />
-              <span className="text-[#C7E86B]">Welcome back.</span>
+              <span className="text-[#bef264]">{user?.firstName || 'Avery'}.</span>
             </h1>
 
-            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-light">
-              Your workforce overview is ready. Here is what is happening across your organization today.
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-light">
+              The field is moving. Here is the signal that matters before the next dispatch decision.
             </p>
           </div>
 
-          {/* Right HR Intelligence Panel & Actions */}
-          <div className="w-full lg:w-84 bg-[#142927]/90 border border-[#2b5451] rounded-xl p-4.5 space-y-3.5 backdrop-blur-sm shadow-inner">
-            <div className="flex items-center justify-between text-[11px] text-slate-300 font-mono">
-              <span className="flex items-center space-x-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#C7E86B]" />
-                <span className="font-semibold text-white">Workforce Intelligence</span>
-              </span>
-              <span className="text-[#A1C8B9]">09:42 IST</span>
+          {/* Right Widget: Network Pulse with Top-Right Chamfer */}
+          <div className="w-full lg:w-80 bg-[#102f32]/95 border border-[#2a5052] rounded-xl p-5 space-y-3 fsm-pulse-widget backdrop-blur-sm shadow-md">
+            <div className="flex items-center justify-between text-[11px] text-slate-400 font-mono">
+              <span>Network Pulse / 09:42</span>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 pt-1">
-              <div className="bg-[#0e1d1c] p-2.5 rounded-lg border border-[#1b3d3b]">
-                <p className="text-[10px] text-[#A1C8B9] font-mono uppercase">Attendance Compliance</p>
-                <p className="text-xl font-bold text-white font-hero">94.8%</p>
-                <span className="text-[10px] text-[#C7E86B] font-mono">+1.2% vs target</span>
-              </div>
-              <div className="bg-[#0e1d1c] p-2.5 rounded-lg border border-[#1b3d3b]">
-                <p className="text-[10px] text-[#A1C8B9] font-mono uppercase">Pending Approvals</p>
-                <p className="text-xl font-bold text-[#D9A52C] font-hero">7 Items</p>
-                <span className="text-[10px] text-slate-300 font-mono">3 leaves, 4 expenses</span>
-              </div>
+            <div className="flex items-baseline space-x-2">
+              <span className="text-3xl font-extrabold text-white tracking-tight font-hero">94.8%</span>
             </div>
 
-            {/* Action Buttons */}
-            <div className="flex items-center space-x-2 pt-1">
+            <p className="text-[11px] text-slate-300 leading-relaxed font-light">
+              SLA compliance is one point below target. North zone is carrying the pressure.
+            </p>
+
+            <div className="flex items-center space-x-2.5 pt-1">
               <button
                 onClick={() => window.print()}
-                className="flex-1 py-2 px-3 bg-[#1d3d3a] hover:bg-[#27534f] text-slate-200 text-xs font-semibold rounded-lg border border-[#33635f] transition flex items-center justify-center space-x-1.5"
+                className="flex-1 py-1.5 px-3 bg-[#183d3f] hover:bg-[#204e50] text-slate-200 text-xs font-semibold rounded-lg border border-[#2e595b] transition flex items-center justify-center space-x-1.5"
               >
-                <Download className="w-3.5 h-3.5 text-[#A1C8B9]" />
-                <span>Export Report</span>
+                <Download className="w-3.5 h-3.5 text-emerald-300" />
+                <span>Export</span>
               </button>
 
               <Link
                 href="/employees/new"
-                className="flex-1 py-2 px-3 bg-[#C7E86B] hover:bg-[#b8dd5a] text-slate-950 text-xs font-bold rounded-lg transition flex items-center justify-center space-x-1.5 shadow-sm"
+                className="flex-1 py-1.5 px-3 bg-[#bef264] hover:bg-[#a3e635] text-slate-950 text-xs font-bold rounded-lg transition flex items-center justify-center space-x-1.5 shadow-sm"
               >
-                <UserPlus className="w-3.5 h-3.5 stroke-[2.5]" />
-                <span>Add Employee</span>
+                <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
+                <span>Create job</span>
               </Link>
             </div>
           </div>
         </div>
       </div>
 
-      {/* 2. SECTION 8: 5 HRMS KPI CARDS */}
+      {/* 2. 5-Column KPI Cards (Exact match from reference image) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 sm:gap-4">
-        <StatCard
-          label="Total Employees"
-          value="248"
-          description="Active workforce"
-          comparison="+4.2%"
-          isPositive={true}
-          progressPercent={88}
-          progressColor="bg-[#197D74]"
-          icon={Users}
-          href="/employees"
-        />
-        <StatCard
-          label="Present Today"
-          value="231"
-          description="92.6% attendance rate"
-          comparison="+1.8%"
-          isPositive={true}
-          progressPercent={92.6}
-          progressColor="bg-[#19836F]"
-          icon={CalendarCheck}
-          href="/attendance"
-        />
-        <StatCard
-          label="On Leave"
-          value="12"
-          description="Approved leave today"
-          comparison="-2.1%"
-          isPositive={false}
-          progressPercent={15}
-          progressColor="bg-[#D9A52C]"
-          icon={Calendar}
-          href="/attendance#leave"
-        />
-        <StatCard
-          label="Open Positions"
-          value="18"
-          description="Active requisitions"
-          comparison="+3.5%"
-          isPositive={true}
-          progressPercent={65}
-          progressColor="bg-[#438FA6]"
-          icon={Briefcase}
-          href="/recruitment"
-        />
-        <StatCard
-          label="Payroll Status"
-          value="94%"
-          description="Processing completion"
-          comparison="+6.2%"
-          isPositive={true}
-          progressPercent={94}
-          progressColor="bg-[#C7E86B]"
-          icon={DollarSign}
-          href="/payroll"
-        />
+        {/* Card 1: Active Jobs */}
+        <div className="bg-[#fbfaf5] dark:bg-[#162728] border border-[#d6ded7] dark:border-[#233e3b] rounded-2xl p-4.5 space-y-3 shadow-xs">
+          <div className="flex items-center justify-between text-xs">
+            <span className="text-[11px] font-mono text-[#71817e] dark:text-[#9cb4ae] font-medium">Active Jobs</span>
+            <span className="text-[11px] font-mono font-bold text-[#b54f3d] flex items-center space-x-0.5">
+              <span>-12.4%</span>
+            </span>
+          </div>
+          <div>
+            <span className="text-2xl font-black text-[#16292e] dark:text-[#e6f0ed] tracking-tight font-hero">128</span>
+            <p className="text-[11px] text-[#496668] dark:text-[#9cb4ae] font-mono mt-0.5">38 working · 64 moving</p>
+          </div>
+          <div className="w-full bg-[#e3e9e2] dark:bg-[#1f3a38] h-1 rounded-full overflow-hidden">
+            <div className="bg-[#1f786f] h-full rounded-full" style={{ width: '65%' }} />
+          </div>
+        </div>
+
+        {/* Card 2: Field Technicians */}
+        <div className="bg-[#fbfaf5] dark:bg-[#162728] border border-[#d6ded7] dark:border-[#233e3b] rounded-2xl p-4.5 space-y-3 shadow-xs">
+          <div className="flex items-center justify-between text-xs">
+            <span className="text-[11px] font-mono text-[#71817e] dark:text-[#9cb4ae] font-medium">Field Technicians</span>
+            <span className="text-[11px] font-mono font-bold text-[#1f786f] dark:text-[#bef264] flex items-center space-x-0.5">
+              <span>+5.2%</span>
+            </span>
+          </div>
+          <div>
+            <span className="text-2xl font-black text-[#16292e] dark:text-[#e6f0ed] tracking-tight font-hero">86 / 112</span>
+            <p className="text-[11px] text-[#496668] dark:text-[#9cb4ae] font-mono mt-0.5">76.8% utilization</p>
+          </div>
+          <div className="w-full bg-[#e3e9e2] dark:bg-[#1f3a38] h-1 rounded-full overflow-hidden">
+            <div className="bg-[#d9a52c] h-full rounded-full" style={{ width: '76.8%' }} />
+          </div>
+        </div>
+
+        {/* Card 3: SLA Compliance */}
+        <div className="bg-[#fbfaf5] dark:bg-[#162728] border border-[#d6ded7] dark:border-[#233e3b] rounded-2xl p-4.5 space-y-3 shadow-xs">
+          <div className="flex items-center justify-between text-xs">
+            <span className="text-[11px] font-mono text-[#71817e] dark:text-[#9cb4ae] font-medium">SLA Compliance</span>
+            <span className="text-[11px] font-mono font-bold text-[#b54f3d] flex items-center space-x-0.5">
+              <span>-2.8%</span>
+            </span>
+          </div>
+          <div>
+            <span className="text-2xl font-black text-[#16292e] dark:text-[#e6f0ed] tracking-tight font-hero">94.8%</span>
+            <p className="text-[11px] text-[#496668] dark:text-[#9cb4ae] font-mono mt-0.5">7 jobs at risk</p>
+          </div>
+          <div className="w-full bg-[#e3e9e2] dark:bg-[#1f3a38] h-1 rounded-full overflow-hidden">
+            <div className="bg-[#1f786f] h-full rounded-full" style={{ width: '94.8%' }} />
+          </div>
+        </div>
+
+        {/* Card 4: Workforce Attendance */}
+        <div className="bg-[#fbfaf5] dark:bg-[#162728] border border-[#d6ded7] dark:border-[#233e3b] rounded-2xl p-4.5 space-y-3 shadow-xs">
+          <div className="flex items-center justify-between text-xs">
+            <span className="text-[11px] font-mono text-[#71817e] dark:text-[#9cb4ae] font-medium">Workforce Attendance</span>
+            <span className="text-[11px] font-mono font-bold text-[#1f786f] dark:text-[#bef264] flex items-center space-x-0.5">
+              <span>+1.6%</span>
+            </span>
+          </div>
+          <div>
+            <span className="text-2xl font-black text-[#16292e] dark:text-[#e6f0ed] tracking-tight font-hero">92.6%</span>
+            <p className="text-[11px] text-[#496668] dark:text-[#9cb4ae] font-mono mt-0.5">231 present · 12 absent</p>
+          </div>
+          <div className="w-full bg-[#e3e9e2] dark:bg-[#1f3a38] h-1 rounded-full overflow-hidden">
+            <div className="bg-[#1f786f] h-full rounded-full" style={{ width: '92.6%' }} />
+          </div>
+        </div>
+
+        {/* Card 5: Service Revenue */}
+        <div className="bg-[#fbfaf5] dark:bg-[#162728] border border-[#d6ded7] dark:border-[#233e3b] rounded-2xl p-4.5 space-y-3 shadow-xs">
+          <div className="flex items-center justify-between text-xs">
+            <span className="text-[11px] font-mono text-[#71817e] dark:text-[#9cb4ae] font-medium">Service Revenue</span>
+            <span className="text-[11px] font-mono font-bold text-[#1f786f] dark:text-[#bef264] flex items-center space-x-0.5">
+              <span>+13.4%</span>
+            </span>
+          </div>
+          <div>
+            <span className="text-2xl font-black text-[#16292e] dark:text-[#e6f0ed] tracking-tight font-hero">$248.6K</span>
+            <p className="text-[11px] text-[#496668] dark:text-[#9cb4ae] font-mono mt-0.5">$31.4K pending · MTD</p>
+          </div>
+          <div className="w-full bg-[#e3e9e2] dark:bg-[#1f3a38] h-1 rounded-full overflow-hidden">
+            <div className="bg-[#1f786f] h-full rounded-full" style={{ width: '85%' }} />
+          </div>
+        </div>
       </div>
 
-      {/* 3. SECTION 9: MAIN ANALYTICS DASHBOARD (60% / 40%) */}
+      {/* 3. Charts & Analytics Section (Exact match with reference image) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        {/* Left 60% Card: Workforce Analytics */}
-        <div className="lg:col-span-7 bg-[#FBFAF6] dark:bg-[#162728] border border-[#D8E0D8] dark:border-[#233e3b] rounded-xl p-5 sm:p-6 shadow-sm flex flex-col justify-between space-y-4">
+        {/* Left Card (62% width): Service Operations Overview */}
+        <div className="lg:col-span-7 bg-[#fbfaf5] dark:bg-[#162728] border border-[#d6ded7] dark:border-[#233e3b] rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col justify-between space-y-4">
           <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-3">
             <div>
-              <p className="text-[11px] font-bold text-[#708681] dark:text-[#9cb4ae] uppercase tracking-wider font-mono">
-                Workforce Analytics
+              <p className="text-[11px] font-medium text-[#71817e] dark:text-[#9cb4ae] font-mono uppercase tracking-wide">
+                Throughput / Service Health
               </p>
-              <h3 className="text-base font-bold text-[#17333A] dark:text-[#e6f0ed] font-hero">
-                Workforce Growth & Movements
+              <h3 className="text-base font-bold text-[#16292e] dark:text-[#e6f0ed] tracking-tight font-hero">
+                Service Operations Overview
               </h3>
             </div>
 
-            {/* Period Selector Tabs */}
-            <div className="inline-flex rounded-lg border border-[#D8E0D8] dark:border-[#233e3b] p-0.5 bg-[#F3F2EA] dark:bg-[#111e1f] text-xs font-semibold self-start sm:self-auto">
+            {/* Filter Tabs */}
+            <div className="inline-flex rounded-xl border border-[#d6ded7] dark:border-[#233e3b] p-0.5 bg-[#f2f0e8] dark:bg-[#111e1f] text-xs font-semibold self-start sm:self-auto">
               {(['7 Days', '30 Days', '3 Months', '12 Months'] as const).map((range) => (
                 <button
                   key={range}
                   onClick={() => setActiveRange(range)}
-                  className={`px-2.5 py-1 rounded-md transition ${
+                  className={`px-3 py-1 rounded-lg transition ${
                     activeRange === range
-                      ? 'bg-[#197D74] text-white shadow-xs font-bold'
-                      : 'text-[#708681] hover:text-[#17333A] dark:hover:text-white'
+                      ? 'bg-white dark:bg-[#1a2f30] text-[#16292e] dark:text-white shadow-xs font-bold'
+                      : 'text-[#71817e] hover:text-[#16292e] dark:hover:text-white'
                   }`}
                 >
                   {range}
@@ -235,141 +205,117 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          {/* Metric Legend Pills */}
-          <div className="flex flex-wrap items-center gap-4 text-xs font-mono">
+          {/* Legend */}
+          <div className="flex items-center space-x-4 text-xs font-medium">
             <span className="flex items-center space-x-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#197D74]" />
-              <span className="text-[#17333A] dark:text-[#e6f0ed] font-bold">Total Employees (248)</span>
+              <span className="w-2 h-2 rounded-full bg-[#1f786f]" />
+              <span className="text-[#16292e] dark:text-[#e6f0ed] text-[11px]">Completed jobs</span>
             </span>
             <span className="flex items-center space-x-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#D9A52C]" />
-              <span className="text-[#708681] dark:text-[#9cb4ae]">New Joiners (+14)</span>
+              <span className="w-2 h-2 rounded-full bg-[#d9a52c]" />
+              <span className="text-[#71817e] dark:text-[#9cb4ae] text-[11px]">New requests</span>
             </span>
             <span className="flex items-center space-x-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#A1C8B9]" />
-              <span className="text-[#708681] dark:text-[#9cb4ae]">Exits (-3)</span>
+              <span className="w-2 h-2 rounded-full bg-[#a1c8b9]" />
+              <span className="text-[#71817e] dark:text-[#9cb4ae] text-[11px]">Active jobs</span>
             </span>
           </div>
 
-          {/* SVG Smooth Curve Area Chart */}
+          {/* SVG Smooth Curves Multi-Line Chart */}
           <div className="relative h-56 w-full pt-4">
             <svg viewBox="0 0 500 160" className="w-full h-full overflow-visible" preserveAspectRatio="none">
-              <defs>
-                <linearGradient id="workforceGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#197D74" stopOpacity="0.25" />
-                  <stop offset="100%" stopColor="#197D74" stopOpacity="0.0" />
-                </linearGradient>
-              </defs>
-
               {/* Grid Lines */}
-              <line x1="0" y1="30" x2="500" y2="30" stroke="#E5F1ED" strokeDasharray="3 3" />
-              <line x1="0" y1="75" x2="500" y2="75" stroke="#E5F1ED" strokeDasharray="3 3" />
-              <line x1="0" y1="120" x2="500" y2="120" stroke="#E5F1ED" strokeDasharray="3 3" />
+              <line x1="0" y1="30" x2="500" y2="30" stroke="#e3e9e2" strokeDasharray="3 3" />
+              <line x1="0" y1="75" x2="500" y2="75" stroke="#e3e9e2" strokeDasharray="3 3" />
+              <line x1="0" y1="120" x2="500" y2="120" stroke="#e3e9e2" strokeDasharray="3 3" />
 
-              {/* Total Employees Area & Curve (Primary Teal) */}
+              {/* Dotted Lower Line (Active jobs) */}
               <path
-                d="M 0 130 C 70 125, 120 100, 180 105 C 240 110, 300 70, 360 65 C 420 60, 460 35, 500 30 L 500 150 L 0 150 Z"
-                fill="url(#workforceGradient)"
-              />
-              <path
-                d="M 0 130 C 70 125, 120 100, 180 105 C 240 110, 300 70, 360 65 C 420 60, 460 35, 500 30"
+                d="M 0 150 C 70 148, 120 140, 180 142 C 240 145, 300 135, 360 130 C 420 125, 460 115, 500 110"
                 fill="none"
-                stroke="#197D74"
-                strokeWidth="2.5"
-                strokeLinecap="round"
+                stroke="#a1c8b9"
+                strokeWidth="2"
+                strokeDasharray="2 3"
               />
 
-              {/* New Joiners Line (Amber) */}
+              {/* Dashed Amber Curve (New requests) */}
               <path
-                d="M 0 145 C 80 140, 140 130, 200 132 C 260 135, 320 120, 380 115 C 430 110, 470 95, 500 90"
+                d="M 0 140 C 70 135, 120 120, 180 122 C 240 125, 300 110, 360 105 C 420 100, 460 88, 500 85"
                 fill="none"
-                stroke="#D9A52C"
+                stroke="#d9a52c"
                 strokeWidth="2"
                 strokeDasharray="4 4"
               />
 
-              {/* Tooltip on Milestone */}
-              <g transform="translate(360, 65)">
-                <circle r="4" fill="#C7E86B" stroke="#197D74" strokeWidth="2" />
-                <rect x="-35" y="-28" width="70" height="20" rx="4" fill="#103332" />
-                <text x="0" y="-14" fill="#C7E86B" fontSize="9" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
-                  248 active
+              {/* Solid Teal Upper Curve (Completed jobs) */}
+              <path
+                d="M 0 130 C 70 125, 120 95, 180 100 C 240 105, 300 65, 360 60 C 420 55, 460 30, 500 25"
+                fill="none"
+                stroke="#1f786f"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+
+              {/* Tooltip on curve */}
+              <g transform="translate(360, 60)">
+                <circle r="4" fill="#bef264" stroke="#1f786f" strokeWidth="2" />
+                <rect x="-35" y="-28" width="70" height="20" rx="4" fill="#102f32" />
+                <text x="0" y="-14" fill="#bef264" fontSize="9" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
+                  82 jobs +14%
                 </text>
               </g>
             </svg>
-
-            {/* X Axis Labels */}
-            <div className="flex justify-between text-[10px] text-[#708681] dark:text-[#9cb4ae] font-mono pt-1">
-              <span>Mon</span>
-              <span>Tue</span>
-              <span>Wed</span>
-              <span>Thu</span>
-              <span>Fri</span>
-              <span>Sat</span>
-              <span>Sun</span>
-            </div>
           </div>
         </div>
 
-        {/* Right 40% Card: Workforce Distribution */}
-        <div className="lg:col-span-5 bg-[#FBFAF6] dark:bg-[#162728] border border-[#D8E0D8] dark:border-[#233e3b] rounded-xl p-5 sm:p-6 shadow-sm flex flex-col justify-between space-y-4">
+        {/* Right Card (38% width): Workforce Overview Donut Chart */}
+        <div className="lg:col-span-5 bg-[#fbfaf5] dark:bg-[#162728] border border-[#d6ded7] dark:border-[#233e3b] rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col justify-between space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-[11px] font-bold text-[#708681] dark:text-[#9cb4ae] uppercase tracking-wider font-mono">
-                Workforce Distribution
+              <p className="text-[11px] font-medium text-[#71817e] dark:text-[#9cb4ae] font-mono uppercase tracking-wide">
+                People / Capacity
               </p>
-              <h3 className="text-base font-bold text-[#17333A] dark:text-[#e6f0ed] font-hero">
-                Work Model Breakdown
+              <h3 className="text-base font-bold text-[#16292e] dark:text-[#e6f0ed] tracking-tight font-hero">
+                Workforce Overview
               </h3>
             </div>
             <Link
-              href="/employees"
-              className="text-xs text-[#197D74] dark:text-[#C7E86B] font-semibold hover:underline flex items-center space-x-1"
+              href="/attendance"
+              className="text-xs text-[#1f786f] dark:text-[#bef264] font-semibold hover:underline flex items-center space-x-1"
             >
               <span>View Roster</span>
-              <ExternalLink className="w-3 h-3" />
+              <ExternalLink className="w-3.5 h-3.5" />
             </Link>
           </div>
 
           {/* Donut Chart & Breakdown */}
-          <div className="flex items-center justify-around py-2">
+          <div className="flex items-center justify-around py-1">
             {/* SVG Donut */}
             <div className="relative w-32 h-32 flex-shrink-0">
               <svg viewBox="0 0 36 36" className="w-full h-full -rotate-90">
                 {/* Background Ring */}
-                <circle cx="18" cy="18" r="15.915" fill="none" stroke="#E5F1ED" strokeWidth="3.8" />
+                <circle cx="18" cy="18" r="15.915" fill="none" stroke="#e3e9e2" strokeWidth="3.8" />
+                {/* Field Staff 48% */}
+                <circle
+                  cx="18"
+                  cy="18"
+                  r="15.915"
+                  fill="none"
+                  stroke="#1f786f"
+                  strokeWidth="3.8"
+                  strokeDasharray="48 52"
+                  strokeDashoffset="0"
+                />
                 {/* Office 42% */}
                 <circle
                   cx="18"
                   cy="18"
                   r="15.915"
                   fill="none"
-                  stroke="#197D74"
+                  stroke="#d9a52c"
                   strokeWidth="3.8"
                   strokeDasharray="42 58"
-                  strokeDashoffset="0"
-                />
-                {/* Field 30% */}
-                <circle
-                  cx="18"
-                  cy="18"
-                  r="15.915"
-                  fill="none"
-                  stroke="#D9A52C"
-                  strokeWidth="3.8"
-                  strokeDasharray="30 70"
-                  strokeDashoffset="-42"
-                />
-                {/* Hybrid 18% */}
-                <circle
-                  cx="18"
-                  cy="18"
-                  r="15.915"
-                  fill="none"
-                  stroke="#A1C8B9"
-                  strokeWidth="3.8"
-                  strokeDasharray="18 82"
-                  strokeDashoffset="-72"
+                  strokeDashoffset="-48"
                 />
                 {/* Remote 10% */}
                 <circle
@@ -377,287 +323,62 @@ export default function DashboardPage() {
                   cy="18"
                   r="15.915"
                   fill="none"
-                  stroke="#438FA6"
+                  stroke="#a1c8b9"
                   strokeWidth="3.8"
                   strokeDasharray="10 90"
                   strokeDashoffset="-90"
                 />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-xl font-black text-[#17333A] dark:text-white font-hero">248</span>
-                <span className="text-[10px] text-[#708681] uppercase font-mono font-bold">Total Staff</span>
+                <span className="text-2xl font-black text-[#16292e] dark:text-white font-hero">248</span>
+                <span className="text-[10px] text-[#71817e] font-mono">Employees</span>
               </div>
             </div>
 
-            {/* Category Progress Legend */}
-            <div className="space-y-2 flex-1 pl-4 text-xs">
+            {/* Category Bars */}
+            <div className="space-y-2.5 flex-1 pl-4 text-xs">
               <div>
-                <div className="flex justify-between text-[#17333A] dark:text-[#e6f0ed] font-medium mb-0.5">
-                  <span className="flex items-center space-x-1.5">
-                    <span className="w-2 h-2 rounded-full bg-[#197D74]" />
-                    <span>Office Staff</span>
-                  </span>
-                  <span className="font-mono font-bold">104 (42%)</span>
+                <div className="flex justify-between text-[#16292e] dark:text-[#e6f0ed] font-medium mb-1">
+                  <span>Field staff</span>
+                  <span className="font-mono text-[#71817e] dark:text-[#9cb4ae]">119 · 48%</span>
                 </div>
-                <div className="w-full bg-[#E5F1ED] dark:bg-[#1f3a38] h-1.5 rounded-full overflow-hidden">
-                  <div className="bg-[#197D74] h-full rounded-full" style={{ width: '42%' }} />
+                <div className="w-full bg-[#e3e9e2] dark:bg-[#1f3a38] h-1.5 rounded-full overflow-hidden">
+                  <div className="bg-[#1f786f] h-full rounded-full" style={{ width: '48%' }} />
                 </div>
               </div>
 
               <div>
-                <div className="flex justify-between text-[#17333A] dark:text-[#e6f0ed] font-medium mb-0.5">
-                  <span className="flex items-center space-x-1.5">
-                    <span className="w-2 h-2 rounded-full bg-[#D9A52C]" />
-                    <span>Field Operations</span>
-                  </span>
-                  <span className="font-mono font-bold">74 (30%)</span>
+                <div className="flex justify-between text-[#16292e] dark:text-[#e6f0ed] font-medium mb-1">
+                  <span>Office</span>
+                  <span className="font-mono text-[#71817e] dark:text-[#9cb4ae]">104 · 42%</span>
                 </div>
-                <div className="w-full bg-[#E5F1ED] dark:bg-[#1f3a38] h-1.5 rounded-full overflow-hidden">
-                  <div className="bg-[#D9A52C] h-full rounded-full" style={{ width: '30%' }} />
+                <div className="w-full bg-[#e3e9e2] dark:bg-[#1f3a38] h-1.5 rounded-full overflow-hidden">
+                  <div className="bg-[#d9a52c] h-full rounded-full" style={{ width: '42%' }} />
                 </div>
               </div>
 
               <div>
-                <div className="flex justify-between text-[#17333A] dark:text-[#e6f0ed] font-medium mb-0.5">
-                  <span className="flex items-center space-x-1.5">
-                    <span className="w-2 h-2 rounded-full bg-[#A1C8B9]" />
-                    <span>Hybrid Model</span>
-                  </span>
-                  <span className="font-mono font-bold">45 (18%)</span>
+                <div className="flex justify-between text-[#16292e] dark:text-[#e6f0ed] font-medium mb-1">
+                  <span>Remote</span>
+                  <span className="font-mono text-[#71817e] dark:text-[#9cb4ae]">25 · 10%</span>
                 </div>
-                <div className="w-full bg-[#E5F1ED] dark:bg-[#1f3a38] h-1.5 rounded-full overflow-hidden">
-                  <div className="bg-[#A1C8B9] h-full rounded-full" style={{ width: '18%' }} />
-                </div>
-              </div>
-
-              <div>
-                <div className="flex justify-between text-[#17333A] dark:text-[#e6f0ed] font-medium mb-0.5">
-                  <span className="flex items-center space-x-1.5">
-                    <span className="w-2 h-2 rounded-full bg-[#438FA6]" />
-                    <span>Fully Remote</span>
-                  </span>
-                  <span className="font-mono font-bold">25 (10%)</span>
-                </div>
-                <div className="w-full bg-[#E5F1ED] dark:bg-[#1f3a38] h-1.5 rounded-full overflow-hidden">
-                  <div className="bg-[#438FA6] h-full rounded-full" style={{ width: '10%' }} />
+                <div className="w-full bg-[#e3e9e2] dark:bg-[#1f3a38] h-1.5 rounded-full overflow-hidden">
+                  <div className="bg-[#a1c8b9] h-full rounded-full" style={{ width: '10%' }} />
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Shift Coverage Strip */}
-          <div className="pt-2 border-t border-[#D8E0D8] dark:border-[#233e3b] flex items-center justify-between text-xs font-mono">
-            <div>
-              <span className="text-[#708681]">Morning Shift (06:00-14:00): </span>
-              <span className="font-bold text-[#19836F]">92%</span>
+          {/* Shift Coverage Section */}
+          <div className="pt-3 border-t border-[#d6ded7] dark:border-[#233e3b] space-y-1.5">
+            <span className="text-[11px] font-mono text-[#71817e] dark:text-[#9cb4ae] font-semibold">Shift Coverage</span>
+            <div className="flex items-center justify-between text-xs">
+              <span className="text-[#496668] dark:text-[#9cb4ae]">Morning 06:00-14:00</span>
+              <span className="font-mono font-bold text-[#1f786f] dark:text-[#bef264]">92%</span>
             </div>
-            <div>
-              <span className="text-[#708681]">General Shift (09:00-18:00): </span>
-              <span className="font-bold text-[#19836F]">96%</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 4. SECTION 10: SECONDARY DASHBOARD SECTIONS */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        {/* Left (7 cols): Leave Approvals & Recruitment Pipeline */}
-        <div className="lg:col-span-7 space-y-5">
-          {/* Leave Approvals Action Card */}
-          <div className="bg-[#FBFAF6] dark:bg-[#162728] border border-[#D8E0D8] dark:border-[#233e3b] rounded-xl p-5 shadow-sm space-y-3.5">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-[11px] font-bold text-[#708681] dark:text-[#9cb4ae] uppercase tracking-wider font-mono">
-                  Pending Approvals
-                </p>
-                <h4 className="text-sm font-bold text-[#17333A] dark:text-[#e6f0ed] font-hero">
-                  Leave Management Requests
-                </h4>
-              </div>
-              <Link
-                href="/attendance#leave"
-                className="text-xs text-[#197D74] dark:text-[#C7E86B] font-semibold hover:underline"
-              >
-                View all ({leaveRequests.length})
-              </Link>
-            </div>
-
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead>
-                  <tr className="border-b border-[#D8E0D8] dark:border-[#233e3b] text-[#708681] font-mono">
-                    <th className="pb-2 font-medium">Employee</th>
-                    <th className="pb-2 font-medium">Type</th>
-                    <th className="pb-2 font-medium">Duration</th>
-                    <th className="pb-2 font-medium">Status</th>
-                    <th className="pb-2 font-medium text-right">Action</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#D8E0D8] dark:divide-[#233e3b]">
-                  {leaveRequests.map((req) => (
-                    <tr key={req.id} className="hover:bg-[#F3F2EA]/60 dark:hover:bg-[#1a2f30]/60">
-                      <td className="py-2.5">
-                        <p className="font-bold text-[#17333A] dark:text-[#e6f0ed]">{req.employee}</p>
-                        <p className="text-[10px] text-[#708681]">{req.role}</p>
-                      </td>
-                      <td className="py-2.5 text-[#17333A] dark:text-[#e6f0ed]">{req.type}</td>
-                      <td className="py-2.5 text-[#708681] dark:text-[#9cb4ae] font-mono">{req.dates}</td>
-                      <td className="py-2.5">
-                        <StatusBadge status={req.status} />
-                      </td>
-                      <td className="py-2.5 text-right space-x-1.5">
-                        {req.status === 'pending' ? (
-                          <>
-                            <button
-                              onClick={() => handleLeaveAction(req.id, 'approved')}
-                              className="px-2 py-1 bg-[#19836F] hover:bg-[#14665F] text-white rounded text-[11px] font-semibold transition"
-                            >
-                              Approve
-                            </button>
-                            <button
-                              onClick={() => handleLeaveAction(req.id, 'rejected')}
-                              className="px-2 py-1 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded text-[11px] font-semibold transition"
-                            >
-                              Reject
-                            </button>
-                          </>
-                        ) : (
-                          <span className="text-[11px] font-mono text-[#708681]">Action recorded</span>
-                        )}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          {/* Recruitment Pipeline Widget */}
-          <div className="bg-[#FBFAF6] dark:bg-[#162728] border border-[#D8E0D8] dark:border-[#233e3b] rounded-xl p-5 shadow-sm space-y-3">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-[11px] font-bold text-[#708681] dark:text-[#9cb4ae] uppercase tracking-wider font-mono">
-                  ATS Talent Acquisition
-                </p>
-                <h4 className="text-sm font-bold text-[#17333A] dark:text-[#e6f0ed] font-hero">
-                  Recruitment Pipeline Funnel
-                </h4>
-              </div>
-              <Link
-                href="/recruitment"
-                className="text-xs text-[#197D74] dark:text-[#C7E86B] font-semibold hover:underline"
-              >
-                Open ATS Board →
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-1 text-center">
-              <div className="bg-[#F3F2EA] dark:bg-[#1a2f30] p-2.5 rounded-lg border border-[#D8E0D8] dark:border-[#233e3b]">
-                <p className="text-[10px] text-[#708681] uppercase font-mono">Applied</p>
-                <p className="text-lg font-bold text-[#17333A] dark:text-[#e6f0ed] font-hero">142</p>
-              </div>
-              <div className="bg-[#F3F2EA] dark:bg-[#1a2f30] p-2.5 rounded-lg border border-[#D8E0D8] dark:border-[#233e3b]">
-                <p className="text-[10px] text-[#708681] uppercase font-mono">Screening</p>
-                <p className="text-lg font-bold text-[#438FA6] font-hero">56</p>
-              </div>
-              <div className="bg-[#F3F2EA] dark:bg-[#1a2f30] p-2.5 rounded-lg border border-[#D8E0D8] dark:border-[#233e3b]">
-                <p className="text-[10px] text-[#708681] uppercase font-mono">Interview</p>
-                <p className="text-lg font-bold text-[#D9A52C] font-hero">28</p>
-              </div>
-              <div className="bg-[#F3F2EA] dark:bg-[#1a2f30] p-2.5 rounded-lg border border-[#D8E0D8] dark:border-[#233e3b]">
-                <p className="text-[10px] text-[#708681] uppercase font-mono">Offered</p>
-                <p className="text-lg font-bold text-[#A1C8B9] font-hero">6</p>
-              </div>
-              <div className="bg-[#F3F2EA] dark:bg-[#1a2f30] p-2.5 rounded-lg border border-[#D8E0D8] dark:border-[#233e3b]">
-                <p className="text-[10px] text-[#708681] uppercase font-mono">Hired</p>
-                <p className="text-lg font-bold text-[#19836F] font-hero">14</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Right (5 cols): Activity Timeline & Upcoming Milestones */}
-        <div className="lg:col-span-5 space-y-5">
-          {/* Recent Activity Timeline */}
-          <div className="bg-[#FBFAF6] dark:bg-[#162728] border border-[#D8E0D8] dark:border-[#233e3b] rounded-xl p-5 shadow-sm space-y-3.5">
-            <p className="text-[11px] font-bold text-[#708681] dark:text-[#9cb4ae] uppercase tracking-wider font-mono">
-              Live Audit Stream
-            </p>
-            <h4 className="text-sm font-bold text-[#17333A] dark:text-[#e6f0ed] font-hero">
-              Recent Organizational Activity
-            </h4>
-
-            <div className="space-y-3 pt-1 text-xs">
-              <div className="flex items-start space-x-2.5">
-                <span className="w-2 h-2 rounded-full bg-[#19836F] mt-1.5 flex-shrink-0" />
-                <div>
-                  <p className="font-semibold text-[#17333A] dark:text-[#e6f0ed]">
-                    Elena Rostova onboarded
-                  </p>
-                  <p className="text-[11px] text-[#708681]">Added as Lead UX Researcher in Design dept.</p>
-                  <span className="text-[10px] text-[#91A29B] font-mono">15m ago</span>
-                </div>
-              </div>
-
-              <div className="flex items-start space-x-2.5">
-                <span className="w-2 h-2 rounded-full bg-[#D9A52C] mt-1.5 flex-shrink-0" />
-                <div>
-                  <p className="font-semibold text-[#17333A] dark:text-[#e6f0ed]">
-                    Monthly Payroll Run (94%)
-                  </p>
-                  <p className="text-[11px] text-[#708681]">Processed statutory deductions and salaries.</p>
-                  <span className="text-[10px] text-[#91A29B] font-mono">2h ago</span>
-                </div>
-              </div>
-
-              <div className="flex items-start space-x-2.5">
-                <span className="w-2 h-2 rounded-full bg-[#438FA6] mt-1.5 flex-shrink-0" />
-                <div>
-                  <p className="font-semibold text-[#17333A] dark:text-[#e6f0ed]">
-                    Interview scheduled
-                  </p>
-                  <p className="text-[11px] text-[#708681]">Final round for Senior DevOps candidate.</p>
-                  <span className="text-[10px] text-[#91A29B] font-mono">4h ago</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Upcoming Events & Anniversaries */}
-          <div className="bg-[#FBFAF6] dark:bg-[#162728] border border-[#D8E0D8] dark:border-[#233e3b] rounded-xl p-5 shadow-sm space-y-3">
-            <p className="text-[11px] font-bold text-[#708681] dark:text-[#9cb4ae] uppercase tracking-wider font-mono">
-              Workforce Moments
-            </p>
-            <h4 className="text-sm font-bold text-[#17333A] dark:text-[#e6f0ed] font-hero">
-              Upcoming Events & Anniversaries
-            </h4>
-
-            <div className="space-y-2 pt-1 text-xs">
-              <div className="flex items-center justify-between p-2 rounded-lg bg-[#F3F2EA] dark:bg-[#1a2f30]">
-                <div className="flex items-center space-x-2">
-                  <Cake className="w-4 h-4 text-rose-500" />
-                  <div>
-                    <p className="font-semibold text-[#17333A] dark:text-[#e6f0ed]">Amit Patel</p>
-                    <p className="text-[10px] text-[#708681]">Birthday · 01 Dec</p>
-                  </div>
-                </div>
-                <span className="text-[10px] font-mono bg-rose-100 text-rose-700 px-1.5 py-0.5 rounded font-bold">
-                  In 3 days
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between p-2 rounded-lg bg-[#F3F2EA] dark:bg-[#1a2f30]">
-                <div className="flex items-center space-x-2">
-                  <Award className="w-4 h-4 text-[#D9A52C]" />
-                  <div>
-                    <p className="font-semibold text-[#17333A] dark:text-[#e6f0ed]">Sarah Jenkins</p>
-                    <p className="text-[10px] text-[#708681]">3rd Work Anniversary</p>
-                  </div>
-                </div>
-                <span className="text-[10px] font-mono bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded font-bold">
-                  05 Dec
-                </span>
-              </div>
+            <div className="flex items-center justify-between text-xs">
+              <span className="text-[#496668] dark:text-[#9cb4ae]">General 09:00-18:00</span>
+              <span className="font-mono font-bold text-[#1f786f] dark:text-[#bef264]">96%</span>
             </div>
           </div>
         </div>

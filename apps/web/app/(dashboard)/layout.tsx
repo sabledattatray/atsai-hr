@@ -71,7 +71,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           onToggleSidebar={() => setMobileSidebarOpen(!mobileSidebarOpen)}
         />
 
-        <main className="flex-1 p-5 sm:p-7 lg:p-8 space-y-6 max-w-7xl w-full mx-auto">
+        <main className="flex-1 p-6 space-y-6 w-full min-w-0">
           {children}
         </main>
       </div>
