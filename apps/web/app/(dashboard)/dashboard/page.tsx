@@ -66,32 +66,33 @@ export default function DashboardPage() {
 
     updateClockAndGreeting();
     const interval = setInterval(updateClockAndGreeting, 10000);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     return () => clearInterval(interval);
   }, []);
 
   return (
     <div className="space-y-6 w-full pb-10">
-      {/* 1. Executive Operations Hero Banner */}
-      <div className="relative rounded-2xl bg-[#0F172A] border border-slate-800 text-white overflow-hidden fsm-hero-banner shadow-md">
-        {/* Subtle grid pattern background */}
+      {/* 1. Executive Operations Hero Banner (Matched to Theme) */}
+      <div className="relative bg-[#0F172A] dark:bg-[#0B1120] border border-slate-800 dark:border-slate-800/80 text-white overflow-hidden fsm-hero-banner shadow-lg">
+        {/* Subtle royal blue grid pattern background */}
         <div className="absolute inset-0 fsm-grid-pattern opacity-40 pointer-events-none" />
 
         <div className="relative p-6 sm:p-8 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
           {/* Left Title & Status */}
           <div className="space-y-3 max-w-xl">
             <div className="flex items-center space-x-2">
-              <span className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-slate-800/80 border border-blue-500/40 text-[11px] font-mono text-blue-400">
+              <span className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-blue-950/70 border border-blue-500/40 text-[11px] font-mono text-blue-400">
                 <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
                 <span>Live Operations</span>
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-slate-800/60 text-slate-300 text-[11px] font-mono">
+              <span className="px-2.5 py-0.5 rounded-full bg-slate-800/60 border border-slate-700/60 text-slate-300 text-[11px] font-mono">
                 85 Zones Active
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight font-hero leading-tight text-white">
+            <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight font-hero leading-tight text-white">
               {greeting},<br />
-              <span className="text-white">{user?.firstName || 'Avery'}.</span>
+              <span className="text-[#38BDF8] dark:text-blue-400">{user?.firstName || 'Avery'}.</span>
             </h1>
 
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
@@ -100,7 +101,10 @@ export default function DashboardPage() {
           </div>
 
           {/* Right Widget: Network Pulse */}
-          <div className="w-full lg:w-80 bg-slate-800/90 border border-slate-700/70 rounded-xl p-5 space-y-3 fsm-pulse-widget backdrop-blur-sm shadow-lg">
+          <div className="w-full lg:w-80 bg-slate-800/80 dark:bg-slate-900/80 border border-slate-700/70 border-l-2 border-l-[#2563EB] rounded-xl p-5 space-y-3 backdrop-blur-sm shadow-xl relative overflow-hidden">
+            {/* Corner grid accent */}
+            <div className="absolute top-0 right-0 w-24 h-24 fsm-grid-pattern opacity-30 pointer-events-none" />
+
             <div className="flex items-center justify-between text-[11px] text-slate-400 font-mono">
               <span>Network Pulse / {currentTime}</span>
             </div>
@@ -116,15 +120,15 @@ export default function DashboardPage() {
             <div className="flex items-center space-x-2.5 pt-1">
               <button
                 onClick={() => window.print()}
-                className="flex-1 py-1.5 px-3 bg-slate-900/80 hover:bg-slate-900 text-slate-200 text-xs font-semibold rounded-lg border border-slate-700 transition flex items-center justify-center space-x-1.5"
+                className="flex-1 py-1.5 px-3 bg-slate-900/80 hover:bg-slate-900 text-slate-200 text-xs font-semibold rounded-lg border border-slate-700/80 transition flex items-center justify-center space-x-1.5"
               >
-                <Download className="w-3.5 h-3.5 text-slate-300" />
+                <Download className="w-3.5 h-3.5 text-slate-400" />
                 <span>Export</span>
               </button>
 
               <Link
                 href="/employees/new"
-                className="flex-1 py-1.5 px-3 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold rounded-lg transition flex items-center justify-center space-x-1.5 shadow-sm"
+                className="flex-1 py-1.5 px-3 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold rounded-lg transition flex items-center justify-center space-x-1.5 shadow-sm shadow-blue-500/20"
               >
                 <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
                 <span>Create job</span>
@@ -134,80 +138,80 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* 2. 5-Column KPI Cards (Standard Clean Enterprise Theme) */}
+      {/* 2. 5-Column KPI Cards (Matches Reference Exactly with Premium Finish) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 xl:gap-4">
         {/* Card 1: Active Jobs */}
-        <div className="bg-white dark:bg-[#111827] border border-slate-200/90 dark:border-slate-800 rounded-xl p-4 sm:p-5 pb-3.5 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-200">
-          <div className="flex items-center justify-between gap-2 mb-2">
+        <div className="bg-white dark:bg-[#111827] border border-slate-200/90 dark:border-slate-800 rounded-xl p-4 sm:p-5 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-200 group">
+          <div className="flex items-center justify-between gap-2">
             <span className="text-[11.5px] font-mono font-medium text-slate-500 dark:text-slate-400 tracking-tight">Active Jobs</span>
             <span className="text-xs font-mono font-bold text-rose-600 dark:text-rose-400 tracking-tight">-12.4%</span>
           </div>
-          <div className="space-y-0.5 mb-2.5">
-            <div className="text-2xl sm:text-[26px] xl:text-[28px] font-extrabold text-slate-900 dark:text-white tracking-tight font-hero leading-tight">128</div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 font-mono tracking-tight">38 working · 64 moving</p>
+          <div className="mt-2.5 mb-3">
+            <div className="text-2xl sm:text-[28px] xl:text-[30px] font-black text-slate-900 dark:text-white tracking-tight font-hero leading-tight">128</div>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 font-mono tracking-tight mt-1">38 working · 64 moving</p>
           </div>
-          <div className="w-full bg-slate-100 dark:bg-slate-800 h-[3px] rounded-full overflow-hidden mt-auto">
-            <div className="bg-[#2563EB] h-full rounded-full transition-all duration-300" style={{ width: '45%' }} />
+          <div className="w-full bg-slate-100 dark:bg-slate-800/80 h-[3.5px] rounded-full overflow-hidden mt-auto">
+            <div className="bg-[#2563EB] h-full rounded-full transition-all duration-300 group-hover:brightness-110" style={{ width: '45%' }} />
           </div>
         </div>
 
         {/* Card 2: Field Technicians */}
-        <div className="bg-white dark:bg-[#111827] border border-slate-200/90 dark:border-slate-800 rounded-xl p-4 sm:p-5 pb-3.5 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-200">
-          <div className="flex items-center justify-between gap-2 mb-2">
+        <div className="bg-white dark:bg-[#111827] border border-slate-200/90 dark:border-slate-800 rounded-xl p-4 sm:p-5 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-200 group">
+          <div className="flex items-center justify-between gap-2">
             <span className="text-[11.5px] font-mono font-medium text-slate-500 dark:text-slate-400 tracking-tight">Field Technicians</span>
-            <span className="text-xs font-mono font-bold text-blue-600 dark:text-blue-400 tracking-tight">+5.2%</span>
+            <span className="text-xs font-mono font-bold text-[#2563EB] dark:text-blue-400 tracking-tight">+5.2%</span>
           </div>
-          <div className="space-y-0.5 mb-2.5">
-            <div className="text-2xl sm:text-[26px] xl:text-[28px] font-extrabold text-slate-900 dark:text-white tracking-tight font-hero leading-tight">86 / 112</div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 font-mono tracking-tight">76.8% utilization</p>
+          <div className="mt-2.5 mb-3">
+            <div className="text-2xl sm:text-[28px] xl:text-[30px] font-black text-slate-900 dark:text-white tracking-tight font-hero leading-tight">86 / 112</div>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 font-mono tracking-tight mt-1">76.8% utilization</p>
           </div>
-          <div className="w-full bg-slate-100 dark:bg-slate-800 h-[3px] rounded-full overflow-hidden mt-auto">
-            <div className="bg-amber-500 h-full rounded-full transition-all duration-300" style={{ width: '76.8%' }} />
+          <div className="w-full bg-slate-100 dark:bg-slate-800/80 h-[3.5px] rounded-full overflow-hidden mt-auto">
+            <div className="bg-amber-500 h-full rounded-full transition-all duration-300 group-hover:brightness-110" style={{ width: '76.8%' }} />
           </div>
         </div>
 
         {/* Card 3: SLA Compliance */}
-        <div className="bg-white dark:bg-[#111827] border border-slate-200/90 dark:border-slate-800 rounded-xl p-4 sm:p-5 pb-3.5 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-200">
-          <div className="flex items-center justify-between gap-2 mb-2">
+        <div className="bg-white dark:bg-[#111827] border border-slate-200/90 dark:border-slate-800 rounded-xl p-4 sm:p-5 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-200 group">
+          <div className="flex items-center justify-between gap-2">
             <span className="text-[11.5px] font-mono font-medium text-slate-500 dark:text-slate-400 tracking-tight">SLA Compliance</span>
             <span className="text-xs font-mono font-bold text-rose-600 dark:text-rose-400 tracking-tight">-2.8%</span>
           </div>
-          <div className="space-y-0.5 mb-2.5">
-            <div className="text-2xl sm:text-[26px] xl:text-[28px] font-extrabold text-slate-900 dark:text-white tracking-tight font-hero leading-tight">94.8%</div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 font-mono tracking-tight">7 jobs at risk</p>
+          <div className="mt-2.5 mb-3">
+            <div className="text-2xl sm:text-[28px] xl:text-[30px] font-black text-slate-900 dark:text-white tracking-tight font-hero leading-tight">94.8%</div>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 font-mono tracking-tight mt-1">7 jobs at risk</p>
           </div>
-          <div className="w-full bg-slate-100 dark:bg-slate-800 h-[3px] rounded-full overflow-hidden mt-auto">
-            <div className="bg-[#2563EB] h-full rounded-full transition-all duration-300" style={{ width: '94.8%' }} />
+          <div className="w-full bg-slate-100 dark:bg-slate-800/80 h-[3.5px] rounded-full overflow-hidden mt-auto">
+            <div className="bg-[#2563EB] h-full rounded-full transition-all duration-300 group-hover:brightness-110" style={{ width: '40%' }} />
           </div>
         </div>
 
         {/* Card 4: Workforce Attendance */}
-        <div className="bg-white dark:bg-[#111827] border border-slate-200/90 dark:border-slate-800 rounded-xl p-4 sm:p-5 pb-3.5 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-200">
-          <div className="flex items-center justify-between gap-2 mb-2">
+        <div className="bg-white dark:bg-[#111827] border border-slate-200/90 dark:border-slate-800 rounded-xl p-4 sm:p-5 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-200 group">
+          <div className="flex items-center justify-between gap-2">
             <span className="text-[11.5px] font-mono font-medium text-slate-500 dark:text-slate-400 tracking-tight">Workforce Attendance</span>
-            <span className="text-xs font-mono font-bold text-blue-600 dark:text-blue-400 tracking-tight">+1.6%</span>
+            <span className="text-xs font-mono font-bold text-[#2563EB] dark:text-blue-400 tracking-tight">+1.6%</span>
           </div>
-          <div className="space-y-0.5 mb-2.5">
-            <div className="text-2xl sm:text-[26px] xl:text-[28px] font-extrabold text-slate-900 dark:text-white tracking-tight font-hero leading-tight">92.6%</div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 font-mono tracking-tight">231 present · 12 absent</p>
+          <div className="mt-2.5 mb-3">
+            <div className="text-2xl sm:text-[28px] xl:text-[30px] font-black text-slate-900 dark:text-white tracking-tight font-hero leading-tight">92.6%</div>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 font-mono tracking-tight mt-1">231 present · 12 absent</p>
           </div>
-          <div className="w-full bg-slate-100 dark:bg-slate-800 h-[3px] rounded-full overflow-hidden mt-auto">
-            <div className="bg-[#2563EB] h-full rounded-full transition-all duration-300" style={{ width: '92.6%' }} />
+          <div className="w-full bg-slate-100 dark:bg-slate-800/80 h-[3.5px] rounded-full overflow-hidden mt-auto">
+            <div className="bg-[#2563EB] h-full rounded-full transition-all duration-300 group-hover:brightness-110" style={{ width: '92.6%' }} />
           </div>
         </div>
 
         {/* Card 5: Service Revenue */}
-        <div className="bg-white dark:bg-[#111827] border border-slate-200/90 dark:border-slate-800 rounded-xl p-4 sm:p-5 pb-3.5 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-200">
-          <div className="flex items-center justify-between gap-2 mb-2">
+        <div className="bg-white dark:bg-[#111827] border border-slate-200/90 dark:border-slate-800 rounded-xl p-4 sm:p-5 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-200 group">
+          <div className="flex items-center justify-between gap-2">
             <span className="text-[11.5px] font-mono font-medium text-slate-500 dark:text-slate-400 tracking-tight">Service Revenue</span>
-            <span className="text-xs font-mono font-bold text-blue-600 dark:text-blue-400 tracking-tight">+13.4%</span>
+            <span className="text-xs font-mono font-bold text-[#2563EB] dark:text-blue-400 tracking-tight">+13.4%</span>
           </div>
-          <div className="space-y-0.5 mb-2.5">
-            <div className="text-2xl sm:text-[26px] xl:text-[28px] font-extrabold text-slate-900 dark:text-white tracking-tight font-hero leading-tight">$248.6K</div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 font-mono tracking-tight">$31.4K pending · MTD</p>
+          <div className="mt-2.5 mb-3">
+            <div className="text-2xl sm:text-[28px] xl:text-[30px] font-black text-slate-900 dark:text-white tracking-tight font-hero leading-tight">$248.6K</div>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 font-mono tracking-tight mt-1">$31.4K pending · MTD</p>
           </div>
-          <div className="w-full bg-slate-100 dark:bg-slate-800 h-[3px] rounded-full overflow-hidden mt-auto">
-            <div className="bg-[#2563EB] h-full rounded-full transition-all duration-300" style={{ width: '85%' }} />
+          <div className="w-full bg-slate-100 dark:bg-slate-800/80 h-[3.5px] rounded-full overflow-hidden mt-auto">
+            <div className="bg-[#2563EB] h-full rounded-full transition-all duration-300 group-hover:brightness-110" style={{ width: '85%' }} />
           </div>
         </div>
       </div>
@@ -232,11 +236,10 @@ export default function DashboardPage() {
                 <button
                   key={range}
                   onClick={() => setActiveRange(range)}
-                  className={`px-3 py-1 rounded-md text-xs transition ${
-                    activeRange === range
-                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs font-bold'
-                      : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
-                  }`}
+                  className={`px-3 py-1 rounded-md text-xs transition ${activeRange === range
+                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs font-bold'
+                    : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                    }`}
                 >
                   {range}
                 </button>
@@ -519,11 +522,10 @@ export default function DashboardPage() {
                 <button
                   key={filter}
                   onClick={() => setDispatchFilter(filter)}
-                  className={`px-3 py-1 rounded-md transition ${
-                    dispatchFilter === filter
-                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs font-bold'
-                      : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
-                  }`}
+                  className={`px-3 py-1 rounded-md transition ${dispatchFilter === filter
+                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs font-bold'
+                    : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                    }`}
                 >
                   {filter}
                 </button>
@@ -780,15 +782,14 @@ export default function DashboardPage() {
                 className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/60 hover:border-blue-400 dark:hover:border-blue-500/50 transition"
               >
                 <div className="flex items-center space-x-3">
-                  <span className={`w-5 h-5 rounded-full flex items-center justify-center font-mono font-bold text-[11px] ${
-                    tech.rank === 1
-                      ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300'
-                      : tech.rank === 2
+                  <span className={`w-5 h-5 rounded-full flex items-center justify-center font-mono font-bold text-[11px] ${tech.rank === 1
+                    ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300'
+                    : tech.rank === 2
                       ? 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200'
                       : tech.rank === 3
-                      ? 'bg-amber-800/20 text-amber-900 dark:text-amber-300'
-                      : 'text-slate-500'
-                  }`}>
+                        ? 'bg-amber-800/20 text-amber-900 dark:text-amber-300'
+                        : 'text-slate-500'
+                    }`}>
                     {tech.rank}
                   </span>
                   <div className="w-8 h-8 rounded-full overflow-hidden bg-slate-200 dark:bg-slate-700 flex-shrink-0">
@@ -1015,7 +1016,7 @@ export default function DashboardPage() {
             </h3>
           </div>
           <button
-            onClick={() => {}}
+            onClick={() => { }}
             className="p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-white transition rounded-lg border border-slate-200 dark:border-slate-800"
             title="Refresh feed"
           >

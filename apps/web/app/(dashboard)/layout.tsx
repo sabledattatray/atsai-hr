@@ -32,9 +32,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#090D16] text-slate-900 dark:text-slate-100 flex transition-colors">
-      {/* Desktop Persistent Sidebar */}
-      <div className="hidden md:block">
+    <div className="min-h-screen w-full bg-slate-50 dark:bg-[#090D16] text-slate-900 dark:text-slate-100 transition-colors">
+      {/* Desktop Fixed Persistent Sidebar (100% Locked in place, never scrolls) */}
+      <div
+        className={`hidden md:block fixed top-0 bottom-0 left-0 h-screen z-40 transition-all duration-200 ${
+          collapsed ? 'w-[76px]' : 'w-[250px]'
+        }`}
+      >
         <AppSidebar
           user={currentUser}
           onLogout={logout}
@@ -56,22 +60,26 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               user={currentUser}
               onLogout={logout}
               collapsed={false}
-              onToggleCollapse={() => setMobileSidebarOpen(false)}
+              onToggleCollapse={() => setMobileSidebarOpen(!mobileSidebarOpen)}
               timeString={timeString}
             />
           </div>
         </div>
       )}
 
-      {/* Main Workspace Column */}
-      <div className="flex-1 flex flex-col min-w-0 min-h-screen">
+      {/* Main Workspace Column with 100% Full Vertical Scroll */}
+      <div
+        className={`flex flex-col min-w-0 min-h-screen transition-all duration-200 ${
+          collapsed ? 'md:pl-[76px]' : 'md:pl-[250px]'
+        }`}
+      >
         <AppHeader
           user={currentUser}
           onLogout={logout}
           onToggleSidebar={() => setMobileSidebarOpen(!mobileSidebarOpen)}
         />
 
-        <main className="flex-1 p-6 space-y-6 w-full min-w-0">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 w-full min-w-0 pb-20">
           {children}
         </main>
       </div>

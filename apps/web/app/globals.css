@@ -95,11 +95,12 @@ body {
   );
 }
 
-/* Outer hero banner: diagonal cut on bottom-left */
+/* Outer hero banner: diagonal cut on bottom-left and top-right matching reference */
 .fsm-hero-banner {
   clip-path: polygon(
     0 0,
-    100% 0,
+    calc(100% - 32px) 0,
+    100% 32px,
     100% 100%,
     32px 100%,
     0 calc(100% - 32px)

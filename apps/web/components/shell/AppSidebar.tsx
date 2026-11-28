@@ -198,14 +198,12 @@ export function AppSidebar({
 
   return (
     <aside
-      className={`flex-shrink-0 bg-[#0B132B] text-slate-200 border-r border-[#1E293B] flex flex-col justify-between h-screen sticky top-0 z-40 transition-all duration-200 select-none ${
-        collapsed ? 'w-[76px]' : 'w-[250px]'
-      }`}
+      className={`bg-[#0B132B] text-slate-200 border-r border-[#1E293B] flex flex-col justify-between h-screen w-full select-none transition-all duration-200`}
     >
-      {/* Scrollable Nav Area */}
-      <div className="overflow-y-auto px-3.5 py-4 space-y-4 flex-1">
+      {/* Scrollable Nav Area with min-h-0 so bottom profile is always 100% visible */}
+      <div className="overflow-y-auto px-3.5 py-4 space-y-4 flex-1 min-h-0">
         {/* Brand Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-[#1E293B]">
+        <div className="flex items-center justify-between pb-3 border-b border-[#1E293B] flex-shrink-0">
           <div className="flex items-center space-x-2.5 overflow-hidden">
             <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#1D4ED8] to-[#2563EB] border border-[#3B82F6] flex items-center justify-center text-white flex-shrink-0 shadow-md">
               <Sparkles className="w-5 h-5 text-white stroke-[2.2]" />
@@ -317,7 +315,7 @@ export function AppSidebar({
       </div>
 
       {/* User Profile Card */}
-      <div className="p-3 border-t border-[#1E293B] bg-[#070D1E]">
+      <div className="p-3 border-t border-[#1E293B] bg-[#070D1E] flex-shrink-0">
         <div className={`flex items-center ${collapsed ? 'justify-center' : 'justify-between'}`}>
           <div className="flex items-center space-x-2.5 overflow-hidden">
             {/* Avatar Photo / Gradient */}
