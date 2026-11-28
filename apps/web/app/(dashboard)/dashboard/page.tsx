@@ -986,7 +986,7 @@ export default function DashboardPage() {
           {/* Recommended Action inside the SAME Unified Dark Card */}
           <div className="pt-4 border-t border-[#1E3A8A] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
             <div className="space-y-0.5">
-              <p className="text-[11px] font-mono text-[#60A5FA] uppercase tracking-wider">
+              <p className="text-[11px] font-mono text-[#60A5FA] tracking-wider">
                 Recommended Action
               </p>
               <p className="text-sm font-semibold text-slate-100">
