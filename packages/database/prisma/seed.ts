@@ -199,6 +199,89 @@ async function main() {
     },
   });
 
+  const financeDept = await prisma.department.upsert({
+    where: { tenantId_code: { tenantId: demoTenant.id, code: 'FIN' } },
+    update: {},
+    create: {
+      tenantId: demoTenant.id,
+      organisationId: demoOrg.id,
+      name: 'Finance & Accounts',
+      code: 'FIN',
+    },
+  });
+
+  // Designations
+  const ceoDesig = await prisma.designation.upsert({
+    where: { tenantId_code: { tenantId: demoTenant.id, code: 'CEO' } },
+    update: {},
+    create: {
+      tenantId: demoTenant.id,
+      name: 'Chief Executive Officer',
+      code: 'CEO',
+      level: 10,
+    },
+  });
+
+  const emDesig = await prisma.designation.upsert({
+    where: { tenantId_code: { tenantId: demoTenant.id, code: 'EM' } },
+    update: {},
+    create: {
+      tenantId: demoTenant.id,
+      name: 'Engineering Manager',
+      code: 'EM',
+      level: 7,
+    },
+  });
+
+  const sdeDesig = await prisma.designation.upsert({
+    where: { tenantId_code: { tenantId: demoTenant.id, code: 'SR-SWE' } },
+    update: {},
+    create: {
+      tenantId: demoTenant.id,
+      name: 'Senior Full Stack Engineer',
+      code: 'SR-SWE',
+      level: 5,
+    },
+  });
+
+  const hrLeadDesig = await prisma.designation.upsert({
+    where: { tenantId_code: { tenantId: demoTenant.id, code: 'HR-LEAD' } },
+    update: {},
+    create: {
+      tenantId: demoTenant.id,
+      name: 'Head of People & Culture',
+      code: 'HR-LEAD',
+      level: 7,
+    },
+  });
+
+  // Job Grades
+  const gradeM1 = await prisma.jobGrade.upsert({
+    where: { tenantId_code: { tenantId: demoTenant.id, code: 'M1' } },
+    update: {},
+    create: {
+      tenantId: demoTenant.id,
+      name: 'Management Level 1',
+      code: 'M1',
+      level: 7,
+      minSalary: 1800000,
+      maxSalary: 3000000,
+    },
+  });
+
+  const gradeE2 = await prisma.jobGrade.upsert({
+    where: { tenantId_code: { tenantId: demoTenant.id, code: 'E2' } },
+    update: {},
+    create: {
+      tenantId: demoTenant.id,
+      name: 'Professional Level 2',
+      code: 'E2',
+      level: 5,
+      minSalary: 1200000,
+      maxSalary: 2000000,
+    },
+  });
+
   // 6. Seed Demo Company Admin User
   const demoAdminEmail = 'admin@demo.nexorahr.com';
   const demoAdminPass = await argon2.hash('DemoAdmin#2026!', { type: argon2.argon2id });
@@ -248,6 +331,158 @@ async function main() {
       },
     });
   }
+
+  // 7. Seed Demo Employees (Sarah -> Rajesh -> Priya, and Sarah -> Amit)
+  const sarahEmployee = await prisma.employee.upsert({
+    where: { tenantId_employeeNumber: { tenantId: demoTenant.id, employeeNumber: 'NEX-0001' } },
+    update: {},
+    create: {
+      tenantId: demoTenant.id,
+      userId: demoUser.id,
+      employeeNumber: 'NEX-0001',
+      firstName: 'Sarah',
+      lastName: 'Jenkins',
+      displayName: 'Sarah Jenkins',
+      workEmail: 'sarah.jenkins@demo.nexorahr.com',
+      personalEmail: 'sarah.jenkins@gmail.com',
+      phone: '+91 98765 43210',
+      joiningDate: new Date('2024-01-15'),
+      status: 'ACTIVE',
+      employmentType: 'FULL_TIME',
+      workModel: 'HYBRID',
+      departmentId: engineeringDept.id,
+      designationId: ceoDesig.id,
+      branchId: demoBranch.id,
+      panNumber: 'ABCDE1234F',
+      uanNumber: '100987654321',
+      taxRegime: 'NEW',
+      bankName: 'HDFC Bank',
+      accountNumber: '50100234567890',
+      ifscCode: 'HDFC0000123',
+      accountHolderName: 'Sarah Jenkins',
+    },
+  });
+
+  const rajeshEmployee = await prisma.employee.upsert({
+    where: { tenantId_employeeNumber: { tenantId: demoTenant.id, employeeNumber: 'NEX-0002' } },
+    update: {},
+    create: {
+      tenantId: demoTenant.id,
+      employeeNumber: 'NEX-0002',
+      firstName: 'Rajesh',
+      lastName: 'Kumar',
+      displayName: 'Rajesh Kumar',
+      workEmail: 'rajesh.kumar@demo.nexorahr.com',
+      phone: '+91 98450 11223',
+      joiningDate: new Date('2024-03-01'),
+      status: 'ACTIVE',
+      employmentType: 'FULL_TIME',
+      workModel: 'HYBRID',
+      departmentId: engineeringDept.id,
+      designationId: emDesig.id,
+      jobGradeId: gradeM1.id,
+      branchId: demoBranch.id,
+      reportingManagerId: sarahEmployee.id,
+      panNumber: 'BKLPK4567M',
+      uanNumber: '100876543210',
+      taxRegime: 'NEW',
+      bankName: 'ICICI Bank',
+      accountNumber: '000105001234',
+      ifscCode: 'ICIC0000001',
+      accountHolderName: 'Rajesh Kumar',
+    },
+  });
+
+  const priyaEmployee = await prisma.employee.upsert({
+    where: { tenantId_employeeNumber: { tenantId: demoTenant.id, employeeNumber: 'NEX-0003' } },
+    update: {},
+    create: {
+      tenantId: demoTenant.id,
+      employeeNumber: 'NEX-0003',
+      firstName: 'Priya',
+      lastName: 'Sharma',
+      displayName: 'Priya Sharma',
+      workEmail: 'priya.sharma@demo.nexorahr.com',
+      phone: '+91 97410 88990',
+      joiningDate: new Date('2025-06-15'),
+      status: 'ACTIVE',
+      employmentType: 'FULL_TIME',
+      workModel: 'REMOTE',
+      departmentId: engineeringDept.id,
+      designationId: sdeDesig.id,
+      jobGradeId: gradeE2.id,
+      branchId: demoBranch.id,
+      reportingManagerId: rajeshEmployee.id,
+      panNumber: 'AYYPS9988D',
+      uanNumber: '100765432109',
+      taxRegime: 'NEW',
+      bankName: 'State Bank of India',
+      accountNumber: '30456789012',
+      ifscCode: 'SBIN0001234',
+      accountHolderName: 'Priya Sharma',
+    },
+  });
+
+  const amitEmployee = await prisma.employee.upsert({
+    where: { tenantId_employeeNumber: { tenantId: demoTenant.id, employeeNumber: 'NEX-0004' } },
+    update: {},
+    create: {
+      tenantId: demoTenant.id,
+      employeeNumber: 'NEX-0004',
+      firstName: 'Amit',
+      lastName: 'Patel',
+      displayName: 'Amit Patel',
+      workEmail: 'amit.patel@demo.nexorahr.com',
+      phone: '+91 91234 56789',
+      joiningDate: new Date('2025-09-01'),
+      status: 'PROBATION',
+      employmentType: 'FULL_TIME',
+      workModel: 'ON_SITE',
+      departmentId: hrDept.id,
+      designationId: hrLeadDesig.id,
+      jobGradeId: gradeM1.id,
+      branchId: demoBranch.id,
+      reportingManagerId: sarahEmployee.id,
+      panNumber: 'CPZPP7766A',
+      uanNumber: '100654321098',
+      taxRegime: 'NEW',
+      bankName: 'Axis Bank',
+      accountNumber: '918020012345678',
+      ifscCode: 'UTIB0000123',
+      accountHolderName: 'Amit Patel',
+    },
+  });
+
+  // Seed Timeline Events for Sarah and Rajesh
+  await prisma.employeeTimeline.createMany({
+    data: [
+      {
+        tenantId: demoTenant.id,
+        employeeId: sarahEmployee.id,
+        eventType: 'JOINED',
+        title: 'Joined as Chief Executive Officer',
+        effectiveDate: new Date('2024-01-15'),
+        newValue: 'ACTIVE',
+      },
+      {
+        tenantId: demoTenant.id,
+        employeeId: rajeshEmployee.id,
+        eventType: 'JOINED',
+        title: 'Joined as Engineering Manager',
+        effectiveDate: new Date('2024-03-01'),
+        newValue: 'ACTIVE',
+      },
+      {
+        tenantId: demoTenant.id,
+        employeeId: priyaEmployee.id,
+        eventType: 'JOINED',
+        title: 'Joined as Senior Full Stack Engineer',
+        effectiveDate: new Date('2025-06-15'),
+        newValue: 'ACTIVE',
+      },
+    ],
+    skipDuplicates: true,
+  });
 
   console.log(`✓ Seeded demo tenant admin: ${demoUser.email} (Password: DemoAdmin#2026!)`);
   console.log('Seeding completed successfully!');

@@ -33,6 +33,9 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     const user = await this.prisma.client.user.findUnique({
       where: { id: payload.sub },
       include: {
+        employee: {
+          select: { id: true },
+        },
         memberships: {
           include: {
             tenant: true,
@@ -93,6 +96,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       roles: activeRoles,
       permissions: Array.from(permissions),
       isSuperAdmin: user.isSuperAdmin,
+      employeeId: user.employee?.id ?? null,
     };
   }
 }

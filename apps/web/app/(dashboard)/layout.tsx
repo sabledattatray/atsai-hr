@@ -14,6 +14,7 @@ import {
   ShieldAlert,
   LogOut,
   Building,
+  UserCheck,
   Loader2,
 } from 'lucide-react';
 
@@ -38,8 +39,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   const navItems = [
     { label: 'Overview', href: '/dashboard', icon: LayoutDashboard },
-    { label: 'Organization', href: '#', icon: Building, badge: 'Phase 2' },
-    { label: 'Employees', href: '#', icon: Users, badge: 'Phase 2' },
+    { label: 'Organization', href: '/organization', icon: Building },
+    { label: 'Employees', href: '/employees', icon: Users },
+    { label: 'My Self-Service', href: '/profile', icon: UserCheck },
     { label: 'Recruitment & ATS', href: '#', icon: Briefcase, badge: 'Phase 3' },
     { label: 'Attendance & Shifts', href: '#', icon: Clock, badge: 'Phase 4' },
     { label: 'Leave Management', href: '#', icon: Calendar, badge: 'Phase 4' },

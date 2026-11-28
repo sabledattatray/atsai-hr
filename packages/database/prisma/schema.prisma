@@ -48,6 +48,11 @@ model Tenant {
   branches            Branch[]
   departments         Department[]
   designations        Designation[]
+  jobGrades           JobGrade[]
+  costCentres         CostCentre[]
+  employees           Employee[]
+  employeeDocuments   EmployeeDocument[]
+  employeeTimelines   EmployeeTimeline[]
 
   @@index([slug])
   @@index([status])
@@ -71,6 +76,7 @@ model Organisation {
   tenant            Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
   branches          Branch[]
   departments       Department[]
+  employees         Employee[]
 
   @@unique([tenantId, code])
   @@index([tenantId])
@@ -93,6 +99,7 @@ model Branch {
 
   tenant         Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
   organisation   Organisation @relation(fields: [organisationId], references: [id], onDelete: Cascade)
+  employees      Employee[]
 
   @@unique([tenantId, code])
   @@index([tenantId])
@@ -113,6 +120,7 @@ model Department {
   organisation   Organisation @relation(fields: [organisationId], references: [id], onDelete: Cascade)
   parent         Department?  @relation("DepartmentHierarchy", fields: [parentId], references: [id])
   children       Department[] @relation("DepartmentHierarchy")
+  employees      Employee[]
 
   @@unique([tenantId, code])
   @@index([tenantId])
@@ -120,19 +128,55 @@ model Department {
 }
 
 model Designation {
-  id        String   @id @default(cuid())
+  id        String     @id @default(cuid())
   tenantId  String
   name      String
   code      String
-  level     Int      @default(1)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  level     Int        @default(1)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
 
-  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenant    Tenant     @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  employees Employee[]
 
   @@unique([tenantId, code])
   @@index([tenantId])
   @@map("designations")
+}
+
+model JobGrade {
+  id        String     @id @default(cuid())
+  tenantId  String
+  name      String
+  code      String
+  level     Int        @default(1)
+  minSalary Float?
+  maxSalary Float?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  tenant    Tenant     @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  employees Employee[]
+
+  @@unique([tenantId, code])
+  @@index([tenantId])
+  @@map("job_grades")
+}
+
+model CostCentre {
+  id        String     @id @default(cuid())
+  tenantId  String
+  name      String
+  code      String
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  tenant    Tenant     @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  employees Employee[]
+
+  @@unique([tenantId, code])
+  @@index([tenantId])
+  @@map("cost_centres")
 }
 
 // =========================================================================
@@ -168,6 +212,7 @@ model User {
   sessions       UserSession[]
   refreshTokens  RefreshToken[]
   auditLogs      AuditLog[]
+  employee       Employee?
 
   @@index([email])
   @@index([status])
@@ -325,4 +370,186 @@ model AuditLog {
   @@index([entity])
   @@index([createdAt])
   @@map("audit_logs")
+}
+
+// =========================================================================
+// EMPLOYEE MASTER & CORE HR
+// =========================================================================
+
+enum EmployeeStatus {
+  ACTIVE
+  PROBATION
+  NOTICE_PERIOD
+  TERMINATED
+  RESIGNED
+}
+
+enum EmploymentType {
+  FULL_TIME
+  PART_TIME
+  CONTRACT
+  INTERN
+}
+
+enum WorkModel {
+  ON_SITE
+  REMOTE
+  HYBRID
+}
+
+enum TaxRegime {
+  NEW
+  OLD
+}
+
+model Employee {
+  id                       String         @id @default(cuid())
+  tenantId                 String
+  userId                   String?        @unique
+  employeeNumber           String
+
+  // Personal Details
+  firstName                String
+  lastName                 String
+  displayName              String?
+  avatarUrl                String?
+  dateOfBirth              DateTime?
+  gender                   String?
+  maritalStatus            String?
+  bloodGroup               String?
+  personalEmail            String?
+  workEmail                String
+  phone                    String?
+
+  // Employment Info
+  joiningDate              DateTime
+  confirmationDate         DateTime?
+  status                   EmployeeStatus @default(PROBATION)
+  employmentType           EmploymentType @default(FULL_TIME)
+  workModel                WorkModel      @default(ON_SITE)
+  probationDurationDays    Int?           @default(90)
+  noticePeriodDays         Int?           @default(30)
+
+  // Org Relations
+  organisationId           String?
+  branchId                 String?
+  departmentId             String?
+  designationId            String?
+  jobGradeId               String?
+  costCentreId             String?
+  reportingManagerId       String?
+
+  // Address & Emergency Contacts
+  currentAddress           Json?
+  permanentAddress         Json?
+  emergencyContactName     String?
+  emergencyContactPhone    String?
+  emergencyContactRelation String?
+
+  // Indian Statutory & Compliance
+  panNumber                String?
+  aadhaarNumber            String?
+  uanNumber                String?
+  pfNumber                 String?
+  esiNumber                String?
+  taxRegime                TaxRegime      @default(NEW)
+
+  // Bank Details
+  bankName                 String?
+  accountNumber            String?
+  ifscCode                 String?
+  accountHolderName        String?
+
+  createdAt                DateTime       @default(now())
+  updatedAt                DateTime       @updatedAt
+
+  tenant                   Tenant         @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user                     User?          @relation(fields: [userId], references: [id], onDelete: SetNull)
+  organisation             Organisation?  @relation(fields: [organisationId], references: [id], onDelete: SetNull)
+  branch                   Branch?        @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  department               Department?    @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  designation              Designation?   @relation(fields: [designationId], references: [id], onDelete: SetNull)
+  jobGrade                 JobGrade?      @relation(fields: [jobGradeId], references: [id], onDelete: SetNull)
+  costCentre               CostCentre?    @relation(fields: [costCentreId], references: [id], onDelete: SetNull)
+
+  reportingManager         Employee?      @relation("ReportingHierarchy", fields: [reportingManagerId], references: [id], onDelete: SetNull)
+  directReports            Employee[]     @relation("ReportingHierarchy")
+
+  documents                EmployeeDocument[]
+  timeline                 EmployeeTimeline[]
+
+  @@unique([tenantId, employeeNumber])
+  @@unique([tenantId, workEmail])
+  @@index([tenantId])
+  @@index([departmentId])
+  @@index([branchId])
+  @@index([designationId])
+  @@index([reportingManagerId])
+  @@index([status])
+  @@map("employees")
+}
+
+enum DocumentType {
+  OFFER_LETTER
+  APPOINTMENT_LETTER
+  ID_PROOF
+  PAN_CARD
+  AADHAAR_CARD
+  RESUME
+  PAYSLIP
+  EXPERIENCE_LETTER
+  EDUCATION_CERTIFICATE
+  OTHER
+}
+
+model EmployeeDocument {
+  id           String       @id @default(cuid())
+  tenantId     String
+  employeeId   String
+  title        String
+  documentType DocumentType @default(OTHER)
+  fileUrl      String
+  fileSize     Int?
+  mimeType     String?
+  uploadedAt   DateTime     @default(now())
+
+  tenant       Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  employee     Employee     @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([employeeId])
+  @@map("employee_documents")
+}
+
+enum TimelineEventType {
+  JOINED
+  PROBATION_CONFIRMED
+  DESIGNATION_CHANGED
+  DEPARTMENT_TRANSFERRED
+  BRANCH_TRANSFERRED
+  MANAGER_CHANGED
+  STATUS_CHANGED
+  SALARY_REVISED
+}
+
+model EmployeeTimeline {
+  id            String            @id @default(cuid())
+  tenantId      String
+  employeeId    String
+  eventType     TimelineEventType
+  title         String
+  previousValue String?
+  newValue      String?
+  effectiveDate DateTime          @default(now())
+  remarks       String?
+  createdById   String?
+  createdAt     DateTime          @default(now())
+
+  tenant        Tenant            @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  employee      Employee          @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([employeeId])
+  @@index([effectiveDate])
+  @@map("employee_timelines")
 }

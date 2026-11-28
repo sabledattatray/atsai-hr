@@ -1,21 +1,18 @@
 import { Injectable, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
-import { prisma, getTenantPrisma } from '@nexora/database';
+import { PrismaClient, getTenantPrisma } from '@nexora/database';
 
 @Injectable()
-export class PrismaService implements OnModuleInit, OnModuleDestroy {
-  public client = prisma;
+export class PrismaService extends PrismaClient implements OnModuleInit, OnModuleDestroy {
+  public client: PrismaClient = this;
 
   async onModuleInit() {
-    await this.client.$connect();
+    await this.$connect();
   }
 
   async onModuleDestroy() {
-    await this.client.$disconnect();
+    await this.$disconnect();
   }
 
-  /**
-   * Returns a tenant-isolated Prisma client extension that guarantees tenant isolation
-   */
   forTenant(tenantId: string) {
     return getTenantPrisma(tenantId);
   }
