@@ -19,6 +19,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { BRAND } from '@atsai/config';
+import { LandingHeader } from '../components/LandingHeader';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -164,7 +165,7 @@ const SUBDOMAINS = [
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#070D1E] text-slate-100 flex flex-col justify-between selection:bg-[#2563EB] selection:text-white relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#070D1E] text-slate-100 flex flex-col justify-between selection:bg-[#2563EB] selection:text-white relative overflow-x-clip">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -187,77 +188,21 @@ export default function HomePage() {
         />
       </div>
 
-      {/* Top Sticky Glass Header */}
-      <header className="border-b border-slate-800/80 bg-[#0B132B]/80 backdrop-blur-xl sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-6 h-18 py-3.5 flex items-center justify-between">
-          <Link href="/" className="flex items-center space-x-3 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#1D4ED8] via-[#2563EB] to-[#60A5FA] flex items-center justify-center font-bold text-xl text-white shadow-lg shadow-[#2563EB]/30 border border-[#60A5FA]/40 transition group-hover:scale-105">
-              <Sparkles className="w-5 h-5 text-white" />
-            </div>
-            <div className="leading-tight">
-              <div className="flex items-center space-x-1.5">
-                <span className="font-black text-2xl tracking-tight text-white">ATS</span>
-                <span className="px-1.5 py-0.5 rounded-md bg-[#2563EB] text-[10px] font-bold text-white tracking-widest font-mono shadow-xs">
-                  AI
-                </span>
-              </div>
-              <p className="text-[10px] font-mono text-slate-400 tracking-wider uppercase">
-                {BRAND.tagline}
-              </p>
-            </div>
-          </Link>
-
-          <nav className="hidden lg:flex items-center space-x-7 text-sm font-medium text-slate-300">
-            <Link href="#features" className="hover:text-white transition">
-              Platform
-            </Link>
-            <Link href="/recruitment" className="hover:text-white transition">
-              ATS &amp; Talent
-            </Link>
-            <Link href="/recruitment/onboarding" className="hover:text-white transition">
-              Onboarding Radar
-            </Link>
-            <Link href="/payroll" className="hover:text-white transition">
-              Payroll
-            </Link>
-            <Link href="#solutions" className="hover:text-white transition">
-              Architecture
-            </Link>
-            <Link href="/about" className="hover:text-white transition">
-              About
-            </Link>
-          </nav>
-
-          <div className="flex items-center space-x-3">
-            <Link
-              href="/login"
-              className="text-xs font-semibold text-slate-300 hover:text-white transition px-4 py-2 rounded-lg hover:bg-slate-800/80"
-            >
-              Sign In
-            </Link>
-            <Link
-              href="/dashboard"
-              className="text-xs font-bold bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] hover:from-[#3B82F6] hover:to-[#2563EB] text-white px-4 py-2.5 rounded-xl shadow-lg shadow-[#2563EB]/30 border border-[#60A5FA]/30 transition flex items-center space-x-1.5"
-            >
-              <span>Launch App</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-        </div>
-      </header>
+      {/* Sticky Responsive Header */}
+      <LandingHeader />
 
       {/* Main Content */}
-      <main className="relative z-10 max-w-7xl mx-auto px-6 pt-20 pb-24 flex flex-col items-center text-center w-full">
+      <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-12 sm:pt-18 lg:pt-20 pb-16 sm:pb-24 flex flex-col items-center text-center w-full">
         {/* Top Intelligence Pill */}
-        <div className="inline-flex items-center space-x-2.5 bg-[#0F172A]/90 border border-[#2563EB]/40 px-4 py-1.5 rounded-full text-slate-200 text-xs font-mono mb-8 shadow-lg shadow-[#2563EB]/10 backdrop-blur-md">
+        <div className="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 bg-[#0F172A]/90 border border-[#2563EB]/40 px-3.5 sm:px-4 py-1.5 rounded-full text-slate-200 text-[11px] sm:text-xs font-mono mb-6 sm:mb-8 shadow-lg shadow-[#2563EB]/10 backdrop-blur-md">
           <span className="flex h-2 w-2 rounded-full bg-[#60A5FA] animate-pulse" />
           <span>Next-Generation AI Human Capital Management</span>
-          <span className="text-slate-600">|</span>
+          <span className="hidden sm:inline text-slate-600">|</span>
           <span className="text-[#60A5FA] font-semibold">v1.0 Enterprise</span>
         </div>
 
         {/* Hero Headline */}
-        <h1 className="text-4xl sm:text-6xl lg:text-[72px] font-black tracking-tight text-white max-w-5xl leading-[1.06]">
+        <h1 className="text-3xl sm:text-5xl lg:text-[72px] font-black tracking-tight text-white max-w-5xl leading-[1.08]">
           Your Entire Workforce.
           <br />
           <span className="bg-gradient-to-r from-white via-[#93C5FD] to-[#3B82F6] bg-clip-text text-transparent">
@@ -383,7 +328,7 @@ export default function HomePage() {
         {/* Multi-Subdomain Architecture Section */}
         <section
           id="solutions"
-          className="mt-24 w-full p-8 rounded-3xl bg-gradient-to-br from-[#0F172A] via-[#0B132B] to-[#0F172A] border border-slate-800 text-left relative overflow-hidden"
+          className="mt-16 sm:mt-24 w-full p-5 sm:p-8 rounded-3xl bg-gradient-to-br from-[#0F172A] via-[#0B132B] to-[#0F172A] border border-slate-800 text-left relative overflow-hidden"
         >
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
             <div>
@@ -423,7 +368,7 @@ export default function HomePage() {
         </section>
 
         {/* Pre-Footer CTA Banner */}
-        <section className="mt-24 w-full p-10 sm:p-14 rounded-3xl bg-gradient-to-r from-[#1D4ED8]/25 via-[#0F172A] to-[#2563EB]/20 border border-[#2563EB]/40 text-center relative overflow-hidden">
+        <section className="mt-16 sm:mt-24 w-full p-7 sm:p-12 lg:p-14 rounded-3xl bg-gradient-to-r from-[#1D4ED8]/25 via-[#0F172A] to-[#2563EB]/20 border border-[#2563EB]/40 text-center relative overflow-hidden">
           <h2 className="text-3xl sm:text-4xl font-black text-white max-w-2xl mx-auto">
             Ready to modernize your entire talent lifecycle?
           </h2>
@@ -451,8 +396,8 @@ export default function HomePage() {
 
       {/* Full Premium Multi-Column Footer */}
       <footer className="relative z-10 border-t border-slate-800/90 bg-[#050A17]">
-        <div className="max-w-7xl mx-auto px-6 py-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10">
             {/* Brand & Direct Contact Column */}
             <div className="lg:col-span-4 space-y-4">
               <Link href="/" className="inline-flex items-center space-x-3">
