@@ -52,21 +52,34 @@ export function AppHeader({ user, onLogout, onToggleSidebar }: AppHeaderProps) {
     }
   };
 
-  // Derive human-friendly title and breadcrumb
-  const getPageTitle = () => {
-    if (pathname === '/dashboard') return { title: 'Workforce Operations Hub', crumb: 'Dashboard / Overview' };
-    if (pathname === '/attendance') return { title: 'Attendance Register & Exceptions', crumb: 'HR Management / Attendance' };
-    if (pathname === '/employees') return { title: 'Employee Directory & Records', crumb: 'HR Management / Employees' };
-    if (pathname === '/employees/new') return { title: 'Onboard New Employee', crumb: 'Employees / Onboarding' };
-    if (pathname === '/organization') return { title: 'Organization Structure & Setup', crumb: 'Organization / Structure' };
-    if (pathname === '/recruitment') return { title: 'Talent Acquisition & ATS Pipeline', crumb: 'Recruitment / Overview' };
-    if (pathname === '/payroll') return { title: 'Payroll Processing & Compensation', crumb: 'Payroll / Overview' };
-    if (pathname === '/performance') return { title: 'Performance & Appraisals', crumb: 'Performance / Reviews' };
-    if (pathname === '/reports') return { title: 'Enterprise HR Analytics & Reports', crumb: 'Reports / Analytics' };
-    return { title: 'Enterprise Portal', crumb: 'NEXORA HR' };
+  // Derive human-friendly title and category for stacked header
+  const getHeaderTitles = () => {
+    if (pathname === '/dashboard') return { category: 'Dashboard', pageName: 'Overview' };
+    if (pathname === '/attendance') return { category: 'HR Management', pageName: 'Attendance' };
+    if (pathname === '/leave') return { category: 'HR Management', pageName: 'Leave' };
+    if (pathname === '/shifts') return { category: 'HR Management', pageName: 'Shifts' };
+    if (pathname === '/payroll') return { category: 'HR Management', pageName: 'Payroll' };
+    if (pathname === '/expenses') return { category: 'HR Management', pageName: 'Expenses' };
+    if (pathname === '/performance') return { category: 'HR Management', pageName: 'Performance' };
+    if (pathname === '/documents') return { category: 'HR Management', pageName: 'Documents' };
+    if (pathname === '/employees') return { category: 'HR Management', pageName: 'Employees' };
+    if (pathname === '/employees/new') return { category: 'Employees', pageName: 'Onboard Employee' };
+    if (pathname === '/recruitment') return { category: 'Recruitment', pageName: 'Job Openings' };
+    if (pathname === '/recruitment/candidates') return { category: 'Recruitment', pageName: 'Candidates' };
+    if (pathname === '/recruitment/interviews') return { category: 'Recruitment', pageName: 'Interviews' };
+    if (pathname === '/recruitment/onboarding') return { category: 'Recruitment', pageName: 'Onboarding' };
+    if (pathname === '/field-service') return { category: 'Field Service', pageName: 'Dispatch Orders' };
+    if (pathname === '/inventory') return { category: 'Inventory', pageName: 'Warehouse Stock' };
+    if (pathname === '/fleet') return { category: 'Fleet', pageName: 'Vehicles' };
+    if (pathname === '/ai') return { category: 'AI & Insights', pageName: 'AI Assistant' };
+    if (pathname === '/reports') return { category: 'Reports', pageName: 'Analytics' };
+    if (pathname === '/settings') return { category: 'Settings', pageName: 'General Settings' };
+    if (pathname === '/settings/roles') return { category: 'Settings', pageName: 'Roles & Permissions' };
+    if (pathname === '/settings/workflow') return { category: 'Settings', pageName: 'Workflow' };
+    return { category: 'SmartHR FSM', pageName: 'Overview' };
   };
 
-  const { title, crumb } = getPageTitle();
+  const { category, pageName } = getHeaderTitles();
 
   return (
     <header className="h-[70px] sticky top-0 z-30 bg-[#FBFAF6] dark:bg-[#162728] backdrop-blur border-b border-[#D8E0D8] dark:border-[#233e3b] px-6 sm:px-8 flex items-center justify-between transition-colors">
@@ -82,10 +95,10 @@ export function AppHeader({ user, onLogout, onToggleSidebar }: AppHeaderProps) {
         )}
         <div className="leading-tight">
           <p className="text-[11px] font-medium text-[#708681] dark:text-[#9cb4ae]">
-            {pathname === '/attendance' ? 'Attendance' : 'Dashboard'}
+            {category}
           </p>
           <h2 className="text-sm font-bold text-[#17333A] dark:text-[#e6f0ed] tracking-tight">
-            {pathname === '/attendance' ? 'Register' : 'Overview'}
+            {pageName}
           </h2>
         </div>
       </div>

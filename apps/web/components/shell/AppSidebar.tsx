@@ -270,9 +270,11 @@ export function AppSidebar({
                   <div className="space-y-0.5">
                     {sec.items.map((item) => {
                       const Icon = item.icon;
+                      const itemBase = item.href.split('#')[0];
                       const isActive =
                         pathname === item.href ||
-                        (item.href !== '/dashboard' && pathname.startsWith(item.href.split('#')[0]));
+                        (item.href === '/employees' && pathname.startsWith('/employees/')) ||
+                        (item.href === '/recruitment' && pathname === '/recruitment');
 
                       return (
                         <Link
