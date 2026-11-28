@@ -2,11 +2,15 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import { AuthProvider } from '../context/auth-context';
+import { WebMcpProvider } from '../components/WebMcpProvider';
 
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://atsai.pro'),
+  alternates: {
+    canonical: '/',
+  },
   title: {
     default: 'ATS AI — One Platform. Every Talent Journey.',
     template: '%s | ATS AI',
@@ -34,6 +38,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
+        <WebMcpProvider />
         <AuthProvider>{children}</AuthProvider>
       </body>
     </html>
