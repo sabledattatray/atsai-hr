@@ -32,7 +32,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#F3F2EA] dark:bg-[#111e1f] text-[#17333A] dark:text-[#e6f0ed] flex transition-colors">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#090D16] text-slate-900 dark:text-slate-100 flex transition-colors">
       {/* Desktop Persistent Sidebar */}
       <div className="hidden md:block">
         <AppSidebar

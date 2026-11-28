@@ -76,28 +76,28 @@ export function AppHeader({ user, onLogout, onToggleSidebar }: AppHeaderProps) {
     if (pathname === '/settings') return { category: 'Settings', pageName: 'General Settings' };
     if (pathname === '/settings/roles') return { category: 'Settings', pageName: 'Roles & Permissions' };
     if (pathname === '/settings/workflow') return { category: 'Settings', pageName: 'Workflow' };
-    return { category: 'SmartHR FSM', pageName: 'Overview' };
+    return { category: 'ATS AI', pageName: 'Overview' };
   };
 
   const { category, pageName } = getHeaderTitles();
 
   return (
-    <header className="h-[70px] sticky top-0 z-30 bg-[#FBFAF6] dark:bg-[#162728] backdrop-blur border-b border-[#D8E0D8] dark:border-[#233e3b] px-6 sm:px-8 flex items-center justify-between transition-colors">
+    <header className="h-[70px] sticky top-0 z-30 bg-white/95 dark:bg-[#0B0F19]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-6 sm:px-8 flex items-center justify-between transition-colors">
       {/* Left: Mobile Toggle & Page Title (Stacked Dashboard / Overview) */}
       <div className="flex items-center space-x-3">
         {onToggleSidebar && (
           <button
             onClick={onToggleSidebar}
-            className="md:hidden p-1.5 rounded-lg border border-[#D8E0D8] dark:border-[#233e3b] text-[#708681] hover:text-[#17333A] dark:hover:text-white"
+            className="md:hidden p-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white"
           >
             <Menu className="w-5 h-5" />
           </button>
         )}
         <div className="leading-tight">
-          <p className="text-[11px] font-medium text-[#708681] dark:text-[#9cb4ae]">
+          <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
             {category}
           </p>
-          <h2 className="text-sm font-bold text-[#17333A] dark:text-[#e6f0ed] tracking-tight">
+          <h2 className="text-sm font-bold text-slate-900 dark:text-white tracking-tight">
             {pageName}
           </h2>
         </div>
@@ -107,13 +107,13 @@ export function AppHeader({ user, onLogout, onToggleSidebar }: AppHeaderProps) {
       <div className="flex items-center space-x-3">
         {/* Search Input with ⌘K Badge */}
         <div className="relative w-52 lg:w-64 hidden sm:block">
-          <Search className="w-3.5 h-3.5 text-[#708681] absolute left-3 top-2.5" />
+          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
           <input
             type="text"
             placeholder="Search workspace..."
-            className="w-full bg-[#F3F2EA] dark:bg-[#111e1f] border border-[#D8E0D8] dark:border-[#233e3b] rounded-lg pl-8 pr-10 py-1.5 text-xs text-[#17333A] dark:text-[#e6f0ed] placeholder-[#708681] focus:outline-none focus:border-[#2563EB]"
+            className="w-full bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/60 rounded-lg pl-8 pr-10 py-1.5 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-[#2563EB]"
           />
-          <span className="absolute right-2.5 top-2 text-[10px] bg-[#EFF6FF] dark:bg-[#1a2f30] text-[#2563EB] dark:text-[#60A5FA] px-1 py-0.5 rounded font-mono font-semibold">
+          <span className="absolute right-2.5 top-2 text-[10px] bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 px-1 py-0.5 rounded font-mono font-semibold">
             ⌘K
           </span>
         </div>
@@ -130,11 +130,11 @@ export function AppHeader({ user, onLogout, onToggleSidebar }: AppHeaderProps) {
           </button>
 
           {quickAddOpen && (
-            <div className="absolute right-0 mt-2 w-52 bg-[#FBFAF6] dark:bg-[#162728] border border-[#D8E0D8] dark:border-[#233e3b] rounded-xl shadow-lg py-1.5 z-50 text-xs">
+            <div className="absolute right-0 mt-2 w-52 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl py-1.5 z-50 text-xs">
               <Link
                 href="/employees/new"
                 onClick={() => setQuickAddOpen(false)}
-                className="flex items-center space-x-2.5 px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] hover:bg-[#EFF6FF] dark:hover:bg-[#1f3a38]"
+                className="flex items-center space-x-2.5 px-3 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/70"
               >
                 <UserPlus className="w-4 h-4 text-[#2563EB]" />
                 <span>Onboard New Employee</span>
@@ -142,15 +142,15 @@ export function AppHeader({ user, onLogout, onToggleSidebar }: AppHeaderProps) {
               <Link
                 href="/attendance#leave"
                 onClick={() => setQuickAddOpen(false)}
-                className="flex items-center space-x-2.5 px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] hover:bg-[#EFF6FF] dark:hover:bg-[#1f3a38]"
+                className="flex items-center space-x-2.5 px-3 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/70"
               >
-                <CalendarPlus className="w-4 h-4 text-[#D9A52C]" />
+                <CalendarPlus className="w-4 h-4 text-amber-500" />
                 <span>Apply Employee Leave</span>
               </Link>
               <Link
                 href="/recruitment#new-job"
                 onClick={() => setQuickAddOpen(false)}
-                className="flex items-center space-x-2.5 px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] hover:bg-[#EFF6FF] dark:hover:bg-[#1f3a38]"
+                className="flex items-center space-x-2.5 px-3 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/70"
               >
                 <Briefcase className="w-4 h-4 text-[#2563EB]" />
                 <span>Create Job Requisition</span>
@@ -158,9 +158,9 @@ export function AppHeader({ user, onLogout, onToggleSidebar }: AppHeaderProps) {
               <Link
                 href="/attendance"
                 onClick={() => setQuickAddOpen(false)}
-                className="flex items-center space-x-2.5 px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] hover:bg-[#EFF6FF] dark:hover:bg-[#1f3a38]"
+                className="flex items-center space-x-2.5 px-3 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/70"
               >
-                <Clock className="w-4 h-4 text-[#438FA6]" />
+                <Clock className="w-4 h-4 text-blue-500" />
                 <span>Manual Attendance Entry</span>
               </Link>
             </div>
@@ -171,31 +171,31 @@ export function AppHeader({ user, onLogout, onToggleSidebar }: AppHeaderProps) {
         <div className="relative">
           <button
             onClick={() => setNotificationsOpen(!notificationsOpen)}
-            className="p-2 rounded-lg border border-[#D8E0D8] dark:border-[#233e3b] bg-[#FBFAF6] dark:bg-[#162728] text-[#708681] hover:text-[#17333A] dark:hover:text-white relative transition"
+            className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/70 text-slate-500 hover:text-slate-900 dark:hover:text-white relative transition"
           >
             <Bell className="w-3.5 h-3.5" />
-            <span className="w-2 h-2 rounded-full bg-[#D65C5C] absolute top-1.5 right-1.5 ring-2 ring-white dark:ring-[#162728]" />
+            <span className="w-2 h-2 rounded-full bg-red-500 absolute top-1.5 right-1.5 ring-2 ring-white dark:ring-slate-900" />
           </button>
 
           {notificationsOpen && (
-            <div className="absolute right-0 mt-2 w-80 bg-[#FBFAF6] dark:bg-[#162728] border border-[#D8E0D8] dark:border-[#233e3b] rounded-xl shadow-lg p-3 z-50 text-xs space-y-2">
-              <div className="flex items-center justify-between pb-2 border-b border-[#D8E0D8] dark:border-[#233e3b]">
-                <span className="font-bold text-[#17333A] dark:text-[#e6f0ed]">Notifications</span>
+            <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl p-3 z-50 text-xs space-y-2">
+              <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-800">
+                <span className="font-bold text-slate-900 dark:text-white">Notifications</span>
                 <span className="text-[10px] text-[#2563EB] font-medium cursor-pointer">Mark all read</span>
               </div>
               <div className="space-y-2 pt-1">
-                <div className="flex items-start space-x-2.5 p-2 rounded-lg bg-[#F5F5EF] dark:bg-[#1a2f30]">
-                  <CheckCircle2 className="w-4 h-4 text-[#2563EB] flex-shrink-0 mt-0.5" />
+                <div className="flex items-start space-x-2.5 p-2 rounded-lg bg-slate-50 dark:bg-slate-800/50">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold text-[#17333A] dark:text-[#e6f0ed]">Payroll Run Completed</p>
-                    <p className="text-[11px] text-[#708681]">94% of monthly disbursements processed.</p>
+                    <p className="font-semibold text-slate-900 dark:text-white">Payroll Run Completed</p>
+                    <p className="text-[11px] text-slate-500">94% of monthly disbursements processed.</p>
                   </div>
                 </div>
-                <div className="flex items-start space-x-2.5 p-2 rounded-lg bg-[#F5F5EF] dark:bg-[#1a2f30]">
-                  <Clock className="w-4 h-4 text-[#D9A52C] flex-shrink-0 mt-0.5" />
+                <div className="flex items-start space-x-2.5 p-2 rounded-lg bg-slate-50 dark:bg-slate-800/50">
+                  <Clock className="w-4 h-4 text-amber-500 flex-shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold text-[#17333A] dark:text-[#e6f0ed]">3 Attendance Exceptions</p>
-                    <p className="text-[11px] text-[#708681]">Pending punch regularisation approval.</p>
+                    <p className="font-semibold text-slate-900 dark:text-white">3 Attendance Exceptions</p>
+                    <p className="text-[11px] text-slate-500">Pending punch regularisation approval.</p>
                   </div>
                 </div>
               </div>
@@ -207,56 +207,56 @@ export function AppHeader({ user, onLogout, onToggleSidebar }: AppHeaderProps) {
         <button
           onClick={toggleDarkMode}
           title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-          className="p-2 rounded-lg border border-[#D8E0D8] dark:border-[#233e3b] bg-[#FBFAF6] dark:bg-[#162728] text-[#708681] hover:text-[#17333A] dark:hover:text-white transition"
+          className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/70 text-slate-500 hover:text-slate-900 dark:hover:text-white transition"
         >
-          {darkMode ? <Sun className="w-3.5 h-3.5 text-[#60A5FA]" /> : <Moon className="w-3.5 h-3.5" />}
+          {darkMode ? <Sun className="w-3.5 h-3.5 text-amber-400" /> : <Moon className="w-3.5 h-3.5" />}
         </button>
 
         {/* User Profile Dropdown */}
-        <div className="relative pl-1 border-l border-[#D8E0D8] dark:border-[#233e3b]">
+        <div className="relative pl-1 border-l border-slate-200 dark:border-slate-800">
           <button
             onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-            className="flex items-center space-x-2 p-1 rounded-lg hover:bg-[#F3F2EA] dark:hover:bg-[#1a2f30] transition"
+            className="flex items-center space-x-2 p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition"
           >
-            <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-500 text-white font-bold flex items-center justify-center text-xs">
+            <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white font-bold flex items-center justify-center text-xs">
               {user.firstName?.[0] || 'A'}
             </div>
-            <span className="text-xs font-semibold text-[#17333A] dark:text-[#e6f0ed] hidden md:inline">
+            <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 hidden md:inline">
               {user.firstName}
             </span>
-            <ChevronDown className="w-3 h-3 text-[#708681]" />
+            <ChevronDown className="w-3 h-3 text-slate-400" />
           </button>
 
           {userDropdownOpen && (
-            <div className="absolute right-0 mt-2 w-48 bg-[#FBFAF6] dark:bg-[#162728] border border-[#D8E0D8] dark:border-[#233e3b] rounded-xl shadow-lg py-1.5 z-50 text-xs">
-              <div className="px-3 py-2 border-b border-[#D8E0D8] dark:border-[#233e3b]">
-                <p className="font-bold text-[#17333A] dark:text-[#e6f0ed]">
+            <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl py-1.5 z-50 text-xs">
+              <div className="px-3 py-2 border-b border-slate-200 dark:border-slate-800">
+                <p className="font-bold text-slate-900 dark:text-white">
                   {user.firstName} {user.lastName}
                 </p>
-                <p className="text-[10px] text-[#708681] truncate">{user.email}</p>
+                <p className="text-[10px] text-slate-400 truncate">{user.email}</p>
               </div>
               <Link
                 href="/profile"
                 onClick={() => setUserDropdownOpen(false)}
-                className="flex items-center space-x-2 px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] hover:bg-[#EFF6FF] dark:hover:bg-[#1f3a38]"
+                className="flex items-center space-x-2 px-3 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/70"
               >
-                <User className="w-3.5 h-3.5 text-[#708681]" />
+                <User className="w-3.5 h-3.5 text-slate-400" />
                 <span>My Profile</span>
               </Link>
               <Link
                 href="/organization"
                 onClick={() => setUserDropdownOpen(false)}
-                className="flex items-center space-x-2 px-3 py-2 text-[#17333A] dark:text-[#e6f0ed] hover:bg-[#EFF6FF] dark:hover:bg-[#1f3a38]"
+                className="flex items-center space-x-2 px-3 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/70"
               >
-                <Settings className="w-3.5 h-3.5 text-[#708681]" />
-                <span>Settings</span>
+                <Settings className="w-3.5 h-3.5 text-slate-400" />
+                <span>Company Settings</span>
               </Link>
               <button
                 onClick={() => {
                   setUserDropdownOpen(false);
                   onLogout();
                 }}
-                className="w-full text-left flex items-center space-x-2 px-3 py-2 text-[#D65C5C] hover:bg-rose-50 dark:hover:bg-rose-950/30"
+                className="w-full flex items-center space-x-2 px-3 py-2 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-left border-t border-slate-200 dark:border-slate-800"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 <span>Sign Out</span>
