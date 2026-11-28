@@ -1,14 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 15, 23, 42;
-  --background-rgb: 248, 250, 252;
+  --font-manrope: 'Manrope', system-ui, sans-serif;
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: rgb(var(--background-rgb));
-  font-feature-settings: "rlig" 1, "calt" 1;
+  font-family: 'Manrope', system-ui, sans-serif;
+  background-color: #f2f0e8;
+  color: #16292e;
+}
+
+/* SmartHR FSM Chamfered Grid Card */
+.fsm-chamfer {
+  clip-path: polygon(
+    28px 0%,
+    calc(100% - 28px) 0%,
+    100% 28px,
+    100% calc(100% - 28px),
+    calc(100% - 28px) 100%,
+    28px 100%,
+    0% calc(100% - 28px),
+    0% 28px
+  );
+}
+
+.fsm-chamfer-banner {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 24px),
+    calc(100% - 24px) 100%,
+    0 100%
+  );
+}
+
+.fsm-grid-pattern {
+  background-size: 24px 24px;
+  background-image: 
+    linear-gradient(to right, rgba(31, 120, 111, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 120, 111, 0.12) 1px, transparent 1px);
 }

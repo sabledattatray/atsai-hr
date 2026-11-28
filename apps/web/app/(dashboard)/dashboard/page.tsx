@@ -1,231 +1,390 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '../../../context/auth-context';
-import { apiRequest } from '../../../lib/api-client';
-import { HRDashboardStats } from '@nexora/types';
 import {
-  Users,
-  UserCheck,
-  Clock,
-  AlertTriangle,
-  Building,
-  ShieldCheck,
-  ChevronRight,
+  Download,
   Plus,
-  Loader2,
+  ExternalLink,
+  TrendingUp,
+  TrendingDown,
+  Clock,
+  Users,
+  Activity,
+  Layers,
   CheckCircle2,
 } from 'lucide-react';
 
 export default function DashboardPage() {
   const { user } = useAuth();
-  const [stats, setStats] = useState<HRDashboardStats | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    async function loadStats() {
-      try {
-        setIsLoading(true);
-        const res = await apiRequest<HRDashboardStats>('/employees/stats');
-        setStats(res);
-      } catch (err) {
-        console.error('Failed to load HR stats:', err);
-      } finally {
-        setIsLoading(false);
-      }
-    }
-    loadStats();
-  }, []);
+  const [activeRange, setActiveRange] = useState<'7 Days' | '30 Days' | '3 Months' | '12 Months'>('7 Days');
 
   return (
-    <div className="space-y-8">
-      {/* Top Banner */}
-      <div className="bg-gradient-to-r from-indigo-950/80 to-slate-900 border border-indigo-800/40 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shadow-sm">
-        <div>
-          <span className="text-xs font-semibold text-indigo-400 uppercase tracking-wider">
-            Enterprise HRMS Active
-          </span>
-          <h1 className="text-2xl sm:text-3xl font-bold text-white mt-1">
-            Welcome back, {user?.firstName}
-          </h1>
-          <p className="text-sm text-slate-400 mt-1">
-            Tenant: <strong className="text-slate-200">{user?.tenantName || 'Platform Super Admin'}</strong> ({user?.tenantSlug || 'system'})
-          </p>
-        </div>
+    <div className="space-y-6">
+      {/* 1. Chamfered Hero Banner (Exact match from reference image) */}
+      <div className="relative rounded-2xl bg-[#0c2325] border border-[#234749] text-white overflow-hidden fsm-chamfer-banner shadow-sm">
+        {/* Subtle grid pattern background */}
+        <div className="absolute inset-0 fsm-grid-pattern opacity-60 pointer-events-none" />
 
-        <div className="flex items-center space-x-3">
-          <Link
-            href="/employees/new"
-            className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-sm font-semibold shadow-md shadow-indigo-600/30 transition flex items-center space-x-1.5"
-          >
-            <Plus className="w-4 h-4" />
-            <span>Add Employee</span>
-          </Link>
-          <div className="flex items-center space-x-2 bg-emerald-950/60 border border-emerald-800/80 px-3.5 py-2 rounded-lg text-emerald-300 text-xs font-medium">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-            <span>Core HR Operational</span>
-          </div>
-        </div>
-      </div>
+        <div className="relative p-6 sm:p-8 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+          {/* Left Title & Status */}
+          <div className="space-y-3 max-w-xl">
+            <div className="flex items-center space-x-2">
+              <span className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-[#183d3f] border border-[#2e595b] text-[11px] font-mono text-[#bef264]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#bef264] animate-pulse" />
+                <span>Live Operations</span>
+              </span>
+              <span className="px-2.5 py-0.5 rounded-full bg-[#183d3f]/60 text-slate-300 text-[11px] font-mono">
+                85 Zones Active
+              </span>
+            </div>
 
-      {/* Headcount Metrics Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm flex items-center justify-between">
-          <div>
-            <p className="text-xs font-semibold uppercase text-slate-400">Total Workforce</p>
-            <h3 className="text-3xl font-extrabold text-white mt-2">
-              {isLoading ? '...' : stats?.totalEmployees ?? 0}
-            </h3>
-            <p className="text-[11px] text-slate-500 mt-1">Active headcount in tenant</p>
-          </div>
-          <div className="w-12 h-12 rounded-xl bg-indigo-950/70 border border-indigo-800/50 flex items-center justify-center text-indigo-400">
-            <Users className="w-6 h-6" />
-          </div>
-        </div>
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+              Good morning, <span className="text-[#bef264]">{user?.firstName || 'Avery'}.</span>
+            </h1>
 
-        <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm flex items-center justify-between">
-          <div>
-            <p className="text-xs font-semibold uppercase text-emerald-400">Confirmed Active</p>
-            <h3 className="text-3xl font-extrabold text-white mt-2">
-              {isLoading ? '...' : stats?.activeCount ?? 0}
-            </h3>
-            <p className="text-[11px] text-slate-500 mt-1">Confirmed staff members</p>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-light">
+              The field is moving. Here is the signal that matters before the next dispatch decision.
+            </p>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-emerald-950/70 border border-emerald-800/50 flex items-center justify-center text-emerald-400">
-            <UserCheck className="w-6 h-6" />
-          </div>
-        </div>
 
-        <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm flex items-center justify-between">
-          <div>
-            <p className="text-xs font-semibold uppercase text-amber-400">In Probation</p>
-            <h3 className="text-3xl font-extrabold text-white mt-2">
-              {isLoading ? '...' : stats?.probationCount ?? 0}
-            </h3>
-            <p className="text-[11px] text-slate-500 mt-1">Under probation review</p>
-          </div>
-          <div className="w-12 h-12 rounded-xl bg-amber-950/70 border border-amber-800/50 flex items-center justify-center text-amber-400">
-            <Clock className="w-6 h-6" />
-          </div>
-        </div>
+          {/* Right Widget: Network Pulse */}
+          <div className="w-full lg:w-80 bg-[#102f32]/90 border border-[#2a5052] rounded-xl p-4 space-y-3 backdrop-blur-sm">
+            <div className="flex items-center justify-between text-[11px] text-slate-400 font-mono">
+              <span>Network Pulse / 09:42</span>
+            </div>
 
-        <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm flex items-center justify-between">
-          <div>
-            <p className="text-xs font-semibold uppercase text-orange-400">Notice Period</p>
-            <h3 className="text-3xl font-extrabold text-white mt-2">
-              {isLoading ? '...' : stats?.noticeCount ?? 0}
-            </h3>
-            <p className="text-[11px] text-slate-500 mt-1">Active resignation notice</p>
-          </div>
-          <div className="w-12 h-12 rounded-xl bg-orange-950/70 border border-orange-800/50 flex items-center justify-center text-orange-400">
-            <AlertTriangle className="w-6 h-6" />
+            <div className="flex items-baseline space-x-2">
+              <span className="text-3xl font-extrabold text-white tracking-tight">94.8%</span>
+            </div>
+
+            <p className="text-[11px] text-slate-300 leading-normal">
+              SLA compliance is one point below target. North zone is carrying the pressure.
+            </p>
+
+            <div className="flex items-center space-x-2 pt-1">
+              <button className="flex-1 py-1.5 px-3 rounded-lg bg-[#183d3f] hover:bg-[#204e50] text-xs font-semibold text-white flex items-center justify-center space-x-1.5 border border-[#2e595b] transition">
+                <Download className="w-3.5 h-3.5" />
+                <span>Export</span>
+              </button>
+              <Link
+                href="/employees/new"
+                className="flex-1 py-1.5 px-3 rounded-lg bg-[#bef264] hover:bg-[#a3e635] text-xs font-bold text-slate-950 flex items-center justify-center space-x-1.5 shadow-sm transition"
+              >
+                <Plus className="w-3.5 h-3.5 stroke-[3]" />
+                <span>Create job</span>
+              </Link>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Grid: Department Distribution & Recent Joiners */}
+      {/* 2. Row of 5 KPI Summary Cards (Exact match from reference image) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        {/* Card 1 */}
+        <div className="bg-[#fbfaf5] border border-[#d6ded7] rounded-2xl p-5 shadow-sm space-y-3">
+          <div className="flex items-center justify-between text-xs font-medium text-[#64777c]">
+            <span>Active Jobs</span>
+            <span className="text-[11px] font-mono text-slate-500 font-semibold">-12.4%</span>
+          </div>
+          <div>
+            <span className="text-2xl font-extrabold text-[#16292e]">128</span>
+            <p className="text-[11px] text-[#71817e] mt-0.5">38 working • 64 moving</p>
+          </div>
+          <div className="w-full bg-[#e3e9e2] h-1.5 rounded-full overflow-hidden">
+            <div className="bg-[#1f786f] h-full rounded-full" style={{ width: '62%' }} />
+          </div>
+        </div>
+
+        {/* Card 2 */}
+        <div className="bg-[#fbfaf5] border border-[#d6ded7] rounded-2xl p-5 shadow-sm space-y-3">
+          <div className="flex items-center justify-between text-xs font-medium text-[#64777c]">
+            <span>Field Technicians</span>
+            <span className="text-[11px] font-mono text-emerald-600 font-semibold">+5.2%</span>
+          </div>
+          <div>
+            <span className="text-2xl font-extrabold text-[#16292e]">86 / 112</span>
+            <p className="text-[11px] text-[#71817e] mt-0.5">76.8% utilization</p>
+          </div>
+          <div className="w-full bg-[#e3e9e2] h-1.5 rounded-full overflow-hidden">
+            <div className="bg-[#d97706] h-full rounded-full" style={{ width: '76.8%' }} />
+          </div>
+        </div>
+
+        {/* Card 3 */}
+        <div className="bg-[#fbfaf5] border border-[#d6ded7] rounded-2xl p-5 shadow-sm space-y-3">
+          <div className="flex items-center justify-between text-xs font-medium text-[#64777c]">
+            <span>SLA Compliance</span>
+            <span className="text-[11px] font-mono text-slate-500 font-semibold">-2.8%</span>
+          </div>
+          <div>
+            <span className="text-2xl font-extrabold text-[#16292e]">94.8%</span>
+            <p className="text-[11px] text-[#71817e] mt-0.5">7 jobs at risk</p>
+          </div>
+          <div className="w-full bg-[#e3e9e2] h-1.5 rounded-full overflow-hidden">
+            <div className="bg-[#0f766e] h-full rounded-full" style={{ width: '94.8%' }} />
+          </div>
+        </div>
+
+        {/* Card 4 */}
+        <div className="bg-[#fbfaf5] border border-[#d6ded7] rounded-2xl p-5 shadow-sm space-y-3">
+          <div className="flex items-center justify-between text-xs font-medium text-[#64777c]">
+            <span>Workforce Attendance</span>
+            <span className="text-[11px] font-mono text-emerald-600 font-semibold">+1.6%</span>
+          </div>
+          <div>
+            <span className="text-2xl font-extrabold text-[#16292e]">92.6%</span>
+            <p className="text-[11px] text-[#71817e] mt-0.5">231 present • 12 absent</p>
+          </div>
+          <div className="w-full bg-[#e3e9e2] h-1.5 rounded-full overflow-hidden">
+            <div className="bg-[#10b981] h-full rounded-full" style={{ width: '92.6%' }} />
+          </div>
+        </div>
+
+        {/* Card 5 */}
+        <div className="bg-[#fbfaf5] border border-[#d6ded7] rounded-2xl p-5 shadow-sm space-y-3">
+          <div className="flex items-center justify-between text-xs font-medium text-[#64777c]">
+            <span>Service Revenue</span>
+            <span className="text-[11px] font-mono text-emerald-600 font-semibold">+13.4%</span>
+          </div>
+          <div>
+            <span className="text-2xl font-extrabold text-[#16292e]">$248.6K</span>
+            <p className="text-[11px] text-[#71817e] mt-0.5">$31.4K pending • MTD</p>
+          </div>
+          <div className="w-full bg-[#e3e9e2] h-1.5 rounded-full overflow-hidden">
+            <div className="bg-[#f59e0b] h-full rounded-full" style={{ width: '84%' }} />
+          </div>
+        </div>
+      </div>
+
+      {/* 3. Main Operational Charts: Service Operations (2/3) & Workforce Overview (1/3) */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Department Breakdown */}
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-base font-semibold text-white">Department Headcount</h3>
-            <Link href="/organization" className="text-xs text-indigo-400 hover:text-indigo-300">
-              Manage Org
-            </Link>
-          </div>
-
-          <div className="space-y-3">
-            {stats?.departmentBreakdown?.map((dept) => (
-              <div key={dept.departmentName} className="p-3 rounded-xl bg-slate-950 border border-slate-800/70 flex items-center justify-between">
-                <div className="flex items-center space-x-2.5">
-                  <div className="w-2 h-2 rounded-full bg-indigo-500" />
-                  <span className="text-sm font-medium text-slate-200">{dept.departmentName}</span>
-                </div>
-                <span className="font-mono text-xs font-bold text-white bg-slate-800 px-2.5 py-0.5 rounded-full">
-                  {dept.count}
-                </span>
+        {/* Left: Service Operations Overview Multi-Line Chart (Exact Match) */}
+        <div className="lg:col-span-2 bg-[#fbfaf5] border border-[#d6ded7] rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-4">
+              <div>
+                <p className="text-[11px] font-mono text-[#64777c]">Throughput / Service Health</p>
+                <h3 className="text-base font-bold text-[#16292e] mt-0.5">Service Operations Overview</h3>
               </div>
-            ))}
-            {(!stats?.departmentBreakdown || stats.departmentBreakdown.length === 0) && (
-              <p className="text-xs text-slate-500 italic">No departments configured yet.</p>
-            )}
-          </div>
-        </div>
 
-        {/* Recent Joiners Table */}
-        <div className="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-6">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-base font-semibold text-white">Recent Joiners & Onboarding</h3>
-            <Link href="/employees" className="text-xs text-indigo-400 hover:text-indigo-300">
-              View All Directory
-            </Link>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="text-xs uppercase text-slate-500 border-b border-slate-800">
-                <tr>
-                  <th className="pb-3">Employee</th>
-                  <th className="pb-3">Role</th>
-                  <th className="pb-3">Department</th>
-                  <th className="pb-3">Joined Date</th>
-                  <th className="pb-3 text-right">Profile</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-800/60 text-slate-300">
-                {stats?.recentJoiners?.map((emp) => (
-                  <tr key={emp.id} className="hover:bg-slate-800/30 transition">
-                    <td className="py-3 font-medium text-white">
-                      {emp.firstName} {emp.lastName}
-                    </td>
-                    <td className="py-3 text-xs text-slate-300">{emp.designation?.name || 'Staff'}</td>
-                    <td className="py-3 text-xs text-slate-400">{emp.department?.name || 'General'}</td>
-                    <td className="py-3 text-xs text-slate-500">
-                      {new Date(emp.joiningDate).toLocaleDateString()}
-                    </td>
-                    <td className="py-3 text-right">
-                      <Link
-                        href={`/employees/${emp.id}`}
-                        className="text-xs text-indigo-400 hover:text-indigo-300 font-medium"
-                      >
-                        Details →
-                      </Link>
-                    </td>
-                  </tr>
+              {/* Time Range Pills */}
+              <div className="inline-flex rounded-xl bg-[#f2f0e8] p-1 border border-[#d6ded7] text-xs">
+                {(['7 Days', '30 Days', '3 Months', '12 Months'] as const).map((range) => (
+                  <button
+                    key={range}
+                    onClick={() => setActiveRange(range)}
+                    className={`px-3 py-1 rounded-lg font-medium transition ${
+                      activeRange === range
+                        ? 'bg-white text-[#16292e] font-bold shadow-sm'
+                        : 'text-[#64777c] hover:text-[#16292e]'
+                    }`}
+                  >
+                    {range}
+                  </button>
                 ))}
-              </tbody>
-            </table>
+              </div>
+            </div>
+
+            {/* Legends */}
+            <div className="flex items-center space-x-4 text-xs text-[#64777c] pt-1">
+              <span className="flex items-center space-x-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#1f786f]" />
+                <span>Completed jobs</span>
+              </span>
+              <span className="flex items-center space-x-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#d97706]" />
+                <span>New requests</span>
+              </span>
+              <span className="flex items-center space-x-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#10b981]" />
+                <span>Active jobs</span>
+              </span>
+            </div>
+
+            {/* SVG Multi-Line Chart with smooth curves & peak marker */}
+            <div className="mt-8 h-64 w-full relative">
+              <svg viewBox="0 0 600 220" className="w-full h-full overflow-visible">
+                <defs>
+                  <linearGradient id="tealGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#1f786f" stopOpacity="0.18" />
+                    <stop offset="100%" stopColor="#1f786f" stopOpacity="0.0" />
+                  </linearGradient>
+                </defs>
+
+                {/* Horizontal reference lines */}
+                <line x1="0" y1="20" x2="600" y2="20" stroke="#e3e9e2" strokeDasharray="3 3" />
+                <line x1="0" y1="80" x2="600" y2="80" stroke="#e3e9e2" strokeDasharray="3 3" />
+                <line x1="0" y1="140" x2="600" y2="140" stroke="#e3e9e2" strokeDasharray="3 3" />
+                <line x1="0" y1="200" x2="600" y2="200" stroke="#d6ded7" />
+
+                {/* Shaded Area under main curve */}
+                <path
+                  d="M 20 180 C 120 160, 180 190, 260 170 C 340 150, 400 110, 480 90 C 530 80, 570 95, 600 85 L 600 200 L 20 200 Z"
+                  fill="url(#tealGrad)"
+                />
+
+                {/* Main Curve: Completed jobs */}
+                <path
+                  d="M 20 180 C 120 160, 180 190, 260 170 C 340 150, 400 110, 480 90 C 530 80, 570 95, 600 85"
+                  fill="none"
+                  stroke="#1f786f"
+                  strokeWidth="2.5"
+                />
+
+                {/* Second Curve: New requests */}
+                <path
+                  d="M 20 195 C 120 185, 180 180, 260 185 C 340 175, 400 160, 480 140 C 530 135, 570 145, 600 140"
+                  fill="none"
+                  stroke="#d97706"
+                  strokeWidth="2"
+                  strokeDasharray="4 4"
+                />
+
+                {/* Third Curve: Active jobs */}
+                <path
+                  d="M 20 150 C 120 135, 180 160, 260 140 C 340 120, 400 80, 480 60 C 530 50, 570 65, 600 55"
+                  fill="none"
+                  stroke="#10b981"
+                  strokeWidth="2"
+                />
+
+                {/* Tooltip on the active point (82 jobs +14%) */}
+                <circle cx="480" cy="90" r="4.5" fill="#1f786f" stroke="#ffffff" strokeWidth="2" />
+                <rect x="445" y="55" width="70" height="24" rx="6" fill="#102f32" />
+                <text x="480" y="71" textAnchor="middle" fill="#bef264" fontSize="10" fontWeight="bold">
+                  82 jobs +14%
+                </text>
+              </svg>
+            </div>
+          </div>
+
+          {/* Bottom X-Axis dates */}
+          <div className="flex justify-between text-[11px] font-mono text-[#71817e] pt-4 border-t border-[#e3e9e2]">
+            <span>Mon</span>
+            <span>Tue</span>
+            <span>Wed</span>
+            <span>Thu</span>
+            <span>Fri</span>
+            <span>Sat</span>
+            <span>Sun</span>
           </div>
         </div>
-      </div>
 
-      {/* Build Order Roadmap */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-        <h3 className="text-base font-semibold text-white mb-4">PRD Build Order Progress</h3>
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <div className="p-4 rounded-xl bg-slate-950 border border-emerald-900/60">
-            <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider block">Phase 1 • Done</span>
-            <h4 className="text-sm font-semibold text-white mt-1">Foundation & Architecture</h4>
-            <p className="text-[11px] text-slate-400 mt-1">Monorepo, NestJS, Prisma, Auth rotation, Tenant isolation, Docker</p>
+        {/* Right: People / Capacity Workforce Overview Donut Chart */}
+        <div className="bg-[#fbfaf5] border border-[#d6ded7] rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between pb-3">
+              <div>
+                <p className="text-[11px] font-mono text-[#64777c]">People / Capacity</p>
+                <h3 className="text-base font-bold text-[#16292e] mt-0.5">Workforce Overview</h3>
+              </div>
+              <Link
+                href="/employees"
+                className="text-xs font-semibold text-[#1f786f] hover:text-[#175e57] flex items-center space-x-1"
+              >
+                <span>View Roster</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            {/* Donut Chart & Category Breakdown */}
+            <div className="flex items-center space-x-5 py-4">
+              {/* Donut Chart Ring */}
+              <div className="relative w-28 h-28 flex-shrink-0 flex items-center justify-center">
+                <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                  {/* Background Circle */}
+                  <path
+                    className="text-[#e3e9e2]"
+                    strokeWidth="4.5"
+                    stroke="currentColor"
+                    fill="none"
+                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                  />
+                  {/* Field Staff (48%) */}
+                  <path
+                    className="text-[#1f786f]"
+                    strokeDasharray="48, 100"
+                    strokeWidth="4.5"
+                    strokeLinecap="round"
+                    stroke="currentColor"
+                    fill="none"
+                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                  />
+                  {/* Office (42%) */}
+                  <path
+                    className="text-[#d97706]"
+                    strokeDasharray="42, 100"
+                    strokeDashoffset="-48"
+                    strokeWidth="4.5"
+                    strokeLinecap="round"
+                    stroke="currentColor"
+                    fill="none"
+                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                  />
+                </svg>
+                <div className="absolute text-center">
+                  <span className="text-xl font-extrabold text-[#16292e] block leading-none">248</span>
+                  <span className="text-[10px] text-[#71817e] block mt-0.5">Employees</span>
+                </div>
+              </div>
+
+              {/* Category bars */}
+              <div className="flex-1 space-y-3 text-xs">
+                <div>
+                  <div className="flex justify-between text-[#16292e] font-semibold mb-1">
+                    <span>Field staff</span>
+                    <span>119 • 48%</span>
+                  </div>
+                  <div className="w-full bg-[#e3e9e2] h-1.5 rounded-full overflow-hidden">
+                    <div className="bg-[#1f786f] h-full rounded-full" style={{ width: '48%' }} />
+                  </div>
+                </div>
+
+                <div>
+                  <div className="flex justify-between text-[#16292e] font-semibold mb-1">
+                    <span>Office</span>
+                    <span>104 • 42%</span>
+                  </div>
+                  <div className="w-full bg-[#e3e9e2] h-1.5 rounded-full overflow-hidden">
+                    <div className="bg-[#d97706] h-full rounded-full" style={{ width: '42%' }} />
+                  </div>
+                </div>
+
+                <div>
+                  <div className="flex justify-between text-[#16292e] font-semibold mb-1">
+                    <span>Remote</span>
+                    <span>25 • 10%</span>
+                  </div>
+                  <div className="w-full bg-[#e3e9e2] h-1.5 rounded-full overflow-hidden">
+                    <div className="bg-[#64748b] h-full rounded-full" style={{ width: '10%' }} />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Shift Coverage Section */}
+            <div className="pt-4 border-t border-[#e3e9e2] space-y-2">
+              <span className="text-[11px] font-mono text-[#64777c] block uppercase">Shift Coverage</span>
+              <div className="flex justify-between items-center text-xs font-semibold text-[#16292e]">
+                <span>Morning 06:00 - 14:00</span>
+                <span className="text-emerald-700 font-mono">92%</span>
+              </div>
+              <div className="flex justify-between items-center text-xs font-semibold text-[#16292e]">
+                <span>General 09:00 - 18:00</span>
+                <span className="text-emerald-700 font-mono">96%</span>
+              </div>
+            </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-950 border border-emerald-900/60">
-            <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider block">Phase 2 • Done</span>
-            <h4 className="text-sm font-semibold text-white mt-1">Core HR & Organisation</h4>
-            <p className="text-[11px] text-slate-400 mt-1">Departments, Designations, Employee Master, Statutory PAN/UAN, Self-Service</p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-slate-950 border border-slate-800">
-            <span className="text-[10px] font-bold text-indigo-400 uppercase tracking-wider block">Phase 3 • Next</span>
-            <h4 className="text-sm font-semibold text-white mt-1">Recruitment + Onboarding</h4>
-            <p className="text-[11px] text-slate-400 mt-1">Careers portal, ATS, interview scheduling, offer letters & onboarding workflows</p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-slate-950 border border-slate-800/60 opacity-60">
-            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Phase 4 • Queued</span>
-            <h4 className="text-sm font-semibold text-white mt-1">Workforce Operations</h4>
-            <p className="text-[11px] text-slate-400 mt-1">Attendance check-in/out, Leave management, Shifts & Indian Payroll</p>
+          <div className="pt-4">
+            <Link
+              href="/attendance"
+              className="w-full py-2.5 px-3 bg-[#e7eee7] hover:bg-[#dbeee5] text-[#1f786f] rounded-xl text-xs font-bold text-center block transition"
+            >
+              Open Live Attendance Register →
+            </Link>
           </div>
         </div>
       </div>
