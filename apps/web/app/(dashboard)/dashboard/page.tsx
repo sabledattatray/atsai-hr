@@ -85,90 +85,80 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* 2. 5-Column KPI Cards (Exact match from reference image) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 sm:gap-4">
+      {/* 2. 5-Column KPI Cards (Ultra-Premium SmartHR FSM Design with Proper Padding & Margins) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 xl:gap-5">
         {/* Card 1: Active Jobs */}
-        <div className="bg-[#fbfaf5] dark:bg-[#162728] border border-[#d6ded7] dark:border-[#233e3b] rounded-2xl p-4.5 space-y-3 shadow-xs">
-          <div className="flex items-center justify-between text-xs">
-            <span className="text-[11px] font-mono text-[#71817e] dark:text-[#9cb4ae] font-medium">Active Jobs</span>
-            <span className="text-[11px] font-mono font-bold text-[#b54f3d] flex items-center space-x-0.5">
-              <span>-12.4%</span>
-            </span>
+        <div className="bg-[#FAF9F5] dark:bg-[#162728] border border-[#DCE3DC] dark:border-[#233E3B] rounded-2xl p-5 xl:p-6 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-[#197D74]/40 transition-all duration-200 group">
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <span className="text-xs font-mono font-medium text-[#657774] dark:text-[#9BB3AD] tracking-tight">Active Jobs</span>
+            <span className="text-xs font-mono font-bold text-[#C84D38] dark:text-[#F87171] tracking-tight">-12.4%</span>
           </div>
-          <div>
-            <span className="text-2xl font-black text-[#16292e] dark:text-[#e6f0ed] tracking-tight font-hero">128</span>
-            <p className="text-[11px] text-[#496668] dark:text-[#9cb4ae] font-mono mt-0.5">38 working · 64 moving</p>
+          <div className="space-y-1 mb-4">
+            <div className="text-2xl sm:text-[28px] xl:text-3xl font-extrabold text-[#112625] dark:text-[#E6F0ED] tracking-tight font-hero leading-tight">128</div>
+            <p className="text-[11.5px] text-[#556F6C] dark:text-[#9CB4AE] font-mono tracking-tight">38 working · 64 moving</p>
           </div>
-          <div className="w-full bg-[#e3e9e2] dark:bg-[#1f3a38] h-1 rounded-full overflow-hidden">
-            <div className="bg-[#1f786f] h-full rounded-full" style={{ width: '65%' }} />
+          <div className="w-full bg-[#E5ECE5] dark:bg-[#1F3A38] h-1.5 rounded-full overflow-hidden mt-auto">
+            <div className="bg-[#197D74] h-full rounded-full transition-all duration-300" style={{ width: '45%' }} />
           </div>
         </div>
 
         {/* Card 2: Field Technicians */}
-        <div className="bg-[#fbfaf5] dark:bg-[#162728] border border-[#d6ded7] dark:border-[#233e3b] rounded-2xl p-4.5 space-y-3 shadow-xs">
-          <div className="flex items-center justify-between text-xs">
-            <span className="text-[11px] font-mono text-[#71817e] dark:text-[#9cb4ae] font-medium">Field Technicians</span>
-            <span className="text-[11px] font-mono font-bold text-[#1f786f] dark:text-[#bef264] flex items-center space-x-0.5">
-              <span>+5.2%</span>
-            </span>
+        <div className="bg-[#FAF9F5] dark:bg-[#162728] border border-[#DCE3DC] dark:border-[#233E3B] rounded-2xl p-5 xl:p-6 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-[#197D74]/40 transition-all duration-200 group">
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <span className="text-xs font-mono font-medium text-[#657774] dark:text-[#9BB3AD] tracking-tight">Field Technicians</span>
+            <span className="text-xs font-mono font-bold text-[#197D74] dark:text-[#BEF264] tracking-tight">+5.2%</span>
           </div>
-          <div>
-            <span className="text-2xl font-black text-[#16292e] dark:text-[#e6f0ed] tracking-tight font-hero">86 / 112</span>
-            <p className="text-[11px] text-[#496668] dark:text-[#9cb4ae] font-mono mt-0.5">76.8% utilization</p>
+          <div className="space-y-1 mb-4">
+            <div className="text-2xl sm:text-[28px] xl:text-3xl font-extrabold text-[#112625] dark:text-[#E6F0ED] tracking-tight font-hero leading-tight">86 / 112</div>
+            <p className="text-[11.5px] text-[#556F6C] dark:text-[#9CB4AE] font-mono tracking-tight">76.8% utilization</p>
           </div>
-          <div className="w-full bg-[#e3e9e2] dark:bg-[#1f3a38] h-1 rounded-full overflow-hidden">
-            <div className="bg-[#d9a52c] h-full rounded-full" style={{ width: '76.8%' }} />
+          <div className="w-full bg-[#E5ECE5] dark:bg-[#1F3A38] h-1.5 rounded-full overflow-hidden mt-auto">
+            <div className="bg-[#D9A52C] h-full rounded-full transition-all duration-300" style={{ width: '76.8%' }} />
           </div>
         </div>
 
         {/* Card 3: SLA Compliance */}
-        <div className="bg-[#fbfaf5] dark:bg-[#162728] border border-[#d6ded7] dark:border-[#233e3b] rounded-2xl p-4.5 space-y-3 shadow-xs">
-          <div className="flex items-center justify-between text-xs">
-            <span className="text-[11px] font-mono text-[#71817e] dark:text-[#9cb4ae] font-medium">SLA Compliance</span>
-            <span className="text-[11px] font-mono font-bold text-[#b54f3d] flex items-center space-x-0.5">
-              <span>-2.8%</span>
-            </span>
+        <div className="bg-[#FAF9F5] dark:bg-[#162728] border border-[#DCE3DC] dark:border-[#233E3B] rounded-2xl p-5 xl:p-6 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-[#197D74]/40 transition-all duration-200 group">
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <span className="text-xs font-mono font-medium text-[#657774] dark:text-[#9BB3AD] tracking-tight">SLA Compliance</span>
+            <span className="text-xs font-mono font-bold text-[#C84D38] dark:text-[#F87171] tracking-tight">-2.8%</span>
           </div>
-          <div>
-            <span className="text-2xl font-black text-[#16292e] dark:text-[#e6f0ed] tracking-tight font-hero">94.8%</span>
-            <p className="text-[11px] text-[#496668] dark:text-[#9cb4ae] font-mono mt-0.5">7 jobs at risk</p>
+          <div className="space-y-1 mb-4">
+            <div className="text-2xl sm:text-[28px] xl:text-3xl font-extrabold text-[#112625] dark:text-[#E6F0ED] tracking-tight font-hero leading-tight">94.8%</div>
+            <p className="text-[11.5px] text-[#556F6C] dark:text-[#9CB4AE] font-mono tracking-tight">7 jobs at risk</p>
           </div>
-          <div className="w-full bg-[#e3e9e2] dark:bg-[#1f3a38] h-1 rounded-full overflow-hidden">
-            <div className="bg-[#1f786f] h-full rounded-full" style={{ width: '94.8%' }} />
+          <div className="w-full bg-[#E5ECE5] dark:bg-[#1F3A38] h-1.5 rounded-full overflow-hidden mt-auto">
+            <div className="bg-[#197D74] h-full rounded-full transition-all duration-300" style={{ width: '94.8%' }} />
           </div>
         </div>
 
         {/* Card 4: Workforce Attendance */}
-        <div className="bg-[#fbfaf5] dark:bg-[#162728] border border-[#d6ded7] dark:border-[#233e3b] rounded-2xl p-4.5 space-y-3 shadow-xs">
-          <div className="flex items-center justify-between text-xs">
-            <span className="text-[11px] font-mono text-[#71817e] dark:text-[#9cb4ae] font-medium">Workforce Attendance</span>
-            <span className="text-[11px] font-mono font-bold text-[#1f786f] dark:text-[#bef264] flex items-center space-x-0.5">
-              <span>+1.6%</span>
-            </span>
+        <div className="bg-[#FAF9F5] dark:bg-[#162728] border border-[#DCE3DC] dark:border-[#233E3B] rounded-2xl p-5 xl:p-6 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-[#197D74]/40 transition-all duration-200 group">
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <span className="text-xs font-mono font-medium text-[#657774] dark:text-[#9BB3AD] tracking-tight">Workforce Attendance</span>
+            <span className="text-xs font-mono font-bold text-[#197D74] dark:text-[#BEF264] tracking-tight">+1.6%</span>
           </div>
-          <div>
-            <span className="text-2xl font-black text-[#16292e] dark:text-[#e6f0ed] tracking-tight font-hero">92.6%</span>
-            <p className="text-[11px] text-[#496668] dark:text-[#9cb4ae] font-mono mt-0.5">231 present · 12 absent</p>
+          <div className="space-y-1 mb-4">
+            <div className="text-2xl sm:text-[28px] xl:text-3xl font-extrabold text-[#112625] dark:text-[#E6F0ED] tracking-tight font-hero leading-tight">92.6%</div>
+            <p className="text-[11.5px] text-[#556F6C] dark:text-[#9CB4AE] font-mono tracking-tight">231 present · 12 absent</p>
           </div>
-          <div className="w-full bg-[#e3e9e2] dark:bg-[#1f3a38] h-1 rounded-full overflow-hidden">
-            <div className="bg-[#1f786f] h-full rounded-full" style={{ width: '92.6%' }} />
+          <div className="w-full bg-[#E5ECE5] dark:bg-[#1F3A38] h-1.5 rounded-full overflow-hidden mt-auto">
+            <div className="bg-[#197D74] h-full rounded-full transition-all duration-300" style={{ width: '92.6%' }} />
           </div>
         </div>
 
         {/* Card 5: Service Revenue */}
-        <div className="bg-[#fbfaf5] dark:bg-[#162728] border border-[#d6ded7] dark:border-[#233e3b] rounded-2xl p-4.5 space-y-3 shadow-xs">
-          <div className="flex items-center justify-between text-xs">
-            <span className="text-[11px] font-mono text-[#71817e] dark:text-[#9cb4ae] font-medium">Service Revenue</span>
-            <span className="text-[11px] font-mono font-bold text-[#1f786f] dark:text-[#bef264] flex items-center space-x-0.5">
-              <span>+13.4%</span>
-            </span>
+        <div className="bg-[#FAF9F5] dark:bg-[#162728] border border-[#DCE3DC] dark:border-[#233E3B] rounded-2xl p-5 xl:p-6 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-[#197D74]/40 transition-all duration-200 group">
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <span className="text-xs font-mono font-medium text-[#657774] dark:text-[#9BB3AD] tracking-tight">Service Revenue</span>
+            <span className="text-xs font-mono font-bold text-[#197D74] dark:text-[#BEF264] tracking-tight">+13.4%</span>
           </div>
-          <div>
-            <span className="text-2xl font-black text-[#16292e] dark:text-[#e6f0ed] tracking-tight font-hero">$248.6K</span>
-            <p className="text-[11px] text-[#496668] dark:text-[#9cb4ae] font-mono mt-0.5">$31.4K pending · MTD</p>
+          <div className="space-y-1 mb-4">
+            <div className="text-2xl sm:text-[28px] xl:text-3xl font-extrabold text-[#112625] dark:text-[#E6F0ED] tracking-tight font-hero leading-tight">$248.6K</div>
+            <p className="text-[11.5px] text-[#556F6C] dark:text-[#9CB4AE] font-mono tracking-tight">$31.4K pending · MTD</p>
           </div>
-          <div className="w-full bg-[#e3e9e2] dark:bg-[#1f3a38] h-1 rounded-full overflow-hidden">
-            <div className="bg-[#1f786f] h-full rounded-full" style={{ width: '85%' }} />
+          <div className="w-full bg-[#E5ECE5] dark:bg-[#1F3A38] h-1.5 rounded-full overflow-hidden mt-auto">
+            <div className="bg-[#197D74] h-full rounded-full transition-all duration-300" style={{ width: '85%' }} />
           </div>
         </div>
       </div>
