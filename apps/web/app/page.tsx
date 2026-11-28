@@ -30,14 +30,14 @@ const jsonLd = {
       legalName: BRAND.legalName,
       url: BRAND.primaryDomain,
       email: BRAND.contactEmail,
-      telephone: '+1-415-890-4200',
+      telephone: '+91-8010803756',
       description: BRAND.description,
       contactPoint: [
         {
           '@type': 'ContactPoint',
           contactType: 'customer support',
           email: BRAND.supportEmail,
-          telephone: '+1-415-890-4200',
+          telephone: '+91-8010803756',
           availableLanguage: ['English'],
         },
       ],
@@ -478,11 +478,11 @@ export default function HomePage() {
                   <span>{BRAND.contactEmail}</span>
                 </a>
                 <a
-                  href="tel:+14158904200"
+                  href="tel:+918010803756"
                   className="flex items-center gap-2 hover:text-[#60A5FA] transition"
                 >
                   <Phone className="w-3.5 h-3.5 text-[#60A5FA]" />
-                  <span>+1 (415) 890-4200</span>
+                  <span>+91 8010803756</span>
                 </a>
               </div>
               <div className="pt-2 flex items-center gap-4 text-xs font-mono text-slate-400">

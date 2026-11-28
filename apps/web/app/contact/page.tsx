@@ -46,8 +46,8 @@ export default function ContactPage() {
             </p>
             <p className="text-sm text-slate-300">
               Telephone:{' '}
-              <a href="tel:+14158904200" className="text-[#60A5FA] hover:underline">
-                +1 (415) 890-4200
+              <a href="tel:+918010803756" className="text-[#60A5FA] hover:underline">
+                +91 8010803756
               </a>
             </p>
           </div>

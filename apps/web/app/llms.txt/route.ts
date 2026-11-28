@@ -20,7 +20,7 @@ ${BRAND.legalName} provides an enterprise, multi-tenant AI-powered Applicant Tra
 
 ## Company & Legal
 - [About ATS AI](${baseUrl}/about): Company mission and enterprise security architecture
-- [Contact Us](${baseUrl}/contact): Contact ${BRAND.contactEmail}, ${BRAND.supportEmail}, or +1-415-890-4200
+- [Contact Us](${baseUrl}/contact): Contact ${BRAND.contactEmail}, ${BRAND.supportEmail}, or +91 8010803756
 - [Terms of Service](${baseUrl}/terms): Platform terms and automated agent guidelines
 - [Privacy Policy](${baseUrl}/privacy): Tenant isolation and data protection policy
 

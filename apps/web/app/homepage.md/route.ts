@@ -24,7 +24,7 @@ ${BRAND.description}
 ## Company, Contact & Legal
 - **Organization**: ${BRAND.legalName}
 - **Email**: [${BRAND.contactEmail}](mailto:${BRAND.contactEmail}) | Support: [${BRAND.supportEmail}](mailto:${BRAND.supportEmail})
-- **Phone**: [+1 (415) 890-4200](tel:+14158904200)
+- **Phone**: [+91 8010803756](tel:+918010803756)
 - **Pages**: [About](${baseUrl}/about) · [Contact](${baseUrl}/contact) · [Terms](${baseUrl}/terms) · [Privacy](${baseUrl}/privacy)
 - **Profiles**: [GitHub](${BRAND.social.github}) · [LinkedIn](${BRAND.social.linkedin}) · [X](${BRAND.social.twitter})
 `;

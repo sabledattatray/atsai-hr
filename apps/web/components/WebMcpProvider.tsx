@@ -69,7 +69,7 @@ export function WebMcpProvider() {
           contactEmail: BRAND.contactEmail,
           supportEmail: BRAND.supportEmail,
           careersEmail: BRAND.careersEmail,
-          telephone: '+1-415-890-4200',
+          telephone: '+91-8010803756',
           pages: {
             about: `${BRAND.primaryDomain}/about`,
             contact: `${BRAND.primaryDomain}/contact`,
